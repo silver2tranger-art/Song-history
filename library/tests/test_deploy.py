@@ -16,6 +16,17 @@ class DeletionTests(unittest.TestCase):
         self.assertIn('work/demo/old.png', result)
         self.assertNotIn('index.html', result)
 
+    def test_skip_only_exact_bytes_and_headers(self):
+        import hashlib
+        body = b'unchanged'
+        headers = {'ETag': '"' + hashlib.md5(body).hexdigest() + '"',
+                   'Content-Type': 'image/png', 'Cache-Control': deploy.CACHE_CONTROL,
+                   'Content-Disposition': 'inline'}
+        self.assertTrue(deploy.same_object(headers, body, 'image/png'))
+        self.assertFalse(deploy.same_object(headers, b'new', 'image/png'))
+        self.assertFalse(deploy.same_object({**headers, 'Cache-Control': 'max-age=3600'}, body, 'image/png'))
+        self.assertFalse(deploy.same_object({}, body, 'image/png'))
+
     def test_never_delete_unmanaged_bucket_objects(self):
         current = {'projects': [], 'keys': ['index.html']}
         with self.assertRaises(ValueError):

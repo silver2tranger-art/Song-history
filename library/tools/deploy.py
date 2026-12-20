@@ -1,5 +1,6 @@
 """Publish declared public files only. Credentials come from environment."""
 import json
+import hashlib
 import mimetypes
 import os
 from pathlib import Path
@@ -11,6 +12,7 @@ BUCKET = 'web-static-1474623368'
 REGION = 'ap-nanjing'
 DOMAINS = ('tztzxg.xyz', 'demo.tztzxg.xyz')
 STATE_KEY = 'site-release.json'
+CACHE_CONTROL = 'no-cache, max-age=0, must-revalidate'
 ROOT_KEYS = {'index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site-release.json',
              'history/index.html', 'work/index.html', 'family/index.html',
              'assets/library.css', 'assets/search.js'}
@@ -34,6 +36,15 @@ def deletion_keys(previous, current):
     # Known copies accidentally included by the former whole-repository uploader.
     keys.update('history/song/' + k for k in ('AGENTS.md', 'PROJECT_STATUS.md', '修改意见V1.docx'))
     return sorted(keys - set(current['keys']))
+
+
+def same_object(headers, body, content_type):
+    """Only skip bytes and response metadata that match the local build exactly."""
+    h = {str(k).lower(): str(v) for k, v in headers.items()}
+    return (h.get('etag', '').strip('"').lower() == hashlib.md5(body, usedforsecurity=False).hexdigest()
+            and h.get('content-type', '').lower() == content_type.lower()
+            and h.get('cache-control', '') == CACHE_CONTROL
+            and h.get('content-disposition', '') == 'inline')
 
 
 def main():
@@ -60,7 +71,7 @@ def main():
 
     def put(key, body, content_type):
         cos.put_object(Bucket=BUCKET, Key=key, Body=body, ContentType=content_type,
-                       CacheControl='no-cache, max-age=0, must-revalidate', ContentDisposition='inline')
+                       CacheControl=CACHE_CONTROL, ContentDisposition='inline')
 
     # Keep the union until success so a partial deploy can be retried and cleaned.
     pending = dict(plan, keys=sorted(set(plan['keys']) | set(previous.get('keys', []))), pending_delete=remove, state='deploying')
@@ -71,7 +82,17 @@ def main():
         content_type = mimetypes.guess_type(key)[0] or 'application/octet-stream'
         if key.endswith('.js'): content_type = 'text/javascript'
         if key.endswith(('.html', '.css', '.js', '.json', '.txt', '.xml')): content_type += '; charset=utf-8'
-        with (ROOT / 'dist' / key).open('rb') as body: put(key, body, content_type)
+        # HEAD is read-only. If unavailable, preserve the previous upload behavior.
+        file = ROOT / 'dist' / key
+        if key in previous.get('keys', []):
+            try:
+                headers = cos.head_object(Bucket=BUCKET, Key=key)
+            except Exception:
+                headers = {}
+            if same_object(headers, file.read_bytes(), content_type):
+                print('Unchanged:', key)
+                continue
+        with file.open('rb') as body: put(key, body, content_type)
         print('Uploaded:', key)
     for key in remove:
         cos.delete_object(Bucket=BUCKET, Key=key)
