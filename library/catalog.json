@@ -11,10 +11,51 @@
       "status": "PUBLISHED",
       "version": "2026.09.06",
       "updated": "2026-09-06",
-      "tags": ["历史", "宋朝", "东亚", "交互时间线"],
+      "tags": [
+        "历史",
+        "宋朝",
+        "东亚",
+        "交互时间线"
+      ],
       "entry": "index.html",
-      "files": ["index.html", "images/"],
+      "files": [
+        "index.html",
+        "images/"
+      ],
       "source": "repository-root"
+    },
+    {
+      "id": "wudai",
+      "title": "五代十国 · 山河变迁图",
+      "description": "从907年唐亡到979年北汉降宋，沿互动地图、政权年表与大事记读懂五代更替、十国并立。",
+      "section": "history",
+      "path": "history/wudai/",
+      "visibility": "PUBLIC",
+      "status": "PUBLISHED",
+      "version": "2026.12.20",
+      "updated": "2026-12-20",
+      "tags": [
+        "历史",
+        "五代十国",
+        "交互地图",
+        "政权年表"
+      ],
+      "entry": "index.html",
+      "files": [
+        "index.html",
+        "yearbook/",
+        "style.css",
+        "app.js",
+        "atlas.js",
+        "history.js",
+        "profiles.js",
+        "city.png",
+        "relief.png",
+        "grain.png",
+        "seal.svg",
+        "song.woff",
+        "font-license.txt"
+      ]
     }
   ]
 }

@@ -5,7 +5,7 @@ import {ROOT,SECTIONS,assert,readJSON,writeJSON,validateCatalog,collectFiles,che
 
 const sectionText={history:'沿着时间与地图，重访历史，也收藏日常的好奇。',work:'记录技术探索与专题研究，沉淀值得再次翻阅的知识。',family:'为家人的学习与练习，留一处安静、专注的空间。'};
 function card(p) {
-  return `<article class="item" data-search="${h([p.title,p.description,...p.tags].join(' ').toLocaleLowerCase())}">${p.id==='song'?'<a class="item-cover" href="/history/song/"><img src="/history/song/images/share-cover.jpg" alt="宋代历史长卷" loading="lazy"></a>':''}<div class="item-body"><div class="item-meta">${h(SECTIONS[p.section])} &nbsp; / &nbsp; ${h(p.updated)}</div><h3><a href="/${h(p.path)}">${h(p.title)}</a></h3><p>${h(p.description)}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${h(t)}</span>`).join('')}</div><a class="item-link" href="/${h(p.path)}"><span>打开资料</span><span aria-hidden="true">↗</span></a></div></article>`;
+  return `<article class="item" data-search="${h([p.title,p.description,...p.tags].join(' ').toLocaleLowerCase())}">${p.id==='song'?'<a class="item-cover" href="/history/song/"><img src="/history/song/images/share-cover.jpg" alt="宋代历史长卷" loading="lazy"></a>':p.id==='wudai'?'<a class="item-cover" href="/history/wudai/"><img src="/history/wudai/city.png" alt="五代十国山河长卷" loading="lazy"></a>':''}<div class="item-body"><div class="item-meta">${h(SECTIONS[p.section])} &nbsp; / &nbsp; ${h(p.updated)}</div><h3><a href="/${h(p.path)}">${h(p.title)}</a></h3><p>${h(p.description)}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${h(t)}</span>`).join('')}</div><a class="item-link" href="/${h(p.path)}"><span>打开资料</span><span aria-hidden="true">↗</span></a></div></article>`;
 }
 function page(section, projects, release) {
   const home=!section, title=home?'个人网页资料库':SECTIONS[section];

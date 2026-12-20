@@ -26,6 +26,9 @@ test('only allowlisted assets, no hidden files, symlinks or private keys',()=>{
 });
 test('build keeps legacy song route but excludes repository/reference files',()=>{
   const plan=build();assert(plan.keys.includes('history/song/index.html'));
+  for(const key of ['history/wudai/index.html','history/wudai/yearbook/index.html','history/wudai/app.js','history/wudai/relief.png']) assert(plan.keys.includes(key));
+  const historyPage=fs.readFileSync(path.join(ROOT,'dist/history/index.html'),'utf8');
+  assert(historyPage.includes('href="/history/song/"') && historyPage.includes('href="/history/wudai/"'));
   for(const key of ['index.html','history/index.html','work/index.html','family/index.html']) assert(plan.keys.includes(key));
   assert(!plan.keys.some(k=>/AGENTS|PROJECT_STATUS|\.docx|\.git|publish\.json/.test(k)));
   for(const k of plan.keys.filter(x=>x.endsWith('.html'))){
