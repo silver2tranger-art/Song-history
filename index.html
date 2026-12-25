@@ -1467,7 +1467,7 @@ main{width:min(1450px,calc(100% - 48px));padding:0 0 28px}
         <div class="map-copy">
           <div class="map-kicker">时代格局 · 对应时期参考图</div><h3 id="map-title"></h3>
           <p id="map-desc"></p>
-          <div class="map-powers" id="map-powers"></div><a id="map-fullsize" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;font-size:.84rem">查看原尺寸地图 ↗</a><p class="map-note">这是所选年份对应的历史地图时段，并非逐年精确疆界。阅读某一政权的完整史纲：</p><div class="map-links" id="map-archive-links"></div>
+          <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:14px"><div class="map-kicker">所选年份 · 政权格局</div><h4 id="snapshot-title" style="margin:0 0 6px;font-size:1.12rem"></h4><p id="snapshot-desc"></p><div class="map-powers" id="map-powers"></div></div><a id="map-fullsize" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;font-size:.84rem">查看原尺寸地图 ↗</a><p class="map-note">这是所选年份对应的历史地图时段，并非逐年精确疆界。阅读某一政权的完整史纲：</p><div class="map-links" id="map-archive-links"></div>
         </div>
       </div>
     <p class="map-caption">地图资料：中国历史地图集（dituji.com） · 图片为历史时期概览。当前年份同时驱动年表与大事记。</p></section>
@@ -1571,7 +1571,7 @@ main{width:min(1450px,calc(100% - 48px));padding:0 0 28px}
     const statusText = s => s === 'active' ? '当前在场' : s === 'future' ? '尚未建立' : '已经灭亡';
     const statusShort = s => s === 'active' ? '在场' : s === 'future' ? '未建立' : '已灭亡';
     function renderLifelines(y) {$('#lifelines').innerHTML = polities.map(p => {const s = status(p, y); const currentMarker = s === 'active' ? `<span class="now-marker" style="left:${pct(y)}%" aria-hidden="true"></span>` : ''; return `<article class="lifeline" data-status="${s}" style="--tone:${s === 'active' ? p.color : s === 'future' ? '#748093' : '#9a7a72'}"><div class="life-name"><strong title="${p.name}">${p.name}</strong></div><span class="life-boundary">${p.start}</span><div class="track" aria-label="${p.name}，${p.start}年至${p.end}年，${statusText(s)}"><span class="track-fill" style="left:${pct(p.start)}%;width:${pct(Math.min(p.end, MAX)) - pct(p.start)}%"></span>${currentMarker}</div><span class="life-boundary">${p.end}</span><span class="status-tag" data-short="${statusShort(s)}">${statusText(s)}</span></article>`}).join('')}
-    function renderMap(y) {const m = maps.find(x => y >= x.from && y <= x.to) || maps.at(-1); const s = snapshots.find(x => y <= x.to) || snapshots.at(-1); const img = $('#mapImg'); if (img.src !== m.src) img.src = m.src; $('#map-fullsize').href=m.src; $('#map-title').textContent = m.badge; $('#map-desc').textContent = m.caption; $('#map-powers').innerHTML = s.powers.map(x => `<span>${x}</span>`).join('')}
+    function renderMap(y) {const m = maps.find(x => y >= x.from && y <= x.to) || maps.at(-1); const s = snapshots.find(x => y <= x.to) || snapshots.at(-1); const img = $('#mapImg'); if (img.src !== m.src) img.src = m.src; $('#map-fullsize').href=m.src; $('#map-title').textContent = m.badge; $('#map-desc').textContent = m.caption; $('#snapshot-title').textContent=s.title; $('#snapshot-desc').textContent=s.desc; $('#map-powers').innerHTML = s.powers.map(x => `<span>${x}</span>`).join('')}
     function buildEventRecords() {
       const records = events.map(([year, title, description], index) => ({id: `event-${year}-${index}`, year, title, description, polities: [...(eventTags[year] || [])], tags: [], importance: 2}));
       polities.forEach(p => p.events.forEach(([year, title], index) => {
