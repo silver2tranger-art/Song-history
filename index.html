@@ -1376,12 +1376,47 @@
       }
 
     }
-  </style>
+  /* Song atlas edition: independent page; no changes to source data or controls. */
+:root{--paper:#f5efdf;--paper-deep:#e8dbc1;--ink:#322c24;--muted:#6e614f;--cinnabar:#a63823;--line:#d8c9ac;--shadow:0 6px 22px #382e1910;--display:Georgia,"Songti SC","STSong","SimSun",serif}
+body{background-color:var(--paper);background-image:radial-gradient(ellipse at 20% 0,#fffaf0,transparent 53rem);font-family:system-ui,"Microsoft YaHei",sans-serif}
+.edition-head,.edition-intro,main{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+.edition-head{display:flex;align-items:center;gap:28px;min-height:80px;border-bottom:1px solid var(--line)}
+.edition-brand{display:flex;align-items:center;gap:12px;margin-right:auto}.edition-seal{display:grid;place-items:center;width:42px;height:44px;background:#a63823;color:#fffae9;border:3px double #ffdfc3;outline:1px solid #a63823;border-radius:4px 6px 3px 5px;font:bold 29px var(--display)}
+.edition-brand a{display:block;color:var(--muted);font-size:11px;letter-spacing:.14em;text-decoration:none}.edition-brand strong{font:700 21px var(--display);letter-spacing:.07em}
+.edition-head nav{display:flex;align-items:center;gap:26px}.edition-head nav a,.reader-links a{color:var(--ink);font-size:14px;text-decoration:none}.edition-head nav a:hover,.reader-links a:hover{color:var(--cinnabar);text-decoration:underline}
+.guide-button,#close-reader{border:1px solid #cdbfa7;color:var(--ink);background:#fcf8ed;padding:6px 13px;border-radius:6px;cursor:pointer}
+.edition-intro{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr);margin-top:26px;overflow:hidden;border:1px solid var(--line);background:#fffaef;border-radius:10px}
+.edition-copy{align-self:center;padding:clamp(22px,3.5vw,54px)}.edition-index,.section-kicker{font:600 .73rem/1.6 system-ui,sans-serif;letter-spacing:.16em;color:var(--cinnabar)}.edition-index span{padding:0 .55em;color:#b9a588}
+.edition-copy h1{font:700 clamp(36px,4.7vw,66px)/1.13 var(--display);letter-spacing:.065em;margin:14px 0}.edition-copy h1 span{display:block;font-size:.5em;font-weight:500;letter-spacing:.12em;margin-top:9px}.edition-copy p{max-width:32em;color:var(--muted);line-height:1.7;margin:12px 0 18px}.edition-dates{display:flex;align-items:center;gap:10px;color:var(--cinnabar)}.edition-dates b{font:600 19px Georgia,serif}.edition-dates i{width:32px;border-top:1px solid #b38b65}.edition-dates span{font-size:12px;color:var(--muted)}
+.edition-map{margin:0;position:relative;min-width:0;overflow:hidden;isolation:isolate;background:#e5d1a6}.edition-map svg{position:absolute;width:100%;height:100%;inset:0}.edition-map:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#fffaef 1%,transparent 34%);pointer-events:none}.edition-map figcaption{z-index:1;position:absolute;bottom:10px;right:12px;padding:2px 7px;background:#fffaefe6;color:#665642;font-size:11px;letter-spacing:.08em}
+main{padding-top:0}.section{border-color:var(--line);border-radius:10px;background:#fffaf0;box-shadow:var(--shadow);scroll-margin-top:100px}.section-head{padding-bottom:14px;border-bottom:1px solid var(--line)}.section-title,.big-year,h2,h3{font-family:var(--display)}.section-kicker{margin-bottom:6px}.time-panel:before{background:#fcf8ed}.big-year{font-weight:600}.quick-years button,.event-filter-buttons button,.archive-tabs button{border-radius:6px}
+#reader-dialog{width:min(480px,calc(100% - 32px));max-height:85dvh;padding:clamp(20px,4vw,36px);border:1px solid #bcaa8b;border-radius:10px;background:#fffaf0;color:var(--ink);box-shadow:0 16px 80px #281e1740}#reader-dialog::backdrop{background:#2c291e70}.reader-top,.reader-links{display:flex;align-items:center;justify-content:space-between;gap:10px}.reader-top button{font-size:13px}#reader-dialog h2{font-size:27px;margin:12px 0 4px}#reader-dialog p,#reader-dialog li{font-size:15px;color:var(--muted)}#reader-dialog ol{padding-left:22px}#reader-dialog li{padding:5px 0}#reader-dialog li b{color:var(--ink);margin-right:8px}.reader-links{border-top:1px solid var(--line);padding-top:14px}.reader-links a{font-size:13px;color:var(--cinnabar)}
+:focus-visible{outline:3px solid #a63823;outline-offset:3px}
+@media(max-width:700px){.edition-head,.edition-intro,main{width:calc(100% - 24px)}.edition-head{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:12px 0 0}.edition-brand{margin:0}.edition-head nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:6px;border-top:1px solid var(--line);margin-top:7px}.edition-head nav a{padding:7px 2px}.edition-brand strong{font-size:18px}.edition-seal{width:32px;height:36px;font-size:23px}.guide-button{grid-area:1/2;font-size:13px}.edition-intro{margin-top:14px;grid-template-columns:minmax(0,1fr) 30%}.edition-copy{padding:18px 0 16px 15px}.edition-copy h1{font-size:32px}.edition-copy p{font-size:13px}.edition-dates{flex-wrap:wrap;gap:6px}.edition-dates span{flex-basis:100%}.edition-map figcaption{right:4px;bottom:5px;font-size:9px}.timeline-slot{margin:14px 0}.section{scroll-margin-top:86px}.edition-head a,.guide-button{min-height:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:700px){.time-panel:not(.is-stuck) .quick-years{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;max-height:none}.time-panel:not(.is-stuck) .quick-years button{font-size:11px;padding:3px 6px}}
+</style>
 </head>
 
 <body>
-  <header class="hero"><img src="images/embedded-1.png" alt="宋朝及东亚历史时间线，907年至1279年交互式历史长卷首图"></header>
-  <p class="hero-caption">沿时间与地理两条线索，观察宋、辽、西夏、金与蒙古的兴替、交锋、和议与融合。</p>
+<header class="edition-head">
+    <div class="edition-brand"><span class="edition-seal" aria-hidden="true">宋</span><div><a href="/history/">拾页 · 兴趣与历史</a><strong>东亚历史图志</strong></div></div>
+    <nav aria-label="本卷目录"><a href="#map">形势地图</a><a href="#events">年表与大事记</a><a href="#archive">政权档案</a></nav>
+    <button type="button" id="read-guide" class="guide-button" aria-haspopup="dialog">新手导读</button>
+  </header>
+  <div class="edition-intro">
+    <div class="edition-copy"><div class="edition-index">历史图志 <span>／</span> 卷二</div>
+      <h1>宋辽之间<span>同时代的东亚</span></h1>
+      <p>一纸和约，改变了谁的疆界？选一个年份，对照地图与大事记，读懂八个政权的兴替。</p>
+      <div class="edition-dates"><b>907</b><i></i><b>1279</b><span>五代开端至南宋覆亡</span></div>
+    </div>
+    <figure class="edition-map" aria-label="原卷首图局部，为装饰性概览，不代表所选年份"><svg viewBox="1125 20 590 694" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="images/embedded-1.png" width="1731" height="909"/></svg><figcaption>卷首舆图 · 局部</figcaption></figure>
+  </div>
+  <dialog id="reader-dialog" aria-labelledby="reader-title"><div class="reader-top"><span class="edition-index">读图指南</span><button type="button" id="close-reader" aria-label="关闭导读">关闭 ×</button></div>
+    <h2 id="reader-title">从一个年份读起</h2><p>初次打开停在 1141 年。先看宋金为何南北对峙，再把时间拨回 1127 年，对照两幅格局。</p>
+    <ol><li><b>定年代</b>拖动年份，或直接点一个关键年份。</li><li><b>看空间</b>在政权生命线辨认谁已登场，再看同一时期的地图。</li><li><b>追线索</b>按政权筛选大事记，点进档案读事件与意义。</li></ol>
+    <div class="reader-links"><a href="images/embedded-1.png" target="_blank" rel="noopener">查看完整卷首图 ↗</a><a href="/history/wudai/">前卷：五代十国 →</a></div>
+  </dialog>
   <main>
     <div class="timeline-sentinels" aria-hidden="true">
       <span class="timeline-sentinel timeline-sentinel-enter" id="timeline-sentinel-enter"></span>
@@ -1766,6 +1801,9 @@
     timelineResizeObserver.observe(timeline);
     addEventListener('resize', measureTimelineExpandedHeight, {passive: true});
     setCurrentYear(state.currentYear); renderArchive(); measureTimelineExpandedHeight();
+  </script>
+<script>
+    (()=>{const dlg=document.querySelector('#reader-dialog');document.querySelector('#read-guide').addEventListener('click',()=>dlg.showModal());document.querySelector('#close-reader').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}})})();
   </script>
 </body>
 
