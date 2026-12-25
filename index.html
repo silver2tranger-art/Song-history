@@ -1395,14 +1395,31 @@ main{padding-top:0}.section{border-color:var(--line);border-radius:10px;backgrou
 @media(max-width:700px){.edition-head,.edition-intro,main{width:calc(100% - 24px)}.edition-head{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:12px 0 0}.edition-brand{margin:0}.edition-head nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:6px;border-top:1px solid var(--line);margin-top:7px}.edition-head nav a{padding:7px 2px}.edition-brand strong{font-size:18px}.edition-seal{width:32px;height:36px;font-size:23px}.guide-button{grid-area:1/2;font-size:13px}.edition-intro{margin-top:14px;grid-template-columns:minmax(0,1fr) 30%}.edition-copy{padding:18px 0 16px 15px}.edition-copy h1{font-size:32px}.edition-copy p{font-size:13px}.edition-dates{flex-wrap:wrap;gap:6px}.edition-dates span{flex-basis:100%}.edition-map figcaption{right:4px;bottom:5px;font-size:9px}.timeline-slot{margin:14px 0}.section{scroll-margin-top:86px}.edition-head a,.guide-button{min-height:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:700px){.time-panel:not(.is-stuck) .quick-years{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;max-height:none}.time-panel:not(.is-stuck) .quick-years button{font-size:11px;padding:3px 6px}}
+/* Two independent reading views, one shared time state. */
+[hidden]{display:none!important}
+.edition-head{width:min(1450px,calc(100% - 48px));min-height:76px}
+.edition-head nav{align-self:stretch;gap:32px;justify-content:center;margin-right:auto}
+.edition-head nav button{border:0;border-bottom:3px solid transparent;background:none;color:var(--ink);font:500 15px/1.3 system-ui,sans-serif;padding:0 4px;cursor:pointer;white-space:nowrap}
+.edition-head nav button[aria-pressed=true]{border-color:var(--cinnabar);color:var(--cinnabar);font-weight:700}
+.edition-brand strong{white-space:nowrap}.edition-brand small{font:12px Georgia,serif;color:var(--muted);margin-left:8px;white-space:nowrap}
+.guide-actions{display:flex;gap:7px;align-items:center}.guide-button{white-space:nowrap}
+.edition-intro{display:none}
+main{width:min(1450px,calc(100% - 48px));padding:0 0 28px}
+.timeline-slot{margin:16px 0}.time-panel{padding:16px 24px}.time-readout{align-items:center}.time-panel .big-year{font-size:clamp(2.15rem,4vw,3.45rem)}.time-panel .range-wrap{margin-top:12px}.timeline-slot:not(.is-stuck) .time-panel{display:grid;grid-template-columns:minmax(200px,1fr) minmax(320px,2.5fr);gap:24px;align-items:center}.timeline-slot:not(.is-stuck) .time-readout{display:block}.timeline-slot:not(.is-stuck) .phase{text-align:left;font-size:.87rem;margin-top:8px}.timeline-slot:not(.is-stuck) .range-wrap{margin:0}
+#map-view .section{margin:0 0 16px;padding:0;overflow:hidden}.map-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,31%);min-height:0;border-radius:0;align-items:stretch;background:#e9eee9}.map-stage>img{position:static!important;width:100%;height:100%;max-height:68vh;object-fit:contain;background:#e7e8df;display:block}.map-copy{border-left:1px solid var(--line);padding:25px!important}.map-copy h3{font-size:1.65rem}.map-copy .map-kicker{color:var(--cinnabar);font-size:.75rem;letter-spacing:.16em;font-weight:600;margin-bottom:12px}.map-copy .map-note{color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:14px;font-size:.82rem}.map-copy .map-links{display:flex;flex-wrap:wrap;gap:7px}.map-links button{border:1px solid var(--line);background:#fcf5e5;color:var(--ink);font:inherit;font-size:.8rem;border-radius:5px;padding:5px 10px;cursor:pointer}.map-links button:hover{border-color:var(--cinnabar);color:var(--cinnabar)}.map-caption{font-size:.8rem;margin:0;padding:8px 16px;border-top:1px solid var(--line);color:var(--muted)}
+#chart-view .section{margin:0 0 14px;padding:24px}#chart-view .section-head{margin-bottom:18px}.chart-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.chart-heading p{font-size:.9rem;color:var(--muted);margin:0}
+#archive-reader{width:min(1050px,calc(100% - 24px));max-height:88dvh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fffaf0;color:var(--ink);padding:0;box-shadow:0 16px 60px #3e281b44}#archive-reader::backdrop{background:#342b1e80}#archive-reader .reader-top{position:sticky;top:0;background:#fffaf0;border-bottom:1px solid var(--line);z-index:4;padding:12px 22px}#archive-reader .reader-top button{border:1px solid var(--line);background:#fcf8ed;border-radius:5px;padding:4px 10px;cursor:pointer}#archive-reader .section{margin:0;border:0;box-shadow:none}
+.sources{box-shadow:none;margin-top:24px;padding:18px!important;font-size:.85rem}.sources h2{font-size:1.1rem}
+@media(max-width:760px){.edition-head,main{width:calc(100% - 20px)}.edition-head{grid-template-columns:minmax(0,1fr) auto;min-height:0;gap:7px}.edition-brand strong{font-size:17px}.edition-brand small{display:none}.guide-actions{gap:4px}.guide-button{padding:5px 7px;font-size:12px}.edition-head nav{width:100%;gap:12px;justify-content:stretch;margin:0}.edition-head nav button{flex:1;padding:10px 0;font-size:14px}.timeline-slot{margin:10px 0}.timeline-slot:not(.is-stuck) .time-panel{display:block;padding:14px}.timeline-slot:not(.is-stuck) .time-readout{display:flex;gap:8px;align-items:center}.timeline-slot:not(.is-stuck) .phase{margin:0;max-width:58%;font-size:.81rem;text-align:right}.timeline-slot:not(.is-stuck) .range-wrap{margin-top:9px}.map-stage{display:flex;flex-direction:column}.map-stage>img{height:auto;max-height:57vh;object-fit:contain}.map-copy{padding:18px!important;border-left:0;border-top:1px solid var(--line)}.map-copy h3{font-size:1.4rem}.map-caption{font-size:.73rem}#chart-view .section{padding:14px}.chart-heading{display:block}.chart-heading p{margin-top:6px}#archive-reader .section{padding:18px 12px}#archive-reader .reader-top{padding:9px 12px}}
+
 </style>
 </head>
 
 <body>
 <header class="edition-head">
-    <div class="edition-brand"><span class="edition-seal" aria-hidden="true">宋</span><div><a href="/history/">拾页 · 兴趣与历史</a><strong>东亚历史图志</strong></div></div>
-    <nav aria-label="本卷目录"><a href="#map">形势地图</a><a href="#events">年表与大事记</a><a href="#archive">政权档案</a></nav>
-    <button type="button" id="read-guide" class="guide-button" aria-haspopup="dialog">新手导读</button>
+    <div class="edition-brand"><span class="edition-seal" aria-hidden="true">宋</span><div><a href="/history/">拾页 · 兴趣与历史</a><strong>宋辽 · 东亚图志</strong><small>907 — 1279</small></div></div>
+    <nav aria-label="本卷阅读模式"><button type="button" data-view="map" aria-pressed="true" aria-controls="map-view">形势地图</button><button type="button" data-view="chart" aria-pressed="false" aria-controls="chart-view">年表与大事记</button></nav>
+    <div class="guide-actions"><button type="button" id="open-archive" class="guide-button" aria-haspopup="dialog">政权档案</button><button type="button" id="read-guide" class="guide-button" aria-haspopup="dialog">新手导读</button></div>
   </header>
   <div class="edition-intro">
     <div class="edition-copy"><div class="edition-index">历史图志 <span>／</span> 卷二</div>
@@ -1413,8 +1430,8 @@ main{padding-top:0}.section{border-color:var(--line);border-radius:10px;backgrou
     <figure class="edition-map" aria-label="原卷首图局部，为装饰性概览，不代表所选年份"><svg viewBox="1125 20 590 694" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="images/embedded-1.png" width="1731" height="909"/></svg><figcaption>卷首舆图 · 局部</figcaption></figure>
   </div>
   <dialog id="reader-dialog" aria-labelledby="reader-title"><div class="reader-top"><span class="edition-index">读图指南</span><button type="button" id="close-reader" aria-label="关闭导读">关闭 ×</button></div>
-    <h2 id="reader-title">从一个年份读起</h2><p>初次打开停在 1141 年。先看宋金为何南北对峙，再把时间拨回 1127 年，对照两幅格局。</p>
-    <ol><li><b>定年代</b>拖动年份，或直接点一个关键年份。</li><li><b>看空间</b>在政权生命线辨认谁已登场，再看同一时期的地图。</li><li><b>追线索</b>按政权筛选大事记，点进档案读事件与意义。</li></ol>
+    <h2 id="reader-title">从一个年份读起</h2><p>初次打开停在 1141 年。先看宋金为何南北对峙，再把时间拨回 1127 年，对照两幅格局。顶栏可以在地图和年表之间切换，选择的年份不会改变。</p>
+    <ol><li><b>定年代</b>拖动年份，或直接点一个关键年份。</li><li><b>看空间</b>地图呈现时代格局，侧栏解释主要势力；年表呈现八个政权的生命线。</li><li><b>追线索</b>在年表按政权筛选大事记；也可以从两种模式打开同一政权档案。</li></ol>
     <div class="reader-links"><a href="images/embedded-1.png" target="_blank" rel="noopener">查看完整卷首图 ↗</a><a href="/history/wudai/">前卷：五代十国 →</a></div>
   </dialog>
   <main>
@@ -1425,7 +1442,7 @@ main{padding-top:0}.section{border-color:var(--line);border-radius:10px;backgrou
     <div class="timeline-slot" id="timeline-slot">
       <section class="section time-panel" id="timeline" aria-labelledby="timeline-title">
         <div class="time-readout">
-          <div><span class="section-kicker" id="timeline-title">01 · 时间总览</span>
+          <div><span class="section-kicker" id="timeline-title">时间总览 · 两个视图联动</span>
             <div class="big-year"><span id="year-number">1141</span><small style="font-size:.28em">年</small></div>
           </div>
           <div class="phase" id="phase-text">绍兴和议前后：宋金南北对峙格局形成</div>
@@ -1440,9 +1457,24 @@ main{padding-top:0}.section{border-color:var(--line);border-radius:10px;backgrou
       </section>
     </div>
 
-    <section class="section" id="lifecycles">
+<div id="map-view" aria-label="形势地图">    <section class="section" id="map">
+      <div class="section-head" hidden>
+        <div><span class="section-kicker">03 · 地理空间</span>
+          <h2 class="section-title">势力格局概览</h2>
+        </div>
+      </div>
+      <div class="map-stage"><img id="mapImg" alt="随当前年份切换的历史地图" decoding="async" draggable="false">
+        <div class="map-copy">
+          <div class="map-kicker">时代格局 · 对应时期参考图</div><h3 id="map-title"></h3>
+          <p id="map-desc"></p>
+          <div class="map-powers" id="map-powers"></div><a id="map-fullsize" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;font-size:.84rem">查看原尺寸地图 ↗</a><p class="map-note">这是所选年份对应的历史地图时段，并非逐年精确疆界。阅读某一政权的完整史纲：</p><div class="map-links" id="map-archive-links"></div>
+        </div>
+      </div>
+    <p class="map-caption">地图资料：中国历史地图集（dituji.com） · 图片为历史时期概览。当前年份同时驱动年表与大事记。</p></section>
+
+</div><div id="chart-view" aria-label="年表与大事记" hidden>    <section class="section" id="lifecycles">
       <div class="section-head">
-        <div><span class="section-kicker">02 · 政权生命周期</span>
+        <div><span class="section-kicker">01 · 政权生命周期</span>
           <h2 class="section-title">兴起、延续与退场</h2>
         </div>
       </div>
@@ -1451,24 +1483,9 @@ main{padding-top:0}.section{border-color:var(--line);border-radius:10px;backgrou
       <div class="lifelines" id="lifelines"></div>
     </section>
 
-    <section class="section" id="map">
-      <div class="section-head">
-        <div><span class="section-kicker">03 · 地理空间</span>
-          <h2 class="section-title">势力格局概览</h2>
-        </div>
-      </div>
-      <div class="map-stage"><img id="mapImg" alt="随当前年份切换的历史地图" decoding="async" draggable="false">
-        <div class="map-copy">
-          <h3 id="map-title"></h3>
-          <p id="map-desc"></p>
-          <div class="map-powers" id="map-powers"></div>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="events">
       <div class="section-head">
-        <div><span class="section-kicker">04 · 大事记</span>
+        <div><span class="section-kicker">02 · 大事记</span>
           <h2 class="section-title">按时间顺序浏览大事</h2>
         </div>
       </div>
@@ -1481,9 +1498,9 @@ main{padding-top:0}.section{border-color:var(--line);border-radius:10px;backgrou
       </div>
     </section>
 
-    <section class="section" id="archive">
+</div><dialog id="archive-reader" aria-label="政权档案"><div class="reader-top"><span class="edition-index">史纲 · 政权档案</span><button type="button" id="close-archive">关闭 ×</button></div>    <section class="section" id="archive">
       <div class="section-head">
-        <div><span class="section-kicker">05 · 政权档案</span>
+        <div><span class="section-kicker">政权档案</span>
           <h2 class="section-title">起源、发展与结局</h2>
         </div>
       </div>
@@ -1491,7 +1508,7 @@ main{padding-top:0}.section{border-color:var(--line);border-radius:10px;backgrou
       <div class="archive-content" id="archive-content"></div>
     </section>
 
-    <section class="section sources"><span class="section-kicker">资料说明</span>
+</dialog>    <section class="section sources"><span class="section-kicker">资料说明</span>
       <h2 class="section-title">关于图像与内容</h2>
       <p>本网页图片来源为 <a href="https://www.dituji.com/" target="_blank"
           rel="noopener noreferrer">中国历史地图集（dituji.com）</a>。地图用于辅助理解历史空间关系；政权疆域随时间变化，页面中的概览不应替代专业历史地图与学术研究。</p>
@@ -1554,7 +1571,7 @@ main{padding-top:0}.section{border-color:var(--line);border-radius:10px;backgrou
     const statusText = s => s === 'active' ? '当前在场' : s === 'future' ? '尚未建立' : '已经灭亡';
     const statusShort = s => s === 'active' ? '在场' : s === 'future' ? '未建立' : '已灭亡';
     function renderLifelines(y) {$('#lifelines').innerHTML = polities.map(p => {const s = status(p, y); const currentMarker = s === 'active' ? `<span class="now-marker" style="left:${pct(y)}%" aria-hidden="true"></span>` : ''; return `<article class="lifeline" data-status="${s}" style="--tone:${s === 'active' ? p.color : s === 'future' ? '#748093' : '#9a7a72'}"><div class="life-name"><strong title="${p.name}">${p.name}</strong></div><span class="life-boundary">${p.start}</span><div class="track" aria-label="${p.name}，${p.start}年至${p.end}年，${statusText(s)}"><span class="track-fill" style="left:${pct(p.start)}%;width:${pct(Math.min(p.end, MAX)) - pct(p.start)}%"></span>${currentMarker}</div><span class="life-boundary">${p.end}</span><span class="status-tag" data-short="${statusShort(s)}">${statusText(s)}</span></article>`}).join('')}
-    function renderMap(y) {const m = maps.find(x => y >= x.from && y <= x.to) || maps.at(-1); const s = snapshots.find(x => y <= x.to) || snapshots.at(-1); const img = $('#mapImg'); if (img.src !== m.src) img.src = m.src; $('#map-title').textContent = m.badge; $('#map-desc').textContent = m.caption; $('#map-powers').innerHTML = s.powers.map(x => `<span>${x}</span>`).join('')}
+    function renderMap(y) {const m = maps.find(x => y >= x.from && y <= x.to) || maps.at(-1); const s = snapshots.find(x => y <= x.to) || snapshots.at(-1); const img = $('#mapImg'); if (img.src !== m.src) img.src = m.src; $('#map-fullsize').href=m.src; $('#map-title').textContent = m.badge; $('#map-desc').textContent = m.caption; $('#map-powers').innerHTML = s.powers.map(x => `<span>${x}</span>`).join('')}
     function buildEventRecords() {
       const records = events.map(([year, title, description], index) => ({id: `event-${year}-${index}`, year, title, description, polities: [...(eventTags[year] || [])], tags: [], importance: 2}));
       polities.forEach(p => p.events.forEach(([year, title], index) => {
@@ -1723,7 +1740,7 @@ main{padding-top:0}.section{border-color:var(--line);border-radius:10px;backgrou
         renderArchive();
         if (!closing && matchMedia('(max-width:720px)').matches) requestAnimationFrame(() => $('#archive-event-detail')?.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
       }));
-      $('[data-view-year]')?.addEventListener('click', event => setCurrentYear(+event.currentTarget.dataset.viewYear));
+      $('[data-view-year]')?.addEventListener('click', event => {setCurrentYear(+event.currentTarget.dataset.viewYear);const dlg=document.querySelector('#archive-reader');if(dlg.open)dlg.close()});
     }
     function render() {const y = state.currentYear; $('#year-number').textContent = y; $('#phase-text').textContent = (phases.find(x => y <= x[0]) || phases.at(-1))[1]; renderLifelines(y); renderMap(y); renderChronicle(y)}
     function setCurrentYear(year) {state.currentYear = Math.max(MIN, Math.min(MAX, +year)); $('#year-range').value = state.currentYear; render()}
@@ -1805,6 +1822,15 @@ main{padding-top:0}.section{border-color:var(--line);border-radius:10px;backgrou
 <script>
     (()=>{const dlg=document.querySelector('#reader-dialog');document.querySelector('#read-guide').addEventListener('click',()=>dlg.showModal());document.querySelector('#close-reader').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}})})();
   </script>
+<script>
+(()=>{let view='map';const tabs=[...document.querySelectorAll('[data-view]')];const dlg=document.querySelector('#archive-reader');
+function switchTo(v){if(view===v)return;view=v;document.querySelector('#map-view').hidden=v!=='map';document.querySelector('#chart-view').hidden=v!=='chart';tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.view===v)));window.scrollTo({top:0,behavior:'instant'});if(v==='chart')requestAnimationFrame(()=>renderChronicle(state.currentYear));}
+tabs.forEach(b=>b.addEventListener('click',()=>switchTo(b.dataset.view)));
+function archive(id){if(id){state.selectedArchive=id;state.selectedArchiveEvent=null;renderArchive()}dlg.showModal()}
+document.querySelector('#open-archive').addEventListener('click',()=>archive());document.querySelector('#close-archive').addEventListener('click',()=>dlg.close());
+const links=document.querySelector('#map-archive-links');polities.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.name;b.addEventListener('click',()=>archive(p.id));links.append(b)});
+})();
+</script>
 </body>
 
 </html>
