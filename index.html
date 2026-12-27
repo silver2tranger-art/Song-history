@@ -1,1836 +1,233 @@
-<!doctype html>
-<html lang="zh-CN">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="宋朝及同时代东亚政权互动历史时间线">
-  <title>宋朝及东亚历史时间线</title>
-  <!-- 网页分享信息 -->
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>并立的时代 · 辽宋夏金与同时代的东亚</title>
+<meta name="description" content="1044 年，西夏为何一边与北宋议和，一边迎战辽军？从八个政权的故事出发，用 12 幅分期地图读懂 907—1279 年的东亚。">
+<link rel="canonical" href="https://tztzxg.xyz/history/song/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="宋朝及东亚历史时间线">
-<meta property="og:description" content="沿时间与地理两条线索，观察宋、辽、西夏、金与蒙古的兴替、交锋、和议与融合。">
+<meta property="og:title" content="并立的时代 · 辽宋夏金与同时代的东亚">
+<meta property="og:description" content="1044 年，西夏为何一边与北宋议和，一边迎战辽军？从八个政权的故事出发，用 12 幅分期地图读懂 907—1279 年的东亚。">
 <meta property="og:url" content="https://tztzxg.xyz/history/song/">
-
-<meta property="og:image"
-      content="https://tztzxg.xyz/history/song/images/share-cover.jpg">
-
-<link rel="image_src"
-      href="https://tztzxg.xyz/history/song/images/share-cover.jpg">
-
-<link rel="image_src" href="https://tztzxg.xyz/history/song/images/embedded-1.png">
-  <style>
-    :root {
-      --paper: #f5ead3;
-      --paper-deep: #e8d4ad;
-      --ink: #2d2118;
-      --muted: #786650;
-      --cinnabar: #8d2f1d;
-      --gold: #aa7d35;
-      --line: rgba(85, 57, 31, .22);
-      --shadow: 0 18px 50px rgba(61, 39, 19, .14);
-      --active: #4e6d51;
-      --future: #748093;
-      --ended: #9a7a72
-    }
-
-    * {
-      box-sizing: border-box
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%
-    }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
-      line-height: 1.75;
-      background-image: radial-gradient(circle at 15% 10%, rgba(255, 255, 255, .65), transparent 35%), repeating-linear-gradient(0deg, rgba(92, 58, 20, .025) 0, rgba(92, 58, 20, .025) 1px, transparent 1px, transparent 5px)
-    }
-
-    a {
-      color: var(--cinnabar);
-      text-underline-offset: 3px
-    }
-
-    button,
-    input {
-      font: inherit
-    }
-
-    .hero {
-      width: min(1180px, 100%);
-      margin: 0 auto;
-      overflow: hidden;
-      background: #cab188
-    }
-
-    .hero img {
-      display: block;
-      width: 100%;
-      height: auto;
-      object-fit: contain
-    }
-
-    main {
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 44px 0 72px
-    }
-
-    .section {
-      margin: 26px 0;
-      padding: clamp(20px, 4vw, 40px);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(255, 250, 238, .68);
-      box-shadow: var(--shadow)
-    }
-
-    .section-head {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-bottom: 24px
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: clamp(1.35rem, 3vw, 2rem);
-      line-height: 1.25
-    }
-
-    .section-kicker {
-      display: block;
-      color: var(--cinnabar);
-      font-size: .74rem;
-      letter-spacing: .14em;
-      margin-bottom: 4px
-    }
-
-    .time-panel {
-      position: relative;
-      z-index: 20;
-      background: rgba(247, 236, 214, .94);
-      backdrop-filter: blur(12px)
-    }
-
-    .time-readout {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 18px
-    }
-
-    .big-year {
-      font-size: clamp(3.2rem, 9vw, 6.7rem);
-      font-weight: 800;
-      line-height: .9;
-      color: var(--cinnabar);
-      font-variant-numeric: tabular-nums
-    }
-
-    .phase {
-      font-size: 1.05rem;
-      color: var(--muted);
-      text-align: right
-    }
-
-    .range-wrap {
-      margin-top: 26px
-    }
-
-    .range-labels {
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: .82rem
-    }
-
-    input[type=range] {
-      width: 100%;
-      accent-color: var(--cinnabar);
-      cursor: pointer
-    }
-
-    input[type=range]:focus {
-      outline: none
-    }
-
-    input[type=range]:focus-visible {
-      outline: 2px solid rgba(141, 47, 29, .42);
-      outline-offset: 3px;
-      border-radius: 999px
-    }
-
-    .quick-years {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 16px
-    }
-
-    .quick-years button {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: #fff9ec;
-      padding: 6px 12px;
-      color: var(--ink);
-      cursor: pointer
-    }
-
-    .quick-years button:hover,
-    .quick-years button:focus-visible {
-      border-color: var(--cinnabar);
-      color: var(--cinnabar)
-    }
-
-    .legend {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin: -8px 0 18px;
-      color: var(--muted);
-      font-size: .86rem
-    }
-
-    .legend i {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 5px
-    }
-
-    .legend .active {
-      background: var(--active)
-    }
-
-    .legend .future {
-      background: var(--future)
-    }
-
-    .legend .ended {
-      background: var(--ended)
-    }
-
-    .lifelines {
-      display: grid;
-      gap: 15px
-    }
-
-    .lifeline {
-      --tone: #6f604c;
-      display: grid;
-      grid-template-columns: minmax(92px, 128px) 52px minmax(180px, 1fr) 52px minmax(82px, auto);
-      gap: 12px;
-      align-items: center;
-      padding: 12px;
-      border-radius: 12px;
-      transition: .2s;
-      background: rgba(255, 255, 255, .35)
-    }
-
-    .lifeline[data-status="active"] {
-      --tone: var(--active);
-      background: rgba(78, 109, 81, .09)
-    }
-
-    .lifeline[data-status="future"] {
-      --tone: var(--future);
-      background: rgba(116, 128, 147, .1)
-    }
-
-    .lifeline[data-status="ended"] {
-      --tone: var(--ended);
-      background: rgba(154, 122, 114, .1)
-    }
-
-    .life-name {
-      min-width: 0
-    }
-
-    .life-name strong {
-      display: block;
-      font-size: 1.05rem
-    }
-
-    .life-boundary {
-      color: var(--muted);
-      font-size: .88rem;
-      font-weight: 700;
-      text-align: center;
-      font-variant-numeric: tabular-nums
-    }
-
-    .status-tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--tone);
-      color: #fff;
-      font-size: .75rem
-    }
-
-    .track {
-      position: relative;
-      height: 18px;
-      border-radius: 999px;
-      background: rgba(73, 55, 36, .11);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, .12)
-    }
-
-    .track-fill {
-      position: absolute;
-      top: 0;
-      height: 100%;
-      border-radius: 999px;
-      background: var(--tone);
-      opacity: .8
-    }
-
-    .now-marker {
-      position: absolute;
-      top: 50%;
-      width: 12px;
-      height: 12px;
-      border: 3px solid #fff4dc;
-      border-radius: 50%;
-      background: var(--cinnabar);
-      box-shadow: 0 2px 5px rgba(61, 39, 19, .22);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 3
-    }
-
-    .empty {
-      padding: 28px;
-      text-align: center;
-      color: var(--muted);
-      border: 1px dashed var(--line);
-      border-radius: 12px
-    }
-
-    .map-stage {
-      position: relative;
-      min-height: 430px;
-      overflow: hidden;
-      border-radius: 14px;
-      background-image: linear-gradient(90deg, rgba(31, 22, 14, .78), rgba(31, 22, 14, .2)), url("images/embedded-1.png");
-      background-size: cover;
-      background-position: 70% center;
-      color: #fff
-    }
-
-    .map-copy {
-      position: relative;
-      z-index: 2;
-      width: min(480px, 90%);
-      padding: 42px
-    }
-
-    .map-copy h3 {
-      font-size: clamp(1.5rem, 4vw, 2.5rem);
-      margin: .1em 0
-    }
-
-    .map-copy p {
-      color: #f4e8d2
-    }
-
-    .map-powers {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px
-    }
-
-    .map-powers span {
-      padding: 4px 10px;
-      border: 1px solid rgba(255, 255, 255, .5);
-      border-radius: 999px;
-      background: rgba(15, 10, 6, .32);
-      backdrop-filter: blur(5px)
-    }
-
-    .chronicle {
-      display: grid;
-      gap: var(--chronicle-gap, 10px)
-    }
-
-    .chronicle-item {
-      display: grid;
-      grid-template-columns: 74px 1fr;
-      gap: 14px;
-      padding: 12px 14px;
-      height: var(--chronicle-row-height, 116px);
-      overflow: hidden;
-      border-left: 3px solid var(--gold);
-      background: rgba(255, 255, 255, .44);
-      scroll-snap-align: start;
-      scroll-snap-stop: always
-    }
-
-    .chronicle-year {
-      font-weight: 800;
-      color: var(--cinnabar);
-      font-variant-numeric: tabular-nums
-    }
-
-    .chronicle-year-value {
-      display: block;
-      white-space: nowrap
-    }
-
-    .chronicle-item h3 {
-      margin: 0;
-      overflow: hidden;
-      font-size: 1rem;
-      line-height: 1.4;
-      text-overflow: ellipsis;
-      white-space: nowrap
-    }
-
-    .chronicle-item p {
-      margin: 3px 0 0;
-      color: var(--muted);
-      display: -webkit-box;
-      overflow: hidden;
-      font-size: .88rem;
-      line-height: 1.45;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2
-    }
-
-    .archive-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px
-    }
-
-    .archive-tabs button {
-      padding: 7px 14px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fffaf0;
-      cursor: pointer
-    }
-
-    .archive-tabs button[aria-selected="true"] {
-      background: var(--cinnabar);
-      color: #fff
-    }
-
-    .archive-content {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 26px
-    }
-
-    .archive-content h3 {
-      font-size: 1.5rem;
-      margin: 0
-    }
-
-    .archive-content p {
-      color: var(--muted)
-    }
-
-    .archive-facts {
-      display: grid;
-      gap: 10px
-    }
-
-    .fact {
-      padding: 11px;
-      border-bottom: 1px solid var(--line)
-    }
-
-    .fact strong {
-      color: var(--cinnabar)
-    }
-
-    .sources {
-      font-size: .92rem;
-      color: var(--muted)
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 34px 16px 46px;
-      text-align: center;
-      color: var(--muted);
-      font-size: .88rem
-    }
-
-    footer p {
-      margin: 5px
-    }
-
-    @media(max-width:720px) {
-      .section {
-        padding: 18px;
-        margin: 16px 0;
-        border-radius: 14px
-      }
-
-      .section-head {
-        display: block
-      }
-
-      .time-panel {
-        top: 4px
-      }
-
-      .time-readout {
-        display: block
-      }
-
-      .phase {
-        text-align: left;
-        margin-top: 8px
-      }
-
-      .lifeline {
-        grid-template-columns: 64px 40px minmax(70px, 1fr) 40px 54px;
-        gap: 5px;
-        padding: 9px 8px;
-        border-left: 4px solid var(--tone)
-      }
-
-      .track {
-        height: 14px
-      }
-
-      .map-stage {
-        min-height: 390px;
-        background-position: 72% center
-      }
-
-      .map-copy {
-        padding: 28px 22px
-      }
-
-      .archive-content {
-        grid-template-columns: 1fr
-      }
-
-      .chronicle-item {
-        grid-template-columns: 74px 1fr
-      }
-
-      .status-tag {
-        width: 100%;
-        padding: 2px 4px;
-        font-size: 0;
-        font-weight: 700;
-        text-align: center
-      }
-
-      .status-tag::after {
-        content: attr(data-short);
-        font-size: .72rem
-      }
-
-      .section-title {
-        font-size: 1.35rem
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      html {
-        scroll-behavior: auto
-      }
-
-      * {
-        transition: none !important
-      }
-    }
-
-    /* 恢复原版四张历史地图 */
-    .map-stage {
-      min-height: 0;
-      background: #292219;
-      background-image: none;
-      isolation: isolate
-    }
-
-    .map-stage>img {
-      width: 100%;
-      display: block;
-      max-height: 620px;
-      object-fit: contain;
-      background: #e9eee9
-    }
-
-    .map-stage::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(25, 17, 10, .82), rgba(25, 17, 10, .1) 58%, transparent);
-      pointer-events: none;
-      z-index: 1
-    }
-
-    .map-copy {
-      position: absolute;
-      inset: 0 auto 0 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      z-index: 2;
-      width: min(480px, 55%);
-      padding: 42px
-    }
-
-    @media(max-width:720px) {
-      .map-stage>img {
-        max-height: 68vh
-      }
-
-      .map-stage::after {
-        display: none
-      }
-
-      .map-copy {
-        position: static;
-        width: 100%;
-        padding: 22px;
-        background: #2f271e
-      }
-
-      .map-copy p {
-        margin-bottom: 10px
-      }
-    }
-
-    /* V4：提升全局可读性 */
-    body {
-      font-size: 18px
-    }
-
-    .section-kicker {
-      font-size: .84rem
-    }
-
-    .legend,
-    .sources,
-    footer {
-      font-size: .95rem
-    }
-
-    .chronicle-item p {
-      font-size: .98rem
-    }
-
-    .quick-years button {
-      font-size: .94rem
-    }
-
-    /* 地图完整展示，所有文字移至图片下方 */
-    .map-stage {
-      background: #fffaf0;
-      color: var(--ink)
-    }
-
-    .map-stage::after {
-      display: none !important
-    }
-
-    .map-stage>img {
-      width: 100%;
-      max-height: none;
-      object-fit: contain;
-      background: #e9eee9
-    }
-
-    .map-copy {
-      position: static !important;
-      inset: auto !important;
-      width: 100% !important;
-      display: block !important;
-      padding: 22px 26px !important;
-      background: #fffaf0;
-      color: var(--ink)
-    }
-
-    .map-copy h3 {
-      margin: 0 0 5px;
-      color: var(--ink)
-    }
-
-    .map-copy p {
-      margin: 0 0 12px;
-      color: var(--muted)
-    }
-
-    .map-powers span {
-      border-color: var(--line);
-      background: #f2e4c9;
-      color: var(--ink);
-      backdrop-filter: none
-    }
-
-    /* 政权档案改为完整史纲 */
-    .archive-content {
-      display: block
-    }
-
-    .archive-overview {
-      max-width: 980px
-    }
-
-    .archive-overview>h3 {
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
-      margin-bottom: 8px
-    }
-
-    .archive-lead {
-      font-size: 1.06rem;
-      color: var(--ink) !important;
-      border-left: 4px solid var(--cinnabar);
-      padding: 10px 16px;
-      background: rgba(141, 47, 29, .055)
-    }
-
-    .archive-story {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 18px
-    }
-
-    .archive-chapter {
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fffaf0
-    }
-
-    .archive-chapter h4 {
-      margin: 0 0 6px;
-      color: var(--cinnabar);
-      font-size: 1.08rem
-    }
-
-    .archive-chapter p {
-      margin: 0;
-      color: var(--muted)
-    }
-
-    .archive-dates {
-      margin-top: 18px;
-      padding: 18px;
-      border-top: 1px solid var(--line)
-    }
-
-    .archive-dates h4 {
-      margin: 0 0 8px;
-      color: var(--cinnabar)
-    }
-
-    .archive-date-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px
-    }
-
-    .archive-event-node {
-      display: contents
-    }
-
-    .archive-event-node>button {
-      padding: 5px 9px;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      background: #f2e4c9;
-      color: var(--ink);
-      font-size: .92rem;
-      cursor: pointer
-    }
-
-    .archive-event-node>button:hover,
-    .archive-event-node>button:focus-visible,
-    .archive-event-node>button[aria-expanded="true"] {
-      border-color: rgba(141, 47, 29, .38);
-      color: var(--cinnabar);
-      outline: none
-    }
-
-    .archive-event-detail {
-      flex: 1 0 100%;
-      order: 999;
-      margin-top: 12px;
-      padding: 16px;
-      border: 1px solid rgba(141, 47, 29, .28);
-      border-radius: 10px;
-      background: #fff8e8
-    }
-
-    .archive-event-detail h5 {
-      margin: 0 0 12px;
-      color: var(--cinnabar);
-      font-size: 1.05rem
-    }
-
-    .archive-event-section {
-      margin-bottom: 10px
-    }
-
-    .archive-event-section h6 {
-      margin: 0 0 3px;
-      color: #66452f;
-      font-size: .86rem;
-      letter-spacing: .08em
-    }
-
-    .archive-event-detail p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.7
-    }
-
-    .archive-event-detail button {
-      display: block;
-      margin-left: auto;
-      padding: 6px 11px;
-      border: 1px solid var(--cinnabar);
-      border-radius: 6px;
-      background: var(--cinnabar);
-      color: #fff;
-      cursor: pointer
-    }
-
-    @media(max-width:720px) {
-      body {
-        font-size: 16px
-      }
-
-      .archive-story {
-        grid-template-columns: 1fr
-      }
-
-      .archive-dates {
-        padding: 16px 8px 12px
-      }
-
-      .archive-date-list {
-        position: relative;
-        display: block;
-        padding-left: 24px
-      }
-
-      .archive-date-list::before {
-        content: "";
-        position: absolute;
-        top: 17px;
-        bottom: 17px;
-        left: 8px;
-        width: 2px;
-        border-radius: 999px;
-        background: rgba(141, 47, 29, .24)
-      }
-
-      .archive-event-node {
-        position: relative;
-        display: block;
-        padding: 0 0 12px
-      }
-
-      .archive-event-node::before {
-        content: "";
-        position: absolute;
-        top: 16px;
-        left: -21px;
-        z-index: 1;
-        width: 10px;
-        height: 10px;
-        border: 2px solid #fff8e8;
-        border-radius: 50%;
-        background: var(--cinnabar);
-        box-shadow: 0 0 0 1px rgba(141, 47, 29, .25)
-      }
-
-      .archive-event-node:last-child {
-        padding-bottom: 0
-      }
-
-      .archive-event-node>button {
-        width: 100%;
-        min-height: 44px;
-        padding: 9px 11px;
-        text-align: left
-      }
-
-      .archive-event-node>button[aria-expanded="true"] {
-        background: #f7e4c2;
-        box-shadow: inset 3px 0 0 var(--cinnabar)
-      }
-
-      .archive-event-node>.archive-event-detail {
-        width: auto;
-        margin: 8px 0 0;
-        padding: 14px;
-        flex: none;
-        order: initial
-      }
-
-      .map-copy {
-        padding: 18px !important
-      }
-
-      .chronicle-item p {
-        font-size: 1rem
-      }
-    }
-
-    /* V5：进一步提升标题与生命周期可读性 */
-    .section-kicker {
-      font-size: 1.1rem;
-      font-weight: 800;
-      letter-spacing: .1em;
-      line-height: 1.45
-    }
-
-    .life-name strong {
-      font-size: 1.38rem;
-      line-height: 1.35
-    }
-
-    @media(max-width:720px) {
-      .section-kicker {
-        font-size: 1.05rem
-      }
-
-      .life-name strong {
-        overflow: hidden;
-        font-size: .88rem;
-        line-height: 1.2;
-        text-overflow: ellipsis;
-        white-space: nowrap
-      }
-    }
-
-    /* 大事记：政权筛选与纵向浏览 */
-    .event-tools {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px
-    }
-
-    .event-filter-buttons {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap
-    }
-
-    .event-filter-buttons button {
-      padding: 7px 13px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: #fffaf0;
-      color: var(--ink);
-      cursor: pointer;
-      font-weight: 700
-    }
-
-    .event-filter-buttons button[aria-pressed="true"] {
-      background: var(--cinnabar);
-      border-color: var(--cinnabar);
-      color: #fff
-    }
-
-    .chronicle-scroll {
-      --chronicle-row-height: 116px;
-      --chronicle-gap: 10px;
-      height: var(--chronicle-window-height, 620px);
-      overflow-y: scroll;
-      padding-right: 10px;
-      scrollbar-color: var(--cinnabar) #eadcc2;
-      scrollbar-width: auto;
-      scrollbar-gutter: stable;
-      overscroll-behavior: contain;
-      scroll-snap-type: y mandatory
-    }
-
-    .chronicle-scroll::-webkit-scrollbar {
-      width: 12px
-    }
-
-    .chronicle-scroll::-webkit-scrollbar-track {
-      background: #eadcc2;
-      border-radius: 999px
-    }
-
-    .chronicle-scroll::-webkit-scrollbar-thumb {
-      background: var(--cinnabar);
-      border: 3px solid #eadcc2;
-      border-radius: 999px
-    }
-
-    .chronicle-more {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      padding: 8px 12px;
-      margin: 6px 0;
-      background: #e8d6b5;
-      color: var(--cinnabar);
-      font-weight: 800;
-      text-align: center;
-      border-radius: 7px;
-      box-shadow: 0 4px 12px rgba(61, 39, 19, .12)
-    }
-
-    .event-tags {
-      display: flex;
-      gap: 5px;
-      flex-wrap: nowrap;
-      margin-top: 6px;
-      overflow: hidden
-    }
-
-    .event-tags span {
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: #efe0c4;
-      color: #6f5135;
-      font-size: .78rem
-    }
-
-    @media(max-width:720px) {
-      .chronicle-scroll {
-        --chronicle-row-height: 98px;
-        --chronicle-gap: 7px;
-        padding-right: 6px
-      }
-
-      .event-filter-buttons button {
-        min-width: 64px;
-        padding: 6px 11px;
-        text-align: center
-      }
-    }
-
-    /* 大事记保持一条连续时间序列，并突出当前年份附近事件 */
-    .chronicle-item {
-      transition: background-color .2s, border-color .2s, box-shadow .2s
-    }
-
-    .chronicle-item.near {
-      border-left-color: var(--cinnabar);
-      background: #f5dfbd;
-      box-shadow: inset 0 0 0 1px rgba(141, 47, 29, .16)
-    }
-
-    .chronicle-item.near .chronicle-year {
-      font-size: 1.08rem
-    }
-
-    /* V2 交互优化：首图、紧凑时间控制器与上下文大事记 */
-    .hero-caption {
-      width: min(860px, calc(100% - 40px));
-      margin: 24px auto 0;
-      text-align: center;
-      color: #713727;
-      font-size: clamp(1.25rem, 2vw, 1.35rem);
-      font-weight: 600;
-      line-height: 1.65
-    }
-
-    .timeline-sentinels {
-      position: relative;
-      width: 100%;
-      height: 16px;
-      margin-bottom: -16px;
-      pointer-events: none
-    }
-
-    .timeline-sentinel {
-      position: absolute;
-      left: 0;
-      width: 1px;
-      height: 1px
-    }
-
-    .timeline-sentinel-enter {
-      top: 16px
-    }
-
-    .timeline-sentinel-exit {
-      top: 0
-    }
-
-    .timeline-slot {
-      position: relative;
-      z-index: 20;
-      margin: 26px 0
-    }
-
-    .timeline-slot .time-panel {
-      margin: 0
-    }
-
-    .timeline-slot.is-stuck .time-panel {
-      position: fixed;
-      top: 0;
-      left: var(--timeline-left);
-      width: var(--timeline-width)
-    }
-
-    .timeline-slot.is-measuring .time-panel {
-      visibility: hidden !important;
-      transition: none !important
-    }
-
-    .time-panel {
-      transition: padding .2s ease, border-radius .2s ease, box-shadow .2s ease, gap .2s ease;
-      isolation: isolate;
-      scroll-margin-top: 96px
-    }
-
-    .time-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: rgba(247, 236, 214, .94);
-      z-index: -1;
-      pointer-events: none
-    }
-
-    .time-panel.is-stuck {
-      top: 0;
-      display: grid;
-      grid-template-columns: auto minmax(260px, 1fr);
-      align-items: center;
-      gap: 22px;
-      min-height: 72px;
-      padding: 9px 22px;
-      border-radius: 0 0 14px 14px;
-      box-shadow: 0 10px 28px rgba(61, 39, 19, .18)
-    }
-
-    .time-panel.is-stuck .time-readout {
-      display: block
-    }
-
-    .time-panel.is-stuck .section-kicker,
-    .time-panel.is-stuck .phase,
-    .time-panel.is-stuck .range-labels,
-    .time-panel.is-stuck .quick-years {
-      max-height: 0;
-      margin: 0;
-      opacity: 0;
-      overflow: hidden;
-      transform: translateY(-5px);
-      visibility: hidden
-    }
-
-    .time-panel.is-stuck .section-kicker,
-    .time-panel.is-stuck .phase {
-      width: 0;
-      max-width: 0
-    }
-
-    .time-panel .section-kicker,
-    .time-panel .phase,
-    .time-panel .range-labels,
-    .time-panel .quick-years {
-      max-height: 96px;
-      transition: max-height .2s ease, margin .2s ease, opacity .18s ease, transform .2s ease, visibility 0s linear .2s
-    }
-
-    .time-panel:not(.is-stuck) .section-kicker,
-    .time-panel:not(.is-stuck) .phase,
-    .time-panel:not(.is-stuck) .range-labels,
-    .time-panel:not(.is-stuck) .quick-years {
-      opacity: 1;
-      transform: none;
-      visibility: visible;
-      transition-delay: 0s
-    }
-
-    .time-panel.is-stuck .big-year {
-      font-size: 2.15rem;
-      line-height: 1;
-      white-space: nowrap
-    }
-
-    .time-panel.is-stuck .range-wrap {
-      margin: 0
-    }
-
-    input[type=range] {
-      position: relative;
-      z-index: 3;
-      display: block;
-      width: 100%;
-      height: 32px;
-      margin: 0;
-      padding: 0;
-      background: transparent;
-      pointer-events: auto;
-      touch-action: none;
-      user-select: none;
-      -webkit-appearance: none;
-      appearance: none;
-      -webkit-tap-highlight-color: transparent
-    }
-
-    input[type=range]::-webkit-slider-runnable-track {
-      height: 4px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #9c7250, #d7c09a)
-    }
-
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 28px;
-      height: 28px;
-      margin-top: -12px;
-      border: 7px solid #fff6e4;
-      border-radius: 50%;
-      background: var(--cinnabar);
-      box-shadow: 0 0 0 2px rgba(141, 47, 29, .48), 0 3px 8px rgba(61, 39, 19, .22)
-    }
-
-    input[type=range]::-moz-range-track {
-      height: 4px;
-      border: 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #9c7250, #d7c09a)
-    }
-
-    input[type=range]::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
-      border: 7px solid #fff6e4;
-      border-radius: 50%;
-      background: var(--cinnabar);
-      box-shadow: 0 0 0 2px rgba(141, 47, 29, .48), 0 3px 8px rgba(61, 39, 19, .22)
-    }
-
-    .lifeline[data-status="future"] .track,
-    .lifeline[data-status="ended"] .track {
-      opacity: .48
-    }
-
-    .chronicle-context-note {
-      margin: 0 0 10px;
-      padding: 9px 12px;
-      border-left: 3px solid var(--gold);
-      background: #f3e5ca;
-      color: var(--muted);
-      font-size: .9rem
-    }
-
-    button.chronicle-item {
-      width: 100%;
-      border: 0;
-      border-left: 3px solid var(--gold);
-      color: inherit;
-      font-family: inherit;
-      text-align: left;
-      cursor: pointer
-    }
-
-    button.chronicle-item:hover,
-    button.chronicle-item:focus-visible {
-      background: #f1dfbf;
-      outline: 2px solid rgba(141, 47, 29, .28);
-      outline-offset: 1px
-    }
-
-    .chronicle-distance {
-      display: block;
-      width: max-content;
-      margin-top: 5px;
-      padding: 1px 7px;
-      border-radius: 5px;
-      background: #ead9bc;
-      color: #745c42;
-      font-size: .76rem;
-      font-weight: 700;
-      white-space: nowrap
-    }
-
-    .chronicle-item.exact .chronicle-distance {
-      background: var(--cinnabar);
-      color: #fff
-    }
-
-    section[id] {
-      scroll-margin-top: 100px
-    }
-
-    @media(max-width:720px) {
-      .hero {
-        width: 100%;
-        max-width: none;
-        min-height: 0;
-        display: block;
-        background: #cab188
-      }
-
-      .hero-caption {
-        margin-top: 16px;
-        font-size: clamp(1.08rem, 4.6vw, 1.15rem);
-        line-height: 1.65
-      }
-
-      main {
-        padding-top: 24px
-      }
-
-      .timeline-slot {
-        margin: 16px 0
-      }
-
-      .time-panel.is-stuck {
-        grid-template-columns: auto minmax(0, 1fr);
-        gap: 12px;
-        min-height: 64px;
-        padding: 6px 12px;
-        border-radius: 0 0 10px 10px
-      }
-
-      .time-panel.is-stuck .big-year {
-        font-size: 1.38rem;
-        line-height: 1
-      }
-
-      .time-panel.is-stuck input[type=range] {
-        height: 30px
-      }
-
-      .quick-years {
-        display: none
-      }
-
-      .map-copy h3 {
-        overflow: hidden;
-        font-size: clamp(.92rem, 4.2vw, 1.08rem);
-        text-overflow: ellipsis;
-        white-space: nowrap
-      }
-
-      .map-powers span {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 64px;
-        box-sizing: border-box;
-        text-align: center
-      }
-
-      .chronicle {
-        gap: var(--chronicle-gap)
-      }
-
-      .chronicle-item,
-      button.chronicle-item {
-        grid-template-columns: 74px 1fr;
-        gap: 8px;
-        padding: 8px 9px
-      }
-
-      .chronicle-item h3 {
-        font-size: .94rem;
-        line-height: 1.35
-      }
-
-      .chronicle-item p {
-        margin-top: 2px;
-        font-size: .84rem;
-        line-height: 1.45
-      }
-
-      .chronicle-distance {
-        margin-top: 3px;
-        padding: 0 4px;
-        font-size: .68rem
-      }
-
-      .event-tags {
-        gap: 3px;
-        margin-top: 3px
-      }
-
-      .event-tags span {
-        padding: 0 5px;
-        font-size: .7rem
-      }
-
-      section[id] {
-        scroll-margin-top: 82px
-      }
-
-    }
-  /* Song atlas edition: independent page; no changes to source data or controls. */
-:root{--paper:#f5efdf;--paper-deep:#e8dbc1;--ink:#322c24;--muted:#6e614f;--cinnabar:#a63823;--line:#d8c9ac;--shadow:0 6px 22px #382e1910;--display:Georgia,"Songti SC","STSong","SimSun",serif}
-body{background-color:var(--paper);background-image:radial-gradient(ellipse at 20% 0,#fffaf0,transparent 53rem);font-family:system-ui,"Microsoft YaHei",sans-serif}
-.edition-head,.edition-intro,main{width:min(1200px,calc(100% - 48px));margin-inline:auto}
-.edition-head{display:flex;align-items:center;gap:28px;min-height:80px;border-bottom:1px solid var(--line)}
-.edition-brand{display:flex;align-items:center;gap:12px;margin-right:auto}.edition-seal{display:grid;place-items:center;width:42px;height:44px;background:#a63823;color:#fffae9;border:3px double #ffdfc3;outline:1px solid #a63823;border-radius:4px 6px 3px 5px;font:bold 29px var(--display)}
-.edition-brand a{display:block;color:var(--muted);font-size:11px;letter-spacing:.14em;text-decoration:none}.edition-brand strong{font:700 21px var(--display);letter-spacing:.07em}
-.edition-head nav{display:flex;align-items:center;gap:26px}.edition-head nav a,.reader-links a{color:var(--ink);font-size:14px;text-decoration:none}.edition-head nav a:hover,.reader-links a:hover{color:var(--cinnabar);text-decoration:underline}
-.guide-button,#close-reader{border:1px solid #cdbfa7;color:var(--ink);background:#fcf8ed;padding:6px 13px;border-radius:6px;cursor:pointer}
-.edition-intro{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr);margin-top:26px;overflow:hidden;border:1px solid var(--line);background:#fffaef;border-radius:10px}
-.edition-copy{align-self:center;padding:clamp(22px,3.5vw,54px)}.edition-index,.section-kicker{font:600 .73rem/1.6 system-ui,sans-serif;letter-spacing:.16em;color:var(--cinnabar)}.edition-index span{padding:0 .55em;color:#b9a588}
-.edition-copy h1{font:700 clamp(36px,4.7vw,66px)/1.13 var(--display);letter-spacing:.065em;margin:14px 0}.edition-copy h1 span{display:block;font-size:.5em;font-weight:500;letter-spacing:.12em;margin-top:9px}.edition-copy p{max-width:32em;color:var(--muted);line-height:1.7;margin:12px 0 18px}.edition-dates{display:flex;align-items:center;gap:10px;color:var(--cinnabar)}.edition-dates b{font:600 19px Georgia,serif}.edition-dates i{width:32px;border-top:1px solid #b38b65}.edition-dates span{font-size:12px;color:var(--muted)}
-.edition-map{margin:0;position:relative;min-width:0;overflow:hidden;isolation:isolate;background:#e5d1a6}.edition-map svg{position:absolute;width:100%;height:100%;inset:0}.edition-map:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#fffaef 1%,transparent 34%);pointer-events:none}.edition-map figcaption{z-index:1;position:absolute;bottom:10px;right:12px;padding:2px 7px;background:#fffaefe6;color:#665642;font-size:11px;letter-spacing:.08em}
-main{padding-top:0}.section{border-color:var(--line);border-radius:10px;background:#fffaf0;box-shadow:var(--shadow);scroll-margin-top:100px}.section-head{padding-bottom:14px;border-bottom:1px solid var(--line)}.section-title,.big-year,h2,h3{font-family:var(--display)}.section-kicker{margin-bottom:6px}.time-panel:before{background:#fcf8ed}.big-year{font-weight:600}.quick-years button,.event-filter-buttons button,.archive-tabs button{border-radius:6px}
-#reader-dialog{width:min(480px,calc(100% - 32px));max-height:85dvh;padding:clamp(20px,4vw,36px);border:1px solid #bcaa8b;border-radius:10px;background:#fffaf0;color:var(--ink);box-shadow:0 16px 80px #281e1740}#reader-dialog::backdrop{background:#2c291e70}.reader-top,.reader-links{display:flex;align-items:center;justify-content:space-between;gap:10px}.reader-top button{font-size:13px}#reader-dialog h2{font-size:27px;margin:12px 0 4px}#reader-dialog p,#reader-dialog li{font-size:15px;color:var(--muted)}#reader-dialog ol{padding-left:22px}#reader-dialog li{padding:5px 0}#reader-dialog li b{color:var(--ink);margin-right:8px}.reader-links{border-top:1px solid var(--line);padding-top:14px}.reader-links a{font-size:13px;color:var(--cinnabar)}
-:focus-visible{outline:3px solid #a63823;outline-offset:3px}
-@media(max-width:700px){.edition-head,.edition-intro,main{width:calc(100% - 24px)}.edition-head{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:12px 0 0}.edition-brand{margin:0}.edition-head nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:6px;border-top:1px solid var(--line);margin-top:7px}.edition-head nav a{padding:7px 2px}.edition-brand strong{font-size:18px}.edition-seal{width:32px;height:36px;font-size:23px}.guide-button{grid-area:1/2;font-size:13px}.edition-intro{margin-top:14px;grid-template-columns:minmax(0,1fr) 30%}.edition-copy{padding:18px 0 16px 15px}.edition-copy h1{font-size:32px}.edition-copy p{font-size:13px}.edition-dates{flex-wrap:wrap;gap:6px}.edition-dates span{flex-basis:100%}.edition-map figcaption{right:4px;bottom:5px;font-size:9px}.timeline-slot{margin:14px 0}.section{scroll-margin-top:86px}.edition-head a,.guide-button{min-height:32px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:700px){.time-panel:not(.is-stuck) .quick-years{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;max-height:none}.time-panel:not(.is-stuck) .quick-years button{font-size:11px;padding:3px 6px}}
-/* Two independent reading views, one shared time state. */
-[hidden]{display:none!important}
-.edition-head{width:min(1450px,calc(100% - 48px));min-height:76px}
-.edition-head nav{align-self:stretch;gap:32px;justify-content:center;margin-right:auto}
-.edition-head nav button{border:0;border-bottom:3px solid transparent;background:none;color:var(--ink);font:500 15px/1.3 system-ui,sans-serif;padding:0 4px;cursor:pointer;white-space:nowrap}
-.edition-head nav button[aria-pressed=true]{border-color:var(--cinnabar);color:var(--cinnabar);font-weight:700}
-.edition-brand strong{white-space:nowrap}.edition-brand small{font:12px Georgia,serif;color:var(--muted);margin-left:8px;white-space:nowrap}
-.guide-actions{display:flex;gap:7px;align-items:center}.guide-button{white-space:nowrap}
-.edition-intro{display:none}
-main{width:min(1450px,calc(100% - 48px));padding:0 0 28px}
-.timeline-slot{margin:16px 0}.time-panel{padding:16px 24px}.time-readout{align-items:center}.time-panel .big-year{font-size:clamp(2.15rem,4vw,3.45rem)}.time-panel .range-wrap{margin-top:12px}.timeline-slot:not(.is-stuck) .time-panel{display:grid;grid-template-columns:minmax(200px,1fr) minmax(320px,2.5fr);gap:24px;align-items:center}.timeline-slot:not(.is-stuck) .time-readout{display:block}.timeline-slot:not(.is-stuck) .phase{text-align:left;font-size:.87rem;margin-top:8px}.timeline-slot:not(.is-stuck) .range-wrap{margin:0}
-#map-view .section{margin:0 0 16px;padding:0;overflow:hidden}.map-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,31%);min-height:0;border-radius:0;align-items:stretch;background:#e9eee9}.map-stage>img{position:static!important;width:100%;height:100%;max-height:68vh;object-fit:contain;background:#e7e8df;display:block}.map-copy{border-left:1px solid var(--line);padding:25px!important}.map-copy h3{font-size:1.65rem}.map-copy .map-kicker{color:var(--cinnabar);font-size:.75rem;letter-spacing:.16em;font-weight:600;margin-bottom:12px}.map-copy .map-note{color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:14px;font-size:.82rem}.map-copy .map-links{display:flex;flex-wrap:wrap;gap:7px}.map-links button{border:1px solid var(--line);background:#fcf5e5;color:var(--ink);font:inherit;font-size:.8rem;border-radius:5px;padding:5px 10px;cursor:pointer}.map-links button:hover{border-color:var(--cinnabar);color:var(--cinnabar)}.map-caption{font-size:.8rem;margin:0;padding:8px 16px;border-top:1px solid var(--line);color:var(--muted)}
-#chart-view .section{margin:0 0 14px;padding:24px}#chart-view .section-head{margin-bottom:18px}.chart-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.chart-heading p{font-size:.9rem;color:var(--muted);margin:0}
-#archive-reader{width:min(1050px,calc(100% - 24px));max-height:88dvh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fffaf0;color:var(--ink);padding:0;box-shadow:0 16px 60px #3e281b44}#archive-reader::backdrop{background:#342b1e80}#archive-reader .reader-top{position:sticky;top:0;background:#fffaf0;border-bottom:1px solid var(--line);z-index:4;padding:12px 22px}#archive-reader .reader-top button{border:1px solid var(--line);background:#fcf8ed;border-radius:5px;padding:4px 10px;cursor:pointer}#archive-reader .section{margin:0;border:0;box-shadow:none}
-.sources{box-shadow:none;margin-top:24px;padding:18px!important;font-size:.85rem}.sources h2{font-size:1.1rem}
-@media(max-width:760px){.edition-head,main{width:calc(100% - 20px)}.edition-head{grid-template-columns:minmax(0,1fr) auto;min-height:0;gap:7px}.edition-brand strong{font-size:17px}.edition-brand small{display:none}.guide-actions{gap:4px}.guide-button{padding:5px 7px;font-size:12px}.edition-head nav{width:100%;gap:12px;justify-content:stretch;margin:0}.edition-head nav button{flex:1;padding:10px 0;font-size:14px}.timeline-slot{margin:10px 0}.timeline-slot:not(.is-stuck) .time-panel{display:block;padding:14px}.timeline-slot:not(.is-stuck) .time-readout{display:flex;gap:8px;align-items:center}.timeline-slot:not(.is-stuck) .phase{margin:0;max-width:58%;font-size:.81rem;text-align:right}.timeline-slot:not(.is-stuck) .range-wrap{margin-top:9px}.map-stage{display:flex;flex-direction:column}.map-stage>img{height:auto;max-height:57vh;object-fit:contain}.map-copy{padding:18px!important;border-left:0;border-top:1px solid var(--line)}.map-copy h3{font-size:1.4rem}.map-caption{font-size:.73rem}#chart-view .section{padding:14px}.chart-heading{display:block}.chart-heading p{margin-top:6px}#archive-reader .section{padding:18px 12px}#archive-reader .reader-top{padding:9px 12px}}
-
+<meta property="og:image" content="https://tztzxg.xyz/history/song/images/share-cover.jpg">
+<link rel="image_src" href="https://tztzxg.xyz/history/song/images/share-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='5' fill='%23993623'/%3E%3Ctext x='20' y='30' font-family='serif' font-size='28' text-anchor='middle' fill='white'%3E%E5%8F%B2%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="script" href="atlas/data.js">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe2;color:#342b20;--red:#993623;--rule:#c6b696;font:16px/1.6 "Songti SC","SimSun",serif}button,a{font:inherit;color:inherit;cursor:pointer}button{background:none;border:none;padding:0}button:hover,a:hover{color:var(--red)}button:focus-visible{outline:3px solid #ac6829}a{text-underline-offset:4px}
+header,nav,.foot,.buttons,.rack,.paper,.years,.stamp{display:flex;align-items:center}
+header{height:84px;padding:0 3vw;justify-content:space-between;border-bottom:1px solid var(--rule);background:#fffbf2}
+.stamp{font-size:25px;font-weight:bold;gap:14px;letter-spacing:2px}.stamp b{background:var(--red);color:#fff7de;border-radius:5px;padding:0 6px;outline:1px solid #fff5d5;outline-offset:-4px}.stamp small{font:16px Georgia;letter-spacing:1px;color:#73644e;border-left:1px solid var(--rule);padding-left:16px}
+nav{gap:38px;height:100%;margin-right:8vw}nav button{height:100%;border-bottom:3px solid transparent;font-size:17px}nav button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:bold}
+.outline,.read{border:1px solid var(--rule);border-radius:5px;padding:7px 16px}.read{background:var(--red);color:white;border:none;font-weight:bold;padding:11px;width:100%}.read:hover{background:#792a1a;color:#fff}
+main{min-height:max(650px,calc(100svh - 84px));position:relative;display:grid;grid-template-columns:clamp(290px,24vw,380px) 1fr;grid-template-rows:1fr auto;gap:16px;padding:16px 3vw 22px;background:#e9e0ca}
+.paper,.rack,dialog{background:#fffaf0;border:1px solid #ccbb9e;border-radius:12px;box-shadow:0 6px 20px #41240618}
+.paper{align-self:center;align-items:stretch;flex-direction:column;overflow:hidden;position:relative;padding:24px;z-index:1}.year{color:var(--red);font-weight:bold;display:flex;align-items:baseline;gap:7px}.year b{font:42px Georgia}.year:after{content:"";flex:1;border-top:1px solid var(--rule);align-self:center;margin-left:12px}
+h1,h2{font-size:clamp(22px,1.86vw,32px);line-height:1.42;margin:12px 0}p{margin:0 0 12px;line-height:1.86}.hint{color:#765330;font-size:14px;border-top:1px solid #dacbad;padding-top:12px}.paper img{width:calc(100% + 48px);margin:0 -24px 16px;mask-image:linear-gradient(transparent,black 32%,black 80%,transparent)}
+#geo{position:absolute;inset:0;overflow:hidden;background:#b5cfcf}#geo svg{position:absolute;width:100%;height:100%}
+
+
+
+
+#key{position:absolute;right:3%;top:18px;color:#494232;background:#fffaf0cc;border:1px solid #c6b69680;padding:4px 11px;border-radius:4px;font-size:13px}
+.rack{grid-column:1/-1;position:relative;gap:24px;padding:16px 26px}.buttons{gap:16px;border-right:1px solid var(--rule);padding-right:22px}.buttons button{height:44px;width:28px;font:26px Georgia}.buttons #play{background:var(--red);color:white;border-radius:50%;width:46px;font-size:18px}button:disabled{opacity:.25;cursor:default}
+.years{flex:1;justify-content:space-between}.years button{display:grid;align-items:center;justify-items:center;gap:5px;flex:1;position:relative;font-size:14px;white-space:nowrap}.years b{font:bold 21px Georgia}.years i{display:block;width:11px;height:11px;background:#fffbf0;border:2px solid #87765b;border-radius:50%;z-index:1}.years button:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#b29e80}.years button:first-child:before{left:50%}.years button:last-child:before{right:50%}.years button[aria-current=true]{color:var(--red);font-weight:bold}.years button[aria-current=true] i{outline:1px solid var(--red);outline-offset:3px}.years .past i{background:var(--red);border-color:var(--red)}
+.foot{justify-content:space-between;padding:14px 3vw;color:#725f48;font-size:13px;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}dialog{max-width:min(520px,94vw);padding:26px;color:inherit}dialog::backdrop{background:#2319076b}#close{float:right;font-size:26px;line-height:1}dialog a{color:var(--red);font-size:14px}#details{margin:16px 0}
+#table{grid-column:1/-1;display:grid;grid-template-columns:2.2fr 1fr;gap:20px;align-self:center}#table .paper{margin:0;height:100%}.row{display:grid;grid-template-columns:100px 1fr;align-items:center;height:42px;font-size:16px}.row small{font:12px Georgia;display:block;color:#695b46}.track{height:100%;position:relative;border-bottom:1px solid #ded4c2;background:repeating-linear-gradient(90deg,#b494671a 0 1px,transparent 1px 25%)}.bar{position:absolute;top:34%;height:36%;border-radius:3px;background:var(--c);opacity:.25}.live{opacity:1}.track:after{content:"";position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:var(--red)}.cut{position:absolute;top:0;bottom:0;border-left:2px solid #fff9ed}.tick{position:absolute;transform:translateX(-50%);font:14px Georgia;top:30%}.row:first-child .track:after{display:none}.list button{text-align:left;padding:7px;border-bottom:1px solid #deceaf}.list .on{color:var(--red);background:#f5e9d3;font-weight:bold}.list b{font-family:Georgia;margin-right:12px}.list small{display:block;font-size:14px;color:#403522;font-weight:400;margin-top:4px}.list .outline{margin-top:auto;text-align:center}
+@media(max-width:960px){.rack{gap:10px;padding:14px}.buttons{gap:6px;padding-right:10px}.years button{font-size:12px}.years b{font-size:17px}.stamp small{display:none}nav{margin:0}.paper{padding:18px}.paper img{margin:0 -18px 12px;width:calc(100% + 36px)}}
+@media(max-width:760px){header{height:92px;flex-wrap:wrap;padding:4px 14px 0}.stamp{font-size:19px;gap:8px}.stamp small{display:block;font-size:12px;padding-left:8px}header .outline{font-size:13px;padding:4px 8px}nav{order:3;width:100%;justify-content:center;height:40px}nav button{font-size:15px}main{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - 92px);padding:0 10px 10px;gap:8px}#geo{position:relative;flex:1;min-height:clamp(285px,42svh,510px);margin:0 -10px -20px}#key{font-size:11px;right:8px;top:8px}.paper{width:100%;padding:12px 16px}.paper img{display:none}.year{font-size:13px}.year b{font-size:25px}.year:after{display:none}h1,h2{font-size:19px;margin:5px 0}.paper p{font-size:14px;line-height:1.6;margin-bottom:6px}.hint{font-size:13px;padding-top:5px}.paper .read{position:absolute;right:12px;top:10px;width:auto;padding:5px 12px;font-size:13px}.rack{width:100%;padding:8px;gap:4px}.buttons{gap:1px;padding-right:5px}.buttons #play{width:34px;height:34px;font-size:13px}.years{overflow-x:auto;scrollbar-width:none}.years button{min-width:73px;padding:3px 0}.years b{font-size:16px}.years i{height:8px;width:8px}#table{display:block;width:100%;padding-top:10px}#table .paper{margin-bottom:10px}.row{height:36px;font-size:13px;grid-template-columns:77px 1fr}.tick{font-size:11px}.list button{font-size:14px}.list .outline{margin-top:14px}#table:not([hidden])+.rack{display:none}}
+
+main:has(#table:not([hidden])){grid-template-rows:1fr}#table:not([hidden])+.rack{display:none}
+#rows+small{margin-top:12px;line-height:1.5;color:#61523d}
+
+
+
+
+#card h1{text-wrap:balance}
+@media(max-width:760px){.years button{min-width:33.333%}#geo{min-height:clamp(300px,39svh,500px)}.rack{padding:7px}.foot{font-size:12px}.years{position:relative}.years button{flex:none}}
+
+/* 八方故事 */
+header{height:74px}nav{margin:0;gap:24px}
+.stamp{font-size:23px}.stamp small{font-size:15px}
+#tracks,.fork{display:flex;align-items:center;gap:6px}
+#tracks{justify-content:center;flex-wrap:wrap;padding:8px;background:#f8f2e5;border-bottom:1px solid var(--rule)}
+#tracks button,.fork button{font-size:15px;line-height:1.6;padding:4px clamp(9px,1.3vw,24px);border-radius:5px}
+#tracks button:before{content:"";display:inline-block;background:var(--tone);width:7px;height:7px;border-radius:100%;margin:0 7px 2px 0}
+#tracks button[aria-pressed=true],.fork button[aria-pressed=true]{color:#fff;background:var(--tone);font-weight:bold}
+#tracks button[aria-pressed=true]:before{background:#fff}
+#tracks button:first-child{border:1px solid var(--rule)}
+#tracks button:first-child:before{display:none}
+main{min-height:max(660px,calc(100svh - 125px));grid-template-columns:clamp(315px,26vw,400px) 1fr;padding:20px 3vw}
+#card{padding:20px 22px}.year b{font-size:39px}
+#card img{width:calc(100% + 44px);margin:6px -22px 12px;max-height:112px}
+#card h1{font-size:clamp(22px,1.8vw,28px);margin:12px 0 8px;text-wrap:balance}
+#card p{line-height:1.8;margin-bottom:12px}
+#card .hint{color:#614c33;line-height:1.62;padding-top:10px}
+.fork{flex-wrap:wrap;margin-top:9px;color:#73614b;font-size:13px}
+.fork button{font-size:14px;padding:3px 10px;color:var(--tone);border:1px solid var(--tone)}
+
+
+
+
+
+#geo #key{font-size:12px;right:2vw;top:12px;pointer-events:none}
+#mapWindow{position:absolute;left:calc(6vw + clamp(315px,26vw,400px));right:2vw;bottom:146px;top:54px;pointer-events:none}
+.years{min-width:0;position:relative;overflow:auto;scrollbar-width:thin;scrollbar-color:#cfc1a6 transparent;scroll-snap-type:x proximity}
+.years button{min-width:11.111%;padding:6px 0;scroll-snap-align:center}.years button:before{top:50%}
+.years button[aria-current=true]{background:#f3e9d7;border-radius:6px}
+.rack{padding:10px 20px;gap:18px}.buttons{gap:10px;padding-right:14px}
+#table{grid-template-columns:minmax(0,1.7fr) minmax(310px,1fr);height:auto;align-items:stretch}
+#table .paper{display:flex;height:auto;align-self:stretch}
+#events{display:grid;max-height:437px;overflow-y:auto;scrollbar-width:thin;margin-bottom:10px}
+.list button small{line-height:1.55}.row button{text-align:left;font-weight:bold;color:var(--tone)}
+.row button:hover{text-decoration:underline}.track:after{z-index:2}
+#details p{font-size:16px}dialog h2{margin-bottom:14px}dialog{max-width:min(560px,94vw)}
+.note{font-size:13px;line-height:1.65;color:#765e41}.refs{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 12px}
+.footerLinks{display:flex;gap:20px}.realmTag{font:600 15px/1.5 SimSun,serif;letter-spacing:1px}
+@media(max-width:1100px){.years button{min-width:14.2857%}.stamp small{display:none}nav{gap:16px}#tracks button{padding:4px 10px}#mapWindow{left:calc(5vw + 315px)}}
+@media(max-width:840px){.years button{min-width:20%}#tracks{gap:2px}#tracks button{padding:4px 7px}}
+@media(max-width:760px){
+header{height:84px}.stamp{font-size:18px;gap:7px}.stamp small{display:block;font-size:12px}nav{height:36px;gap:32px}
+main{padding:0 10px 10px;gap:8px;min-height:calc(100svh - 164px)}
+#tracks{display:grid;grid-template-columns:1.05fr repeat(4,1fr);padding:4px 6px;gap:3px 0}
+#tracks button{font-size:13px;padding:4px 0;white-space:nowrap}#tracks button:first-child{grid-row:span 2;height:100%;white-space:normal;line-height:1.35;padding:0 12px;text-wrap:balance}
+#tracks button:before{width:5px;height:5px;margin-right:4px}
+#geo{min-height:clamp(270px,38svh,480px);margin-bottom:-10px}
+#geo #key{font-size:10px;right:8px;top:6px}#mapWindow{inset:37px 10px 19px}
+#card{padding:11px 14px}#card h1{font-size:19px;margin:6px 0}#card p{font-size:14px;line-height:1.65;margin-bottom:6px}#card .hint{font-size:13px;padding-top:6px}
+.year b{font-size:26px}.year{gap:4px}.realmTag{font-size:13px}.fork{margin-top:6px;gap:5px}.fork button{font-size:13px;padding:2px 9px}
+.rack{gap:5px;padding:6px}.buttons{gap:1px;padding-right:4px}.years button{min-width:33.333%;padding:3px 0}
+#table .paper{padding:16px}#events{max-height:340px}#table h2{font-size:18px}.row button{font-size:14px}
+.foot{font-size:12px}.foot .footerLinks{gap:12px}
+}
+@media(max-width:380px){.stamp small{display:none}#tracks button:first-child{padding:0 8px}#tracks button{font-size:12px}.realmTag{font-size:12px}.buttons button{width:21px}.years button{font-size:11px}}
+</style><style>
+#tools,#zoom,#mapline{position:absolute;z-index:1;display:flex;gap:5px;align-items:center}
+#tools{top:10px;right:2vw}
+#geo #key,#tools button,#zoom button,#mapline{position:static;pointer-events:auto;font:14px/1.5 "Microsoft Yahei",sans-serif;border:1px solid #ac9c7e88;color:#503e2c;background:#fffcf2ec;border-radius:5px;padding:6px 10px;box-shadow:0 1px 4px #56371710}
+#geo #key{font-weight:bold;color:#823624}
+#tools button[aria-pressed=true]{background:#35626a;color:#fff}
+#zoom{flex-direction:column;right:2vw;bottom:150px}
+#zoom button{font-size:20px;width:38px;height:38px;padding:0}
+#mapline{position:absolute;bottom:143px;left:calc(6vw + clamp(315px,26vw,400px));right:auto;max-width:calc(100% - clamp(315px,26vw,400px) - 14vw);font-size:13px;padding:5px 10px}
+#mapWindow{right:6vw;bottom:186px}
+#geo svg{touch-action:none;cursor:grab}
+#geo svg:active{cursor:grabbing}
+.off{display:none}
+#realm{border-bottom:1px dashed currentColor}
+#realm:after{content:' ↗';font:12px serif}
+#events{display:block;max-height:460px}
+#events section{display:grid;grid-template-columns:60px 1fr;border-bottom:1px solid #ded3bd;padding:6px 0;align-items:start}
+#events section.current{background:#f7edda}
+#events section>button{font:bold 19px/1.6 Georgia;color:#694932;text-align:center;padding:4px 0;position:sticky;top:0;border:none}
+#events section.current>button{color:var(--red)}
+#events section>div{border-left:1px solid #d4c3a4;display:grid}
+#events section>div button{border:none;padding:6px 10px;line-height:1.6}
+#events section>div button+button{border-top:1px dashed #dbcdb3}
+#events section>div b{font:600 14px SimSun,serif;color:var(--tone);margin-right:7px}
+#events section>div .on{background:#efe1c6}
+#events small{font-size:14px;line-height:1.7}
+#events .more{color:#913623;font-size:14px;text-align:left}
+#modal{width:min(610px,94vw);max-width:94vw;padding:25px 30px;max-height:88svh;scrollbar-width:thin}
+#close{position:sticky;top:0;background:#fffaf0;border-radius:50%;width:32px;z-index:3}
+#details h2{font-size:25px;color:#36291a;line-height:1.4}
+#details h3{margin:20px 0 6px;font-size:18px;color:var(--tone,#733620)}
+#details p{line-height:1.9}
+#details .book{padding:12px 16px;background:#f3ead8;border-left:3px solid var(--tone,#a44429);margin:14px 0}
+#details .book p:last-child{margin:0}
+#details details{margin:14px 0}
+#details summary{cursor:pointer;color:#85341e;padding:8px 0;font-weight:bold}
+#details .trail{display:flex;flex-wrap:wrap;gap:6px}
+#details .trail button,.pages button{border:1px solid #c8b79a;padding:5px 9px;border-radius:5px;font-size:14px}
+#details .trail button:hover,.pages .active{color:white;background:var(--tone,#893818)}
+#details .choices{display:grid;gap:6px}
+#details .choices button{text-align:left;border:1px solid #cbb895;background:#fffaf0;border-radius:5px;padding:8px 12px}
+#details .choices button[aria-pressed=true]{border-color:var(--tone);color:var(--tone);font-weight:bold}
+#details .reply{font-size:15px;color:#694828;margin:10px 0}
+#modal.atlasModal{width:min(1100px,97vw);max-width:97vw;max-height:96svh}
+.pages{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+#original{height:min(56svh,660px);overflow:auto;background:#dfd6c6;overscroll-behavior:contain}
+#original img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+#original img.big{height:auto;width:max(180%,1450px);cursor:zoom-out}
+@media(max-width:760px){
+ #tools{top:5px;right:6px;left:6px;justify-content:center;gap:3px}
+ #tools button,#geo #key{font-size:12px;padding:5px 6px}
+ #zoom{bottom:46px;right:7px;gap:3px}
+ #zoom button{width:31px;height:31px;font-size:18px}
+ #mapWindow{inset:43px 36px 50px 7px}
+ #mapline{bottom:15px;left:8px;max-width:calc(100% - 16px);font-size:11px;padding:3px 5px}
+ #geo{min-height:clamp(315px,42svh,500px)}
+ #modal{padding:16px}
+ #details h2{font-size:21px}
+ #details p{font-size:15px}
+ #original{height:min(52svh,63vw)}
+ #events section{grid-template-columns:50px 1fr}
+ #events section>button{font-size:16px}
+ #realm{font-size:12px}
+ .year{gap:2px}
+}
+@media(max-width:380px){#card .year b{font-size:22px}#card .read{font-size:12px;padding:5px 7px}#realm{letter-spacing:0}#tools button,#geo #key{font-size:11px;padding:4px}}
+/* 分期地图 */
+#world{inset:0;user-select:none;-webkit-user-select:none}
+#geo #labels .power text{cursor:pointer;pointer-events:all}
+#geo #labels .power{outline:none}
+#labels,#mapline{pointer-events:none}
+#geo #key:hover,#tools button:hover:not([aria-pressed=true]),#zoom button:hover:not(:disabled){color:#963f24;background:#fff6e2}
+#geo #key:focus-visible,#world .power:focus-visible text{outline-offset:3px}
+#zoom button:disabled{opacity:.55;cursor:default}
+#geo #key,#tools button{white-space:nowrap}
+.mapRead{font-size:14px;color:#8d3627;margin-top:5px}
+.periodIndex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.periodIndex button{padding:7px 4px;border:1px solid #cbb896;border-radius:4px;font-size:14px;background:#fffcf4}
+.periodIndex b{display:block;font:20px Georgia;color:#84321e}
+.periodIndex button[aria-pressed=true]{background:#88402a;color:white;border-color:#88402a}
+.periodIndex button[aria-pressed=true] b{color:inherit}
+.periodIndex button:hover{box-shadow:inset 0 0 0 1px #88402a}
+#details .mapNote{color:#705b43;font-size:13px;line-height:1.8}
+@media(max-width:380px){.periodIndex{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#album{display:flex;align-items:center;border-bottom:3px solid transparent;text-decoration:none;height:100%;font-size:17px}
+#album:hover{border-color:var(--red)}
+#loadNotice{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);z-index:4;padding:16px;background:#fffaf0;border:1px solid #beaa89;border-radius:6px;text-align:center;min-width:min(275px,94vw)}
+.foot .site{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;width:100%;padding-top:12px;border-top:1px solid var(--rule)}
+@media(max-width:760px){header nav{gap:clamp(10px,5vw,24px)}#album{font-size:15px}}
+@media(max-width:359px){header nav{gap:12px}header nav button,#album{font-size:14px}}
 </style>
-</head>
-
-<body>
-<header class="edition-head">
-    <div class="edition-brand"><span class="edition-seal" aria-hidden="true">宋</span><div><a href="/history/">拾页 · 兴趣与历史</a><strong>宋辽 · 东亚图志</strong><small>907 — 1279</small></div></div>
-    <nav aria-label="本卷阅读模式"><button type="button" data-view="map" aria-pressed="true" aria-controls="map-view">形势地图</button><button type="button" data-view="chart" aria-pressed="false" aria-controls="chart-view">年表与大事记</button></nav>
-    <div class="guide-actions"><button type="button" id="open-archive" class="guide-button" aria-haspopup="dialog">政权档案</button><button type="button" id="read-guide" class="guide-button" aria-haspopup="dialog">新手导读</button></div>
-  </header>
-  <div class="edition-intro">
-    <div class="edition-copy"><div class="edition-index">历史图志 <span>／</span> 卷二</div>
-      <h1>宋辽之间<span>同时代的东亚</span></h1>
-      <p>一纸和约，改变了谁的疆界？选一个年份，对照地图与大事记，读懂八个政权的兴替。</p>
-      <div class="edition-dates"><b>907</b><i></i><b>1279</b><span>五代开端至南宋覆亡</span></div>
-    </div>
-    <figure class="edition-map" aria-label="原卷首图局部，为装饰性概览，不代表所选年份"><svg viewBox="1125 20 590 694" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="images/embedded-1.png" width="1731" height="909"/></svg><figcaption>卷首舆图 · 局部</figcaption></figure>
-  </div>
-  <dialog id="reader-dialog" aria-labelledby="reader-title"><div class="reader-top"><span class="edition-index">读图指南</span><button type="button" id="close-reader" aria-label="关闭导读">关闭 ×</button></div>
-    <h2 id="reader-title">从一个年份读起</h2><p>初次打开停在 1141 年。先看宋金为何南北对峙，再把时间拨回 1127 年，对照两幅格局。顶栏可以在地图和年表之间切换，选择的年份不会改变。</p>
-    <ol><li><b>定年代</b>拖动年份，或直接点一个关键年份。</li><li><b>看空间</b>地图呈现时代格局，侧栏解释主要势力；年表呈现八个政权的生命线。</li><li><b>追线索</b>在年表按政权筛选大事记；也可以从两种模式打开同一政权档案。</li></ol>
-    <div class="reader-links"><a href="images/embedded-1.png" target="_blank" rel="noopener">查看完整卷首图 ↗</a><a href="/history/wudai/">前卷：五代十国 →</a></div>
-  </dialog>
-  <main>
-    <div class="timeline-sentinels" aria-hidden="true">
-      <span class="timeline-sentinel timeline-sentinel-enter" id="timeline-sentinel-enter"></span>
-      <span class="timeline-sentinel timeline-sentinel-exit" id="timeline-sentinel-exit"></span>
-    </div>
-    <div class="timeline-slot" id="timeline-slot">
-      <section class="section time-panel" id="timeline" aria-labelledby="timeline-title">
-        <div class="time-readout">
-          <div><span class="section-kicker" id="timeline-title">时间总览 · 两个视图联动</span>
-            <div class="big-year"><span id="year-number">1141</span><small style="font-size:.28em">年</small></div>
-          </div>
-          <div class="phase" id="phase-text">绍兴和议前后：宋金南北对峙格局形成</div>
-        </div>
-        <div class="range-wrap"><input id="year-range" type="range" min="907" max="1279" value="1141" step="1"
-            aria-label="选择查看年份">
-          <div class="range-labels"><span>907 五代开端</span><span>1279 南宋覆亡</span></div>
-          <div class="quick-years" aria-label="关键年份"><button data-year="960">960 建宋</button><button data-year="1005">1005
-              澶渊之盟</button><button data-year="1127">1127 靖康之变</button><button data-year="1141">1141 绍兴和议</button><button
-              data-year="1206">1206 蒙古建国</button><button data-year="1279">1279 崖山</button></div>
-        </div>
-      </section>
-    </div>
-
-<div id="map-view" aria-label="形势地图">    <section class="section" id="map">
-      <div class="section-head" hidden>
-        <div><span class="section-kicker">03 · 地理空间</span>
-          <h2 class="section-title">势力格局概览</h2>
-        </div>
-      </div>
-      <div class="map-stage"><img id="mapImg" alt="随当前年份切换的历史地图" decoding="async" draggable="false">
-        <div class="map-copy">
-          <div class="map-kicker">时代格局 · 对应时期参考图</div><h3 id="map-title"></h3>
-          <p id="map-desc"></p>
-          <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:14px"><div class="map-kicker">所选年份 · 政权格局</div><h4 id="snapshot-title" style="margin:0 0 6px;font-size:1.12rem"></h4><p id="snapshot-desc"></p><div class="map-powers" id="map-powers"></div></div><a id="map-fullsize" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;font-size:.84rem">查看原尺寸地图 ↗</a><p class="map-note">这是所选年份对应的历史地图时段，并非逐年精确疆界。阅读某一政权的完整史纲：</p><div class="map-links" id="map-archive-links"></div>
-        </div>
-      </div>
-    <p class="map-caption">地图资料：中国历史地图集（dituji.com） · 图片为历史时期概览。当前年份同时驱动年表与大事记。</p></section>
-
-</div><div id="chart-view" aria-label="年表与大事记" hidden>    <section class="section" id="lifecycles">
-      <div class="section-head">
-        <div><span class="section-kicker">01 · 政权生命周期</span>
-          <h2 class="section-title">兴起、延续与退场</h2>
-        </div>
-      </div>
-      <div class="legend"><span><i class="active"></i>当前在场</span><span><i class="future"></i>尚未建立</span><span><i
-            class="ended"></i>已经灭亡</span></div>
-      <div class="lifelines" id="lifelines"></div>
-    </section>
-
-    <section class="section" id="events">
-      <div class="section-head">
-        <div><span class="section-kicker">02 · 大事记</span>
-          <h2 class="section-title">按时间顺序浏览大事</h2>
-        </div>
-      </div>
-      <div class="event-tools">
-        <div class="event-filter-buttons" id="event-filter-buttons" aria-label="按政权筛选大事记"></div>
-      </div>
-      <p class="chronicle-context-note" id="chronicle-context-note" hidden></p>
-      <div class="chronicle-scroll" id="chronicle-scroll" tabindex="0" aria-label="历史事件列表，每次显示五条完整事件">
-        <div class="chronicle" id="chronicle"></div>
-      </div>
-    </section>
-
-</div><dialog id="archive-reader" aria-label="政权档案"><div class="reader-top"><span class="edition-index">史纲 · 政权档案</span><button type="button" id="close-archive">关闭 ×</button></div>    <section class="section" id="archive">
-      <div class="section-head">
-        <div><span class="section-kicker">政权档案</span>
-          <h2 class="section-title">起源、发展与结局</h2>
-        </div>
-      </div>
-      <div class="archive-tabs" id="archive-tabs" role="tablist"></div>
-      <div class="archive-content" id="archive-content"></div>
-    </section>
-
-</dialog>    <section class="section sources"><span class="section-kicker">资料说明</span>
-      <h2 class="section-title">关于图像与内容</h2>
-      <p>本网页图片来源为 <a href="https://www.dituji.com/" target="_blank"
-          rel="noopener noreferrer">中国历史地图集（dituji.com）</a>。地图用于辅助理解历史空间关系；政权疆域随时间变化，页面中的概览不应替代专业历史地图与学术研究。</p>
-      <p>年代与事件说明综合常见历史纪年编排，重点呈现政权关系和时间脉络。不同史料对个别事件时间、政权起止界定可能存在差异。</p>
-    </section>
-  </main>
-  <footer>
-    <p>本网站仅为个人兴趣爱好展示，非商业用途。</p>
-    <p>ICP 备案号：鄂ICP备2026046851号-1</p>
-    <p>宋朝及东亚历史时间线 · 907—1279</p>
-  </footer>
-
-  <script>
-    const MIN = 907, MAX = 1279;
-    const polities = [
-      {id: 'song', name: '宋', start: 960, end: 1279, color: '#9d4934', origin: '赵匡胤发动陈桥兵变，代后周建立宋朝。1127年后由北宋转为南宋，政统延续至1279年。', development: '重文治、兴科举，商品经济、城市文化与技术高度发展；长期与辽、夏、金、蒙古并立。', ending: '1279年崖山海战后南宋覆亡。', events: [[960, '陈桥兵变，北宋建立'], [979, '北汉灭亡，基本结束五代十国分裂'], [1005, '澶渊之盟'], [1044, '庆历和议，宋夏议和'], [1069, '王安石变法开始'], [1085, '新法政局转折'], [1127, '靖康之变；南宋建立'], [1141, '绍兴和议'], [1161, '采石之战'], [1208, '嘉定和议'], [1234, '联蒙灭金'], [1259, '钓鱼城之战'], [1273, '襄阳樊城陷落'], [1276, '临安降元'], [1279, '崖山海战']]},
-      {id: 'liao', name: '辽（契丹）', start: 916, end: 1125, color: '#547354', origin: '契丹首领耶律阿保机统一诸部，916年称帝。', development: '实行因俗而治的南北面官制度，与宋长期对峙并维持边境贸易。', ending: '1125年为金所灭，部分贵族西迁建立西辽。', events: [[916, '耶律阿保机称帝'], [938, '取得燕云十六州'], [947, '改国号辽'], [979, '高梁河之战击退北宋'], [1004, '辽军南下澶州'], [1005, '与宋订立澶渊之盟'], [1042, '重熙增币'], [1066, '复国号辽'], [1114, '女真起兵反辽'], [1125, '天祚帝被俘，辽亡']]},
-      {id: 'xia', name: '西夏', start: 1038, end: 1227, color: '#735a82', origin: '党项拓跋部长期经营西北，李元昊于1038年称帝。', development: '据河西走廊与宋、辽、金周旋，形成独特文字、制度与佛教文化。', ending: '1227年在蒙古持续进攻下灭亡。', events: [[982, '李继迁反宋自立'], [1038, '李元昊称帝建夏'], [1040, '三川口之战'], [1041, '好水川之战'], [1044, '宋夏庆历和议'], [1099, '平夏城之战'], [1119, '与金建立联系'], [1206, '李安全即位'], [1209, '蒙古迫夏臣服'], [1226, '蒙古大举攻夏'], [1227, '西夏灭亡']]},
-      {id: 'jin', name: '金', start: 1115, end: 1234, color: '#aa7731', origin: '女真完颜部崛起，完颜阿骨打于1115年建国。', development: '灭辽、灭北宋后统治北方，推动猛安谋克与汉制并行。', ending: '1234年在蒙古与南宋夹击下灭亡。', events: [[1114, '宁江州起兵'], [1115, '完颜阿骨打称帝'], [1120, '宋金海上之盟'], [1125, '灭辽'], [1127, '攻陷开封，北宋亡'], [1141, '与南宋绍兴和议'], [1161, '完颜亮南征失败'], [1189, '金章宗即位'], [1214, '迁都汴京'], [1232, '三峰山之战'], [1234, '蔡州城破，金亡']]},
-      {id: 'mongol', name: '蒙古／元', start: 1206, end: 1368, color: '#8c4b2c', origin: '铁木真统一蒙古诸部，1206年获尊号成吉思汗。', development: '向西、向南迅速扩张；忽必烈于1271年定国号元，逐步统一中国。', ending: '页面时间范围至1279年完成对南宋征服；元朝延续至1368年。', events: [[1206, '蒙古国建立'], [1209, '西夏臣服'], [1215, '攻占金中都'], [1219, '西征花剌子模'], [1227, '灭西夏'], [1234, '灭金'], [1251, '蒙哥即位'], [1259, '蒙哥死于合州前线'], [1260, '忽必烈即位'], [1267, '围攻襄阳樊城'], [1271, '定国号元'], [1276, '占领临安'], [1279, '崖山海战，南宋亡']]},
-      {id: 'dali', name: '大理', start: 937, end: 1254, color: '#537383', origin: '段思平于937年建立大理国。', development: '以洱海地区为中心，与宋保持贸易与文化交流。', ending: '1253年蒙古攻入大理，次年国主降服。', events: [[937, '段思平建国'], [1094, '高升泰代段氏称帝'], [1096, '段氏复国，史称后理'], [1253, '蒙古军越金沙江攻大理'], [1254, '大理国降服']]},
-      {id: 'goryeo', name: '高丽', start: 918, end: 1392, color: '#506e75', origin: '王建于918年建高丽，936年统一后三国。', development: '在辽、金、蒙古压力下维持王朝，吸收宋文化并发展印刷与佛教。', ending: '本时间线内仍延续；1392年由朝鲜王朝取代。', events: [[918, '王建建高丽'], [936, '统一后三国'], [993, '第一次高丽契丹战争'], [1019, '龟州大捷'], [1107, '尹瓘北伐女真'], [1126, '向金称臣'], [1231, '蒙古首次侵高丽'], [1232, '迁都江华岛'], [1259, '与蒙古议和'], [1270, '三别抄抗争']]},
-      {id: 'xiliao', name: '西辽', start: 1124, end: 1218, color: '#6e6653', origin: '耶律大石率契丹部众西迁，于中亚建立政权。', development: '控制河中地区，延续辽朝制度并统治多族群社会。', ending: '1218年乃蛮屈出律政权被蒙古消灭。', events: [[1124, '耶律大石西行称王'], [1132, '称帝并定都虎思斡耳朵'], [1141, '卡特万之战大胜'], [1211, '屈出律夺权'], [1218, '蒙古灭西辽']]}
-    ];
-    const events = [
-      [907, '后梁建立', '唐亡，五代十国时期开始。'], [916, '契丹建国', '耶律阿保机称帝。'], [918, '高丽建立', '王建建立高丽王朝。'], [937, '大理建立', '段思平建立大理国。'], [938, '燕云十六州入辽', '后晋割让幽云地区。'], [960, '北宋建立', '赵匡胤陈桥兵变。'], [979, '北宋统一中原', '北汉灭亡，分裂局面大体结束。'], [986, '雍熙北伐', '北宋伐辽失利。'], [1005, '澶渊之盟', '宋辽形成长期和平格局。'], [1038, '西夏建国', '李元昊称帝。'], [1044, '庆历和议', '宋夏议和。'], [1069, '王安石变法', '北宋启动系统改革。'], [1085, '元丰政局转折', '神宗去世后新法受挫。'], [1115, '金建立', '完颜阿骨打称帝。'], [1120, '海上之盟', '宋金约定夹攻辽。'], [1125, '辽灭亡', '金俘辽天祚帝。'], [1127, '靖康之变', '北宋亡，南宋建立。'], [1130, '黄天荡之战', '韩世忠阻击金军。'], [1140, '郾城之战', '岳飞军击败金军。'], [1141, '绍兴和议', '宋金划定长期对峙秩序。'], [1161, '采石之战', '南宋挫败完颜亮南侵。'], [1206, '蒙古国建立', '铁木真获尊号成吉思汗。'], [1209, '蒙古攻夏', '西夏被迫臣服。'], [1215, '蒙古占中都', '金朝北方统治受重创。'], [1218, '西辽灭亡', '蒙古进入中亚。'], [1219, '蒙古西征', '花剌子模战争开始。'], [1227, '西夏灭亡', '蒙古灭夏。'], [1234, '金灭亡', '蒙古与南宋合击蔡州。'], [1253, '蒙古取大理', '兀良合台攻入大理。'], [1259, '钓鱼城之战', '蒙哥汗在南征中去世。'], [1260, '忽必烈即位', '蒙古帝位争夺加剧。'], [1267, '襄樊之战开始', '南宋防线进入长期攻防。'], [1271, '元朝建立', '忽必烈定国号元。'], [1273, '襄阳樊城陷落', '长江中游门户洞开。'], [1276, '临安降元', '南宋朝廷南迁。'], [1279, '崖山海战', '南宋覆亡，元完成统一。']
-    ];
-    const maps = [
-      {from: 907, to: 959, badge: "943年：五代十国与契丹", src: "images/embedded-2.jpg", caption: "五代十国中期的典型格局。可观察契丹、后晋及南方诸国并立，以及宋建立前中原政权频繁更替的空间背景。"},
-      {from: 960, to: 1126, badge: "1111年：辽—北宋—西夏", src: "images/embedded-3.jpg", caption: "辽天庆元年、北宋政和元年的典型格局。燕云、河西与宋辽夏三角关系在图中清晰可见。"},
-      {from: 1127, to: 1207, badge: "1142年：金—南宋—西夏", src: "images/embedded-4.jpg", caption: "绍兴和议后的典型格局。金控制华北，南宋立足江南，西夏仍据西北，南北对峙结构基本定型。"},
-      {from: 1208, to: 1279, badge: "1208年：蒙古冲击前夕", src: "images/embedded-5.jpg", caption: "金泰和八年、南宋嘉定元年的格局，适合作为蒙古全面改变东亚版图前的参照；此后西夏、金、南宋相继被蒙古／元征服。"}
-    ];
-    const snapshots = [
-      {to: 959, title: '五代十国与契丹并起', desc: '中原王朝频繁更替，契丹在北方建立强权；高丽、大理等政权也在周边形成。', powers: ['五代诸朝', '辽（契丹）', '高丽', '大理']},
-      {to: 1126, title: '宋、辽、西夏三角格局', desc: '北宋据中原与江南，辽控北方，西夏占据西北河套与河西走廊，和战与贸易并行。', powers: ['北宋', '辽', '西夏', '高丽', '大理']},
-      {to: 1205, title: '金与南宋南北对峙', desc: '金取代辽并占据北方，南宋立足江南；西夏、西辽分处西北和中亚。', powers: ['南宋', '金', '西夏', '西辽', '高丽', '大理']},
-      {to: 1270, title: '蒙古扩张与旧秩序瓦解', desc: '蒙古先后灭西辽、西夏与金，并取大理；南宋成为统一战争的主要目标。', powers: ['蒙古／元', '南宋', '高丽']},
-      {to: 1279, title: '元朝统一进程完成', desc: '临安失守后南宋残余势力继续抵抗，1279年崖山海战标志南宋覆亡。', powers: ['元', '南宋残余', '高丽']}
-    ];
-    const eventFilterPolities = [
-      {id: 'all', name: '全部政权'}, {id: 'song', name: '宋'}, {id: 'liao', name: '辽'}, {id: 'xia', name: '西夏'}, {id: 'jin', name: '金'}, {id: 'mongol', name: '蒙古／元'}, {id: 'dali', name: '大理'}, {id: 'goryeo', name: '高丽'}, {id: 'xiliao', name: '西辽'}
-    ];
-    const eventTags = {
-      907: [], 916: ['liao'], 918: ['goryeo'], 937: ['dali'], 938: ['liao'], 960: ['song'], 979: ['song'], 986: ['song', 'liao'], 1005: ['song', 'liao'], 1038: ['xia'], 1044: ['song', 'xia'], 1069: ['song'], 1085: ['song'], 1115: ['jin'], 1120: ['song', 'jin', 'liao'], 1125: ['liao', 'jin'], 1127: ['song', 'jin'], 1130: ['song', 'jin'], 1140: ['song', 'jin'], 1141: ['song', 'jin'], 1161: ['song', 'jin'], 1206: ['mongol'], 1209: ['mongol', 'xia'], 1215: ['mongol', 'jin'], 1218: ['mongol', 'xiliao'], 1219: ['mongol'], 1227: ['mongol', 'xia'], 1234: ['mongol', 'jin', 'song'], 1253: ['mongol', 'dali'], 1259: ['mongol', 'song'], 1260: ['mongol'], 1267: ['mongol', 'song'], 1271: ['mongol'], 1273: ['mongol', 'song'], 1276: ['mongol', 'song'], 1279: ['mongol', 'song']
-    };
-    const state = {currentYear: 1141, selectedEventPolity: 'all', selectedArchive: 'song', selectedArchiveEvent: null}; const phases = [[959, '五代十国：多政权并立'], [1004, '北宋建立并推进统一'], [1037, '宋辽澶渊之盟后的和平期'], [1114, '宋、辽、西夏三足并立'], [1126, '金兴起并灭辽'], [1140, '靖康之变后，南宋立国'], [1160, '绍兴和议前后：宋金南北对峙格局形成'], [1205, '宋金对峙延续，蒙古诸部渐趋统一'], [1226, '蒙古崛起，东亚秩序重组'], [1233, '蒙古灭夏进程'], [1258, '蒙古与南宋夹击金朝'], [1270, '蒙古南征与襄樊攻防'], [1278, '元军推进，南宋残局'], [1279, '崖山海战：南宋覆亡']];
-    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-    const markerDescriptions = {
-      song: {960: '赵匡胤建宋，定都开封', 1005: '宋辽议和，边境长期稳定', 1127: '北宋灭亡，南宋在江南重建', 1141: '宋金议和，形成南北对峙', 1279: '崖山战败，南宋最终灭亡'},
-      liao: {916: '契丹完成统一并建立王朝', 938: '燕云地区成为辽南部屏障', 1005: '宋辽议和，百余年总体和平', 1114: '女真起兵，辽朝统治动摇', 1125: '天祚帝被俘，辽朝灭亡'},
-      xia: {1038: '李元昊称帝，西夏正式建国', 1044: '宋夏停战，确立岁赐互市', 1209: '蒙古迫使西夏臣服纳贡', 1226: '蒙古发动最后一次灭夏战争', 1227: '都城失守，西夏政权终结'},
-      jin: {1115: '完颜阿骨打称帝建金', 1125: '金军灭辽，控制北方大片地区', 1127: '开封陷落，北宋覆亡', 1141: '宋金议和，南北格局形成', 1234: '蔡州失守，金朝灭亡'},
-      mongol: {1206: '铁木真统一草原建立蒙古国', 1215: '蒙古攻占金朝中都', 1227: '西夏灭亡，蒙古西北威胁解除', 1271: '忽必烈定国号为元', 1279: '元灭南宋，统一进程完成'},
-      dali: {937: '段思平建立大理国', 1094: '高升泰取代段氏政权', 1096: '段氏复国，进入后理时期', 1253: '蒙古军越金沙江攻入云南', 1254: '大理国主降服蒙古'},
-      goryeo: {918: '王建建立高丽王朝', 936: '高丽完成后三国统一', 1019: '龟州大捷击退契丹军', 1231: '蒙古首次大举进攻高丽', 1259: '高丽与蒙古议和结束长期战争'},
-      xiliao: {1124: '耶律大石西迁建立新政权', 1132: '西辽称帝并确立中亚统治', 1141: '卡特万大胜，西辽达到鼎盛', 1211: '屈出律夺取西辽实权', 1218: '蒙古击败屈出律，西辽灭亡'}
-    }; const pct = y => Math.max(0, Math.min(100, (y - MIN) / (MAX - MIN) * 100));
-    const status = (p, y) => y < p.start ? 'future' : y > p.end ? 'ended' : 'active';
-    const statusText = s => s === 'active' ? '当前在场' : s === 'future' ? '尚未建立' : '已经灭亡';
-    const statusShort = s => s === 'active' ? '在场' : s === 'future' ? '未建立' : '已灭亡';
-    function renderLifelines(y) {$('#lifelines').innerHTML = polities.map(p => {const s = status(p, y); const currentMarker = s === 'active' ? `<span class="now-marker" style="left:${pct(y)}%" aria-hidden="true"></span>` : ''; return `<article class="lifeline" data-status="${s}" style="--tone:${s === 'active' ? p.color : s === 'future' ? '#748093' : '#9a7a72'}"><div class="life-name"><strong title="${p.name}">${p.name}</strong></div><span class="life-boundary">${p.start}</span><div class="track" aria-label="${p.name}，${p.start}年至${p.end}年，${statusText(s)}"><span class="track-fill" style="left:${pct(p.start)}%;width:${pct(Math.min(p.end, MAX)) - pct(p.start)}%"></span>${currentMarker}</div><span class="life-boundary">${p.end}</span><span class="status-tag" data-short="${statusShort(s)}">${statusText(s)}</span></article>`}).join('')}
-    function renderMap(y) {const m = maps.find(x => y >= x.from && y <= x.to) || maps.at(-1); const s = snapshots.find(x => y <= x.to) || snapshots.at(-1); const img = $('#mapImg'); if (img.src !== m.src) img.src = m.src; $('#map-fullsize').href=m.src; $('#map-title').textContent = m.badge; $('#map-desc').textContent = m.caption; $('#snapshot-title').textContent=s.title; $('#snapshot-desc').textContent=s.desc; $('#map-powers').innerHTML = s.powers.map(x => `<span>${x}</span>`).join('')}
-    function buildEventRecords() {
-      const records = events.map(([year, title, description], index) => ({id: `event-${year}-${index}`, year, title, description, polities: [...(eventTags[year] || [])], tags: [], importance: 2}));
-      polities.forEach(p => p.events.forEach(([year, title], index) => {
-        const existing = records.find(event => event.year === year && (event.title === title || event.polities.includes(p.id)));
-        if (existing) {if (!existing.polities.includes(p.id)) existing.polities.push(p.id); return }
-        records.push({id: `${p.id}-${year}-${index}`, year, title, description: markerDescriptions[p.id]?.[year] || `${p.name}历史年表中的关键节点。`, polities: [p.id], tags: [], importance: 1});
-      }));
-      return records.sort((a, b) => a.year - b.year || b.importance - a.importance || a.title.localeCompare(b.title, 'zh-CN'));
-    }
-    const eventRecords = buildEventRecords();
-    function getFilteredEvents(selectedPolity) {return eventRecords.filter(event => selectedPolity === 'all' || event.polities.includes(selectedPolity))}
-    function getNearestEventIndex(records, currentYear) {return records.reduce((best, event, index) => Math.abs(event.year - currentYear) < Math.abs(records[best].year - currentYear) ? index : best, 0)}
-    function getChronicleStep() {const box = $('#chronicle-scroll'), styles = getComputedStyle(box); return parseFloat(styles.getPropertyValue('--chronicle-row-height')) + parseFloat(styles.getPropertyValue('--chronicle-gap'))}
-    function positionChronicle(records, currentYear) {
-      const box = $('#chronicle-scroll'), visibleCount = Math.min(5, records.length), nearestIndex = records.length ? getNearestEventIndex(records, currentYear) : 0;
-      const startIndex = Math.min(nearestIndex, Math.max(0, records.length - visibleCount));
-      const step = getChronicleStep(), rowHeight = parseFloat(getComputedStyle(box).getPropertyValue('--chronicle-row-height'));
-      box.style.setProperty('--chronicle-window-height', `${Math.max(1, visibleCount) * rowHeight + Math.max(0, visibleCount - 1) * (step - rowHeight)}px`);
-      box.scrollTop = startIndex * step;
-    }
-    const distanceLabel = (eventYear, currentYear) => eventYear === currentYear ? '当年' : eventYear < currentYear ? `此前${currentYear - eventYear}年` : `此后${eventYear - currentYear}年`;
-    function renderChronicle(y) {
-      const filtered = getFilteredEvents(state.selectedEventPolity);
-      const hasExact = filtered.some(event => event.year === y);
-      const nearestDistance = filtered.length ? Math.min(...filtered.map(event => Math.abs(event.year - y))) : Infinity;
-      const selectedName = eventFilterPolities.find(p => p.id === state.selectedEventPolity)?.name || '所选政权';
-      const note = $('#chronicle-context-note');
-      note.hidden = hasExact;
-      note.textContent = hasExact ? '' : `${y}年暂无已录入的${state.selectedEventPolity === 'all' ? '' : selectedName}事件，已将距离该年份最近的事件置于窗口起点。`;
-      const item = event => {const tags = event.polities.map(id => polities.find(p => p.id === id)?.name).filter(Boolean), isExact = event.year === y, isNear = Math.abs(event.year - y) === nearestDistance; return `<button class="chronicle-item${isNear ? ' near' : ''}${isExact ? ' exact' : ''}" type="button" data-year="${event.year}"${isNear ? ' data-nearest="true"' : ''} aria-label="跳转到${event.year}年：${event.title}"><div class="chronicle-year"><span class="chronicle-year-value">${event.year}年</span><span class="chronicle-distance">${distanceLabel(event.year, y)}</span></div><div><h3>${event.title}</h3><p>${event.description}</p>${tags.length ? `<div class="event-tags">${tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}</div></button>`};
-      $('#chronicle').innerHTML = filtered.length ? filtered.map(item).join('') : '<div class="empty">当前筛选下暂无事件。</div>';
-      $('#event-filter-buttons').innerHTML = eventFilterPolities.map(p => `<button aria-pressed="${p.id === state.selectedEventPolity}" data-id="${p.id}">${p.name}</button>`).join('');
-      $$('#event-filter-buttons button').forEach(b => b.addEventListener('click', () => {state.selectedEventPolity = b.dataset.id; renderChronicle(state.currentYear)}));
-      $$('#chronicle .chronicle-item').forEach(item => item.addEventListener('click', () => setCurrentYear(+item.dataset.year)));
-      positionChronicle(filtered, y);
-    }
-    const archiveNarratives = {
-      song: {lead: '宋朝自960年建立，历北宋与南宋两个阶段，前后延续三百余年。它在强邻环伺中发展出高度成熟的文官政治、财政体系、城市经济与士人文化，是这一时期东亚秩序的核心参与者。', chapters: [['建立与统一', '赵匡胤由后周将领登上帝位后，以加强中央禁军、分散地方军政权力和逐步兼并割据政权的方式重建统一秩序。至979年北汉灭亡，中原与南方大部分地区重新归于中央王朝，但燕云地区始终未能收复。'], ['北宋的发展', '北宋以文官体系和科举制度扩大治理基础，农业、手工业、商业和城市生活显著发展。面对辽与西夏，朝廷在战争、岁币、边贸之间寻求平衡；1005年澶渊之盟和1044年庆历和议带来阶段性稳定。王安石变法则反映了财政、军事与社会治理上的深层压力。'], ['南渡与重建', '1127年金军攻陷开封，徽、钦二帝被俘，北宋结束。赵构在南方建立南宋，最终以临安为都。南宋依托江南经济、长江防线和海上贸易恢复国力，1141年绍兴和议后与金形成长期南北对峙，1161年采石之战又阻止了金军渡江。'], ['灭亡与影响', '蒙古灭西夏、金后转而集中攻宋。襄阳、樊城于1273年陷落，临安于1276年投降，宋室余部继续沿海抵抗，至1279年崖山海战失败而亡。宋代在制度、理学、文学、印刷、火药应用和商业网络方面的积累，对此后中国与东亚影响深远。']]},
-      liao: {lead: '辽朝由契丹人建立，916年至1125年统治北方草原、东北与燕云地区。它把游牧传统与农耕地区治理结合起来，是宋代北方最早形成稳定长期秩序的强大政权。', chapters: [['契丹崛起', '唐末五代之际，耶律阿保机统一契丹诸部并于916年称帝。此后辽取得燕云十六州，获得农业人口、城镇和南下中原的战略通道，逐渐从部落联盟转变为多区域王朝。'], ['制度与社会', '辽实行因俗而治，通常以北面官管理契丹及草原事务，以南面官治理汉地人口，同时保留四时捺钵等政治传统。多族群、多经济形态并存，使辽能够同时经营草原交通与农耕财政。'], ['宋辽关系', '辽与北宋围绕燕云长期交战。1004年辽军南下至澶州，次年双方订立澶渊之盟。此后虽仍有边境摩擦，整体保持百余年相对和平，贸易、使节往来与文化交流持续发展。'], ['衰亡与西迁', '辽后期统治矛盾加深，女真完颜部于1114年起兵。金军迅速夺取辽的核心区域，1125年天祚帝被俘，辽朝灭亡。耶律大石率部分契丹人西迁，后来在中亚建立西辽，延续了辽的政治传统。']]},
-      xia: {lead: '西夏由党项人建立，1038年至1227年据有河套、宁夏与河西走廊。它处在宋、辽、金以及中亚交通之间，通过军事防御、外交周旋和文化创造维持了近两个世纪。', chapters: [['党项政权形成', '党项拓跋部在唐末以来逐渐经营夏州地区。李继迁、李德明扩大势力并在宋辽之间周旋，李元昊继位后整合河西力量，于1038年称帝建国。'], ['战争与和议', '建国初期西夏与北宋发生三川口、好水川等战争。1044年庆历和议后，双方以册封、岁赐和互市维持关系。西夏也先后与辽、金结盟或对抗，以避免被任何一方完全控制。'], ['制度与文化', '西夏建立本国年号、官制与军政体系，创制西夏文字，大量翻译佛教经典。其统治结合党项传统与中原制度，并依靠河西走廊的交通、畜牧和绿洲农业维持国家。'], ['蒙古征服', '13世纪初蒙古多次进攻西夏，1209年迫使其臣服。西夏后来未能充分配合蒙古西征，成吉思汗于1226年再次发动大规模战争，次年西夏都城失守，政权灭亡。']]},
-      jin: {lead: '金朝由女真人建立，1115年至1234年从东北迅速扩张至华北，先后灭辽、北宋，并与南宋形成百余年的南北对峙。其历史也是女真制度与中原王朝治理不断结合的过程。', chapters: [['建国灭辽', '女真诸部原受辽控制。完颜阿骨打统一主要力量，于1114年起兵、1115年称帝建金。金与北宋订立海上之盟后连续击败辽军，1125年辽朝灭亡。'], ['灭北宋与南北对峙', '金军随后两度南下，1127年攻陷开封并掳走徽、钦二帝。南宋建立后双方长期战争，1141年绍兴和议确立阶段性边界。1161年完颜亮南征在采石受挫，金朝内部也发生政权更替。'], ['治理与文化转型', '金在女真核心地区保留猛安谋克组织，同时在华北采用州县、科举、赋税等中原制度。金世宗、章宗时期政治相对稳定，女真贵族与汉地官僚文化进一步融合，但财政、土地和边防压力逐渐累积。'], ['蒙古攻金与灭亡', '1211年蒙古大举攻金，金朝失去北方大片土地，1214年迁都汴京。此后又与南宋交战，战略空间日益缩小。1232年三峰山之战后主力受损，1234年蔡州被蒙古与南宋联军攻破，金朝灭亡。']]},
-      mongol: {lead: '蒙古帝国由铁木真统一草原后于1206年建立。它迅速跨越欧亚大陆，并在东亚先后消灭西夏、金、大理和南宋；忽必烈于1271年定国号元，至1279年完成全国统一。', chapters: [['统一草原与扩张', '铁木真在长期部族战争中击败主要对手，1206年被推举为成吉思汗。蒙古重组军政体系，先迫使西夏臣服，后进攻金朝，并向中亚花剌子模及更远地区展开大规模征服。'], ['征服西夏与金', '蒙古于1215年占领金中都，1227年灭西夏。成吉思汗死后，窝阔台继续对金作战，1234年蒙古与南宋联合攻破蔡州，结束金朝统治。蒙古由此控制中国北方。'], ['汗位更替与南征', '蒙哥即位后发动多路扩张，忽必烈负责攻大理并经略南方。1259年蒙哥在合州前线去世，引发汗位争夺。忽必烈于1260年即位，与阿里不哥竞争后把政治重心进一步转向中原。'], ['建立元朝与统一', '忽必烈建设大都、采用中原王朝制度，并于1271年定国号“大元”。元军攻陷襄阳樊城后沿江推进，1276年占领临安，1279年崖山海战后南宋灭亡。元朝继续统治至1368年，本网页重点展示其统一过程。']]},
-      dali: {lead: '大理国由段思平于937年建立，以洱海地区为中心统治云南高原，至1254年归附蒙古。它与宋朝少有大规模战争，更多通过贸易、佛教与边疆网络保持联系。', chapters: [['建立与区域基础', '南诏灭亡后云南经历数十年政权更替，段思平于937年建立大理国。王朝以洱海、苍山地区为政治核心，统合云南高原上多样的族群与地方势力。'], ['政治与佛教', '段氏王权与地方大族共同维系统治，佛教在国家政治与社会文化中地位突出，多位国王晚年出家。1094年高升泰一度取代段氏，1096年又恢复段氏政权，通常称为“后理”。'], ['与宋及周边交流', '大理与宋朝总体保持和平，马匹、药材、金属和边境物资贸易是重要联系。由于地理阻隔和宋朝的边疆政策，双方没有形成类似宋辽、宋夏那样持续的大规模战争。'], ['蒙古征服与后续', '1253年忽必烈率军越过金沙江进攻大理，次年国主降服。蒙古并未完全摧毁原有地方结构，段氏及地方势力在新的统治体系下继续发挥作用，云南逐渐纳入元朝行省治理。']]},
-      goryeo: {lead: '高丽由王建于918年建立，936年统一朝鲜半岛大部，延续至1392年。宋辽金元相继兴替时，高丽不断调整外交与军事策略，是东北亚秩序变化的重要参与者。', chapters: [['建立与统一', '王建在后高句丽政权中崛起，于918年建立高丽，936年完成后三国统一。王朝以开京为中心发展中央官制、土地制度和贵族政治，并与中国各王朝保持册封、贸易与文化往来。'], ['契丹战争', '辽朝扩张后，高丽经历多次契丹战争。993年后双方通过谈判调整边界；1019年高丽在龟州取得重要胜利。此后高丽与辽维持关系，同时继续吸收宋朝文化与物质成果。'], ['女真金与内部变化', '12世纪初高丽曾向东北女真地区扩张，金朝建立并强盛后又向金称臣。国内贵族政治矛盾加深，1170年武臣政变后进入武臣掌权时期，但王室仍继续存在。'], ['蒙古入侵与元朝关系', '蒙古自1231年起多次入侵，高丽迁都江华岛长期抵抗。1259年双方议和，1270年三别抄继续反抗。此后高丽与元朝形成紧密政治关系，但保持本国王朝与制度，最终于1392年由朝鲜王朝取代。']]},
-      xiliao: {lead: '西辽是辽朝宗室耶律大石西迁后在中亚建立的契丹政权，约1124年至1218年延续近百年。它把辽朝政治传统带入河中地区，并在伊斯兰世界与草原诸势力之间形成新的霸权。', chapters: [['西迁建国', '辽朝面临金军进攻时，耶律大石率部离开故地向西发展。1124年前后他建立独立政权，后控制七河与河中地区，并以虎思斡耳朵为中心建立统治。'], ['中亚霸权', '西辽统治契丹、突厥与伊朗语族等多种人口，对地方属国通常保留原有统治者和宗教。它使用汉式年号、官号和辽朝制度传统，同时适应中亚的贡赋与城市网络。'], ['卡特万之战', '1141年耶律大石在卡特万之战击败塞尔柱势力，西辽威望达到高峰，花剌子模等政权一度向其纳贡。其存在改变了中亚力量平衡，也扩大了契丹名称在欧亚西部的影响。'], ['屈出律夺权与灭亡', '西辽后期内外矛盾加剧，乃蛮王子屈出律于1211年夺取实权。其宗教政策与地方冲突削弱统治，蒙古军于1218年进入中亚并击败屈出律，西辽政权结束。']]}
-    };
-    const archiveEventDetails = {
-      song: {
-        960: ['赵匡胤在陈桥驿受军士拥立，随后代后周称帝，定都开封，建立宋朝，并逐步展开结束割据局面的统一战争。', '此事开启宋代，也奠定了强化中央、约束地方军权的基本政治方向。'],
-        979: ['宋军攻灭北汉，五代十国以来中原与南方的主要割据政权至此大体归入宋朝版图，但燕云地区仍在辽朝控制之下。', '长期分裂局面基本结束，宋辽围绕北方边界的竞争由此更加突出。'],
-        1005: ['宋辽在澶州对峙后达成和议，双方维持既有边界，宋向辽提供岁币，并恢复使节、贸易与边境往来。', '此后宋辽总体保持百余年和平，为北宋内部治理和经济发展提供了稳定环境。'],
-        1044: ['宋夏长期交战后达成庆历和议，西夏接受宋的册封关系，双方以岁赐、互市等安排结束大规模军事对抗。', '和议确立了宋夏关系的基本框架，使西北边境进入以外交和贸易为主的阶段。'],
-        1069: ['宋神宗任用王安石主持变法，陆续推行青苗、免役、保甲等措施，试图改善财政、整顿军政并增强国家治理能力。', '变法回应了北宋积累的财政与边防压力，也引发长期而深刻的政治分歧。'],
-        1085: ['宋神宗去世后，幼主即位，高太后主政，司马光等旧党人物重新执政，多项新法被废止或调整，朝廷路线发生转折。', '新旧政策反复加深党争，对北宋后期政治稳定与改革延续产生重要影响。'],
-        1127: ['金军攻破开封，俘虏徽、钦二帝，北宋灭亡；赵构随后在南方即位，重建朝廷，宋朝进入南宋阶段。', '这一巨变使政治和经济重心进一步南移，并开启宋金长期南北对峙。'],
-        1141: ['宋金经过多年战争后订立绍兴和议，确定阶段性边界与双方政治关系，南宋以临安为中心的统治格局趋于稳定。', '和议结束持续大战，形成此后数十年的南北对峙秩序，也限制了南宋北进空间。'],
-        1161: ['金帝完颜亮大举南征，宋军在采石一带阻止金军渡江，金军攻势受挫，完颜亮不久在军中被杀。', '战役稳定了长江防线，证明南宋具有抵御大规模南侵的能力。'],
-        1208: ['开禧北伐失败后，南宋与金达成嘉定和议，停止战争并重新调整岁币与双方名分，边境恢复相对平静。', '和议暴露南宋军事准备不足，也使朝廷再次转向维持既有边界的策略。'],
-        1234: ['南宋与蒙古联合进攻金朝，蔡州失守后金亡，宋军随后试图收复部分故地，却很快与蒙古发生新的冲突。', '传统北方强敌虽被消灭，南宋却直接面对扩张能力更强的蒙古，战略环境更加危险。'],
-        1259: ['蒙哥汗率军攻宋，在合州钓鱼城一线受阻并于军中去世，蒙古南征暂时中断，内部随即出现汗位竞争。', '战事延缓了蒙古灭宋进程，为南宋争取了时间，也改变了蒙古帝国的权力格局。'],
-        1273: ['蒙古军经过长期围攻攻陷襄阳、樊城，南宋经营多年的长江中游防御枢纽被突破，元军得以沿江东进。', '襄樊失守使南宋核心地区门户洞开，统一战争由相持转入快速推进阶段。'],
-        1276: ['元军逼近临安，南宋朝廷奉幼帝出降，首都和中央政权基本瓦解，但部分官员与军民继续沿海抵抗。', '临安投降标志南宋主体统治结束，战争此后转为残余政权的流动抗争。'],
-        1279: ['宋元水军在崖山决战，南宋残余力量失败，陆秀夫负帝投海，延续三百余年的宋朝至此终结。', '崖山之战完成元朝统一进程，也结束了宋代在中国历史上的政治统治。']
-      },
-      liao: {
-        916: ['耶律阿保机统一契丹主要部落后称帝，建立新的草原王朝，并逐步设置官制、城镇和稳定的继承秩序。', '契丹由部落联盟转向王朝国家，为后来经营草原、东北和汉地奠定基础。'],
-        938: ['后晋将燕云十六州割让给契丹，辽由此控制长城沿线的重要州县、农业人口和南下中原的战略通道。', '燕云成为辽朝南部屏障，也成为此后宋辽长期竞争的核心地区。'],
-        947: ['契丹太宗南下进入开封，一度控制中原，并将国号改为辽；虽然很快北撤，但王朝定位发生明显变化。', '改号显示其从契丹部族政权向多民族帝国发展的政治追求。'],
-        979: ['北宋灭北汉后继续北进，在高梁河附近与辽军交战失利，宋军撤退，首次大规模收复燕云的行动失败。', '辽守住南京地区，宋辽边界对峙由此延续，并影响此后北宋的北伐战略。'],
-        1004: ['辽圣宗与萧太后率军深入宋境，推进至澶州附近，与宋军隔河对峙，双方都面临继续作战的风险。', '这次南征直接促成次年的澶渊之盟，使宋辽关系从战争转向长期协商。'],
-        1005: ['辽与北宋订立澶渊之盟，双方约为兄弟之国，维持边界并以岁币和互市安排缓和长期军事冲突。', '盟约带来百余年总体和平，促进北方边境贸易、使节往来和文化交流。'],
-        1042: ['辽利用宋夏战争造成的压力与北宋交涉，宋增加对辽的岁币数量，史称重熙增币，双方避免重新开战。', '辽在外交上扩大收益，也显示宋辽和平秩序仍需依靠谈判不断调整。'],
-        1066: ['辽道宗时期重新使用“辽”作为正式国号，结束此前恢复“契丹”国号的阶段，继续强调王朝的帝国身份。', '国号变化反映契丹传统与汉式王朝制度长期并存、不断调适的特点。'],
-        1114: ['女真首领完颜阿骨打起兵反辽，接连攻取东北要地，辽朝地方控制和军事体系迅速暴露出严重危机。', '女真崛起打破北方力量平衡，辽朝由盛转衰并进入最后十余年的崩解阶段。'],
-        1125: ['金军俘获辽天祚帝，辽朝在故地的统治终结；部分契丹贵族随耶律大石西迁，后来建立西辽。', '辽亡使金取代其成为北方强权，并直接改变宋朝及整个东北亚格局。']
-      },
-      xia: {
-        982: ['李继迁反对宋朝控制，在夏州周边联合党项部众自立，并借助宋辽之间的竞争逐步扩大西北势力。', '他的经营为李德明、李元昊建立独立的西夏国家准备了军事与地域基础。'],
-        1038: ['李元昊在兴庆府称帝建国，建立本国年号、官制和礼仪，并以党项力量控制河套及河西走廊。', '西夏正式成为宋辽之间的重要政权，东亚北部由此形成多国并立格局。'],
-        1040: ['宋夏在三川口交战，西夏军利用地形与机动优势击败宋军，北宋西北防线受到明显震动。', '战役增强了西夏新政权的威望，也迫使北宋重新评估西北军事部署。'],
-        1041: ['西夏军在好水川设伏击败宋军，北宋将士伤亡较大，连续失利使双方继续战争的成本迅速上升。', '此战巩固西夏的军事地位，并推动宋朝转向以谈判结束长期消耗。'],
-        1044: ['宋夏达成庆历和议，西夏接受宋朝册封，宋给予岁赐并恢复边境互市，大规模战争暂告结束。', '和议使西夏获得稳定外部环境和经济来源，其国家体制得以继续发展。'],
-        1099: ['宋军修筑并控制平夏城，在西北前线取得重要进展，西夏对宋边境的军事压力受到一定遏制。', '战役显示宋朝边防策略逐渐转向城寨推进，也削弱了西夏向东扩张的空间。'],
-        1119: ['辽朝衰落、金朝兴起之际，西夏开始与金建立联系，重新选择外交依托以维持西北地区的安全。', '这次转向体现西夏善于在强邻之间调整关系，也预示北方旧秩序正在瓦解。'],
-        1206: ['李安全在西夏内部政局变化中即位，此时蒙古诸部正在统一，西夏所处的外部环境迅速恶化。', '他的统治处于蒙古崛起的关键阶段，西夏随后被迫面对持续而强大的军事压力。'],
-        1209: ['蒙古大军进攻西夏并迫近都城，西夏求援无果后接受蒙古条件，称臣纳贡并承担军事义务。', '西夏从独立周旋转为受蒙古制约，其战略自主性和国力均受到严重削弱。'],
-        1226: ['成吉思汗再次发动大规模灭夏战争，蒙古军连续攻取西夏城镇，压缩其统治核心和抵抗空间。', '这次进攻是西夏亡国的直接前奏，也反映蒙古清除西北后顾之忧的战略。'],
-        1227: ['西夏都城在长期围攻后失守，末帝投降，延续近两百年的党项王朝灭亡，河西地区归入蒙古控制。', '西夏亡后蒙古得以集中力量对付金朝，西北政治与文化格局随之改变。']
-      },
-      jin: {
-        1114: ['完颜阿骨打率女真诸部在宁江州一带起兵反辽，以较小兵力连续获胜，迅速吸引更多部众加入。', '这场起兵开启女真建国和灭辽进程，辽朝东北统治由此开始崩溃。'],
-        1115: ['完颜阿骨打称帝建立金朝，确立年号和王朝制度，并继续整合女真诸部、扩大对辽战争。', '金由反辽联盟转变为正式王朝，成为此后一个多世纪北方格局的主导力量。'],
-        1120: ['北宋与金通过海路联系，约定共同夹击辽朝并分配燕云地区，史称海上之盟，双方暂时结成同盟。', '盟约加速辽亡，却也让金军直接认识宋朝虚实，为随后冲突埋下隐患。'],
-        1125: ['金军攻破辽朝最后防线并俘获天祚帝，完成灭辽，迅速接管东北、草原南缘和燕云地区。', '金取代辽成为北方霸主，宋金同盟随即转化为围绕领土和秩序的对抗。'],
-        1127: ['金军第二次攻入开封，俘虏宋徽宗、宋钦宗及大批宗室官员，北宋灭亡，宋室被迫南迁。', '金取得华北统治权，也由此与重建后的南宋进入长期战争和南北对峙。'],
-        1141: ['金与南宋订立绍兴和议，划定阶段性边界并确立双方政治关系，金朝对北方的统治趋于稳定。', '和议使金获得休整和治理华北的条件，宋金长期对峙格局正式形成。'],
-        1161: ['金帝完颜亮发动大规模南征，在采石渡江受阻，军中随后发生兵变，完颜亮被杀，南征失败。', '失败终止金朝迅速灭宋的企图，并促成金世宗即位和内部政策调整。'],
-        1189: ['金章宗即位后延续中原制度和文治政策，推动礼制、科举与文化建设，但贵族和财政矛盾也逐渐加深。', '章宗时期代表金朝汉制化的重要阶段，同时埋下后期统治压力。'],
-        1214: ['蒙古持续进攻使金朝北方防线崩溃，金宣宗将都城由中都迁往汴京，政治中心转移到黄河以南。', '迁都暂避蒙古锋芒，却放弃大片北方地区，并进一步削弱军心和统治基础。'],
-        1232: ['蒙古军在三峰山击败金军主力，金朝精锐遭受决定性损失，此后已难组织有效的大规模抵抗。', '战役使金朝灭亡进入倒计时，蒙古对河南核心地区的包围迅速收紧。'],
-        1234: ['蒙古与南宋军队合围蔡州，金哀宗退位后自尽，末帝旋即战死，延续一百余年的金朝灭亡。', '金亡结束宋金南北对峙，却使南宋直接面对蒙古，东亚统一战争进入新阶段。']
-      },
-      mongol: {
-        1206: ['铁木真统一蒙古草原主要部族，在斡难河大会上被推举为成吉思汗，并重组军政和分封体系。', '蒙古国由部族联盟转为统一政权，为此后跨越欧亚大陆的扩张奠定基础。'],
-        1209: ['蒙古多次进攻西夏后迫使其称臣纳贡，取得物资和军事配合，并打开进入河西与中原西北的通道。', '西夏被纳入蒙古战略体系，蒙古南下攻金时的侧翼威胁因此减轻。'],
-        1215: ['蒙古军攻占金朝中都，掠取人口与物资，金朝此前已迁都汴京，北方大片地区逐渐脱离其控制。', '中都失守标志金朝北方统治遭到重创，蒙古开始长期经营中原地区。'],
-        1219: ['成吉思汗因商队与使者事件发动西征，蒙古军进入花剌子模，连续攻取中亚重要城市并向更西方推进。', '西征把蒙古扩张推向欧亚腹地，形成连接东西方的巨大军事与交通网络。'],
-        1227: ['蒙古在最后一次攻夏战争中迫使西夏灭亡，成吉思汗也在战事期间去世，汗位随后由继承者接续。', '西夏被清除后，蒙古得以集中资源进攻金朝，并完全控制西北战略走廊。'],
-        1234: ['蒙古与南宋联合攻破蔡州，消灭金朝，取得中国北方的主要统治区域，随后与南宋因领土问题发生冲突。', '灭金完成蒙古南下的重要阶段，宋蒙由暂时合作转向长期战争。'],
-        1251: ['蒙哥在宗王支持下即大汗位，重新整顿帝国财政与军政，并部署对南宋、大理及西亚的多路扩张。', '他的即位恢复中央权威，也把征服南宋重新提升为蒙古帝国的重要目标。'],
-        1259: ['蒙哥亲率军队进攻南宋，在合州前线去世，南征停止，忽必烈与阿里不哥随后争夺汗位。', '大汗去世改变征宋节奏，并推动蒙古帝国从统一扩张转向内部权力分化。'],
-        1260: ['忽必烈在开平即位，与阿里不哥展开汗位战争，同时依靠中原财赋和汉地官僚巩固自己的统治。', '此事确立后来元朝的政治核心，也使蒙古统治重心进一步转向中国北方。'],
-        1267: ['蒙古军开始长期围攻襄阳、樊城，通过水陆封锁和攻城技术逐步切断南宋长江中游防线。', '襄樊攻防成为灭宋战争的关键，胜负直接关系元军能否沿长江深入江南。'],
-        1271: ['忽必烈采用“大元”国号，按照中原王朝形式完善中央制度，并以大都为政治中心推进统一战争。', '国号确立标志蒙古统治进一步王朝化，为统治多区域社会建立制度框架。'],
-        1276: ['元军沿长江推进并占领临安，南宋朝廷出降，大批州县相继归附，但宋室残余仍转移到东南沿海。', '临安陷落使南宋主体政权终结，元朝统一只剩最后的沿海抵抗。'],
-        1279: ['元军在崖山海战中击败南宋残余水师，宋帝与大臣殉亡，持续多年的灭宋战争至此结束。', '元朝完成全国统一，并开始以统一王朝形式整合此前长期分裂的南北地区。']
-      },
-      dali: {
-        937: ['段思平在云南地方势力支持下建立大理国，以洱海地区为中心重建秩序，并统合高原上的多族群区域。', '大理结束南诏灭亡后的长期政权更替，形成延续三百余年的区域王朝。'],
-        1094: ['权臣高升泰取代段氏建立大中国，段氏王权一度中断，但新政权仍依赖云南地方大族的支持。', '此次改朝显示大理王权受到地方贵族制约，也促成随后“后理”阶段的制度调整。'],
-        1096: ['高升泰去世后，其子依遗命归政段氏，段正淳复国，大理进入通常所称的后理时期。', '段氏恢复王位，但地方高氏继续掌握重要权力，王权与大族共治特征更加明显。'],
-        1253: ['忽必烈率蒙古军绕道进入云南，渡过金沙江并攻向大理都城，突破了大理依靠高原地形建立的防线。', '这次远征从侧翼扩大蒙古对南宋的包围，也开启云南纳入帝国治理的过程。'],
-        1254: ['大理国主段兴智向蒙古投降，段氏王朝结束独立统治，原有地方官族随后部分被保留和利用。', '蒙古以较低破坏方式接管云南，为后来建立行省和经营西南奠定基础。']
-      },
-      goryeo: {
-        918: ['王建在后高句丽内部政变后即位，建立高丽，以开京为中心争取地方豪族并继续推进半岛统一。', '高丽王朝由此开始，其国号和政治传统深刻影响此后朝鲜半岛历史。'],
-        936: ['高丽先后兼并新罗、击败后百济，完成后三国统一，将朝鲜半岛大部纳入同一王朝统治。', '统一扩大中央治理基础，也为高丽发展官制、佛教和对外关系创造条件。'],
-        993: ['辽军第一次大举进攻高丽，高丽通过军事防守与外交谈判缓和危机，并调整西北边界和对辽关系。', '战争显示高丽在强邻之间兼用抵抗与谈判，奠定此后处理契丹压力的基本策略。'],
-        1019: ['辽军再次深入高丽后撤退，高丽军在龟州一带取得决定性胜利，契丹的大规模进攻遭到挫败。', '胜利稳定了高丽北部安全，此后高丽与辽进入较长期的和平交往阶段。'],
-        1107: ['尹瓘率高丽军北伐女真，在东北地区修筑九城，但因持续抵抗和补给压力，后来将部分地区归还。', '行动反映高丽试图向北扩张，也显示女真崛起已开始改变东北亚力量平衡。'],
-        1126: ['金朝灭辽并迅速强盛后，高丽接受向金称臣，以调整外交关系、避免直接战争并维持王朝安全。', '高丽由依附辽的秩序转入金朝体系，体现其面对北方强权的现实外交选择。'],
-        1231: ['蒙古第一次大举入侵高丽，攻取多处城镇并迫使高丽议和、接受监督，双方冲突随后仍持续发生。', '此次入侵开启数十年的蒙丽战争，高丽国内政治和社会承受长期军事压力。'],
-        1232: ['高丽权臣将朝廷迁往江华岛，利用海峡阻挡蒙古骑兵，并以此为中心继续长期抵抗。', '迁都保存了王朝中枢，却使本土百姓持续遭受战争，也延长了双方对峙。'],
-        1259: ['高丽王室与蒙古达成议和，结束长期全面战争，王太子入蒙古交涉，双方关系逐步转向政治控制与联姻。', '议和保留了高丽王朝名义和部分制度，但其外交与王位继承受到元朝深刻影响。'],
-        1270: ['高丽朝廷准备迁回开京并解散三别抄，部分军队拒绝服从，在珍岛、济州等地继续抗元。', '三别抄抗争是长期战争的最后阶段，其失败标志高丽中央正式进入元朝主导的秩序。']
-      },
-      xiliao: {
-        1124: ['辽朝遭金军进攻时，耶律大石率契丹部众向西发展，在草原和中亚边缘建立独立政治力量。', '西迁保存了部分辽朝制度与人口，为西辽在中亚建立统治奠定基础。'],
-        1132: ['耶律大石称帝并以虎思斡耳朵为中心建立政权，吸收当地城市和部族势力，形成中亚新的强权。', '西辽由流动集团转为稳定王朝，契丹政治传统由东亚延伸到中亚。'],
-        1141: ['西辽军在卡特万之战击败塞尔柱势力，花剌子模等政权受到震动，耶律大石威望达到高峰。', '胜利确立西辽在河中地区的霸权，并改变了中亚各国之间的力量平衡。'],
-        1211: ['乃蛮王子屈出律利用西辽内部矛盾夺取实权，保留王朝名义却改变统治方式，并加剧地方冲突。', '夺权削弱西辽原有政治基础，使其面对蒙古扩张时失去广泛支持。'],
-        1218: ['蒙古军进入中亚追击屈出律，西辽各地迅速瓦解，屈出律被捕杀，契丹人在中亚的王朝统治结束。', '西辽灭亡为蒙古进一步西征扫清道路，中亚力量格局由此重新组合。']
-      }
-    };
-    function getArchiveEventDetail(p, event) {
-      const [year, title] = event, detail = archiveEventDetails[p.id]?.[year];
-      if (detail) return {overview: detail[0], significance: detail[1]};
-      const record = eventRecords.find(item => item.year === year && item.title === title) || eventRecords.find(item => item.year === year && item.polities.includes(p.id));
-      return {overview: record?.description || title, significance: markerDescriptions[p.id]?.[year] || `${p.name}历史进程中的重要节点。`};
-    }
-    function renderArchive() {
-      $('#archive-tabs').innerHTML = polities.map(p => `<button role="tab" aria-selected="${p.id === state.selectedArchive}" data-id="${p.id}">${p.name}</button>`).join('');
-      const p = polities.find(x => x.id === state.selectedArchive), story = archiveNarratives[p.id];
-      const selectedEvent = Number.isInteger(state.selectedArchiveEvent) ? p.events[state.selectedArchiveEvent] : null;
-      const eventDetail = selectedEvent ? getArchiveEventDetail(p, selectedEvent) : null;
-      const detail = selectedEvent ? `<div class="archive-event-detail" id="archive-event-detail"><h5>${selectedEvent[0]} · ${selectedEvent[1]}</h5><div class="archive-event-section"><h6>事件概述</h6><p>${eventDetail.overview}</p></div><div class="archive-event-section"><h6>历史意义</h6><p>${eventDetail.significance}</p></div><button type="button" data-view-year="${selectedEvent[0]}">查看${selectedEvent[0]}年</button></div>` : '';
-      const nodes = p.events.map((event, index) => {
-        const expanded = index === state.selectedArchiveEvent;
-        return `<div class="archive-event-node"><button type="button" data-event-index="${index}" aria-expanded="${expanded}"${expanded ? ' aria-controls="archive-event-detail"' : ''}><strong>${event[0]}</strong> · ${event[1]}</button>${expanded ? detail : ''}</div>`;
-      }).join('');
-      $('#archive-content').innerHTML = `<article class="archive-overview"><h3>${p.name}</h3><p class="archive-lead">${story.lead}</p><div class="archive-story">${story.chapters.map(ch => `<section class="archive-chapter"><h4>${ch[0]}</h4><p>${ch[1]}</p></section>`).join('')}</div><div class="archive-dates"><h4>完整关键节点</h4><div class="archive-date-list">${nodes}</div></div></article>`;
-      $$('#archive-tabs button').forEach(button => button.addEventListener('click', () => {state.selectedArchive = button.dataset.id; state.selectedArchiveEvent = null; renderArchive()}));
-      $$('.archive-event-node>button').forEach(button => button.addEventListener('click', () => {
-        const index = +button.dataset.eventIndex, closing = state.selectedArchiveEvent === index;
-        state.selectedArchiveEvent = closing ? null : index;
-        renderArchive();
-        if (!closing && matchMedia('(max-width:720px)').matches) requestAnimationFrame(() => $('#archive-event-detail')?.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
-      }));
-      $('[data-view-year]')?.addEventListener('click', event => {setCurrentYear(+event.currentTarget.dataset.viewYear);const dlg=document.querySelector('#archive-reader');if(dlg.open)dlg.close()});
-    }
-    function render() {const y = state.currentYear; $('#year-number').textContent = y; $('#phase-text').textContent = (phases.find(x => y <= x[0]) || phases.at(-1))[1]; renderLifelines(y); renderMap(y); renderChronicle(y)}
-    function setCurrentYear(year) {state.currentYear = Math.max(MIN, Math.min(MAX, +year)); $('#year-range').value = state.currentYear; render()}
-    const yearRange = $('#year-range');
-    yearRange.addEventListener('input', e => setCurrentYear(e.target.value));
-    let activeRangePointer = null;
-    function setYearFromPointer(event) {const rect = yearRange.getBoundingClientRect(); if (!rect.width) return; const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)); setCurrentYear(Math.round(MIN + ratio * (MAX - MIN)))}
-    yearRange.addEventListener('pointerdown', event => {if (event.pointerType === 'mouse' && event.button !== 0) return; event.preventDefault(); activeRangePointer = event.pointerId; if (event.pointerType === 'mouse') yearRange.focus({preventScroll: true}); yearRange.setPointerCapture?.(event.pointerId); setYearFromPointer(event)});
-    yearRange.addEventListener('pointermove', event => {if (event.pointerId !== activeRangePointer) return; event.preventDefault(); setYearFromPointer(event)});
-    function releaseRangePointer(event) {if (event.pointerId !== activeRangePointer) return; if (yearRange.hasPointerCapture?.(event.pointerId)) yearRange.releasePointerCapture(event.pointerId); activeRangePointer = null}
-    yearRange.addEventListener('pointerup', releaseRangePointer); yearRange.addEventListener('pointercancel', releaseRangePointer); yearRange.addEventListener('lostpointercapture', () => {activeRangePointer = null});
-    $$('.quick-years button').forEach(b => b.addEventListener('click', () => setCurrentYear(b.dataset.year)));
-    const chronicleBox = $('#chronicle-scroll');
-    let chronicleWheelLocked = false, chronicleSnapTimer = 0;
-    const chronicleMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    function snapChronicle(behavior = chronicleMotion()) {
-      const step = getChronicleStep(), target = Math.round(chronicleBox.scrollTop / step) * step;
-      if (Math.abs(chronicleBox.scrollTop - target) > 1) chronicleBox.scrollTo({top: target, behavior});
-    }
-    function moveChronicleRows(rows) {
-      const step = getChronicleStep(), itemCount = $$('#chronicle .chronicle-item').length, visibleCount = Math.min(5, itemCount);
-      const currentIndex = Math.round(chronicleBox.scrollTop / step), maxIndex = Math.max(0, itemCount - visibleCount);
-      chronicleBox.scrollTo({top: Math.max(0, Math.min(maxIndex, currentIndex + rows)) * step, behavior: chronicleMotion()});
-    }
-    chronicleBox.addEventListener('wheel', event => {event.preventDefault(); if (chronicleWheelLocked || !event.deltaY) return; chronicleWheelLocked = true; moveChronicleRows(event.deltaY > 0 ? 1 : -1); setTimeout(() => {chronicleWheelLocked = false}, 170)}, {passive: false});
-    chronicleBox.addEventListener('keydown', event => {const rows = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : event.key === 'PageDown' ? 5 : event.key === 'PageUp' ? -5 : 0; if (!rows) return; event.preventDefault(); moveChronicleRows(rows)});
-    if ('onscrollend' in chronicleBox) chronicleBox.addEventListener('scrollend', () => snapChronicle());
-    else chronicleBox.addEventListener('scroll', () => {clearTimeout(chronicleSnapTimer); chronicleSnapTimer = setTimeout(() => snapChronicle(), 120)}, {passive: true});
-    const timeline = $('#timeline');
-    const timelineSlot = $('#timeline-slot'), timelineEnter = $('#timeline-sentinel-enter'), timelineExit = $('#timeline-sentinel-exit');
-    let timelineStuck = false, timelineSettling = false, timelineSettleTimer = 0, timelineScrollFrame = 0, lastScrollY = scrollY, scrollDirection = 'down';
-    function updateTimelineFixedMetrics() {const rect = timelineSlot.getBoundingClientRect(); timelineSlot.style.setProperty('--timeline-left', `${rect.left}px`); timelineSlot.style.setProperty('--timeline-width', `${rect.width}px`)}
-    function measureTimelineExpandedHeight() {
-      const restoreSticky = timelineStuck;
-      timelineSlot.classList.add('is-measuring');
-      if (restoreSticky) {timelineSlot.classList.remove('is-stuck'); timeline.classList.remove('is-stuck')}
-      timelineSlot.style.height = `${Math.ceil(timeline.getBoundingClientRect().height)}px`;
-      if (restoreSticky) {timelineSlot.classList.add('is-stuck'); timeline.classList.add('is-stuck')}
-      timelineSlot.classList.remove('is-measuring');
-      updateTimelineFixedMetrics();
-    }
-    function setTimelineStuck(next) {
-      if (next === timelineStuck) return;
-      clearTimeout(timelineSettleTimer);
-      if (next) {
-        measureTimelineExpandedHeight();
-        timelineStuck = true;
-        timelineSlot.classList.add('is-stuck');
-        timeline.classList.add('is-stuck');
-      } else {
-        timelineStuck = false;
-        timelineSettling = true;
-        timelineSlot.classList.remove('is-stuck');
-        timeline.classList.remove('is-stuck');
-        timelineSettleTimer = setTimeout(() => {timelineSettling = false; measureTimelineExpandedHeight()}, 230);
-      }
-    }
-    function reconcileTimelineSticky() {
-      timelineScrollFrame = 0;
-      const enterTop = timelineEnter.getBoundingClientRect().top, exitTop = timelineExit.getBoundingClientRect().top;
-      if (scrollDirection === 'down' && enterTop < 0) setTimelineStuck(true);
-      else if (scrollDirection === 'up' && exitTop >= 0) setTimelineStuck(false);
-    }
-    function scheduleTimelineSticky() {if (!timelineScrollFrame) timelineScrollFrame = requestAnimationFrame(reconcileTimelineSticky)}
-    addEventListener('scroll', () => {
-      const nextY = scrollY;
-      if (Math.abs(nextY - lastScrollY) > 1) scrollDirection = nextY > lastScrollY ? 'down' : 'up';
-      lastScrollY = nextY;
-      scheduleTimelineSticky();
-    }, {passive: true});
-    const enterObserver = new IntersectionObserver(scheduleTimelineSticky, {threshold: 0});
-    const exitObserver = new IntersectionObserver(scheduleTimelineSticky, {threshold: 0});
-    enterObserver.observe(timelineEnter); exitObserver.observe(timelineExit);
-    const timelineResizeObserver = new ResizeObserver(() => {if (!timelineStuck && !timelineSettling) timelineSlot.style.height = `${Math.ceil(timeline.getBoundingClientRect().height)}px`});
-    timelineResizeObserver.observe(timeline);
-    addEventListener('resize', measureTimelineExpandedHeight, {passive: true});
-    setCurrentYear(state.currentYear); renderArchive(); measureTimelineExpandedHeight();
-  </script>
+<script defer src="atlas/history.js"></script>
+<script defer src="atlas/data.js"></script>
+<script defer src="atlas/plates.js"></script>
+<script defer src="atlas/paint.js"></script>
+<script defer src="atlas/view.js"></script>
+<script defer src="atlas/stories.js"></script>
+<script defer src="atlas/reader.js"></script>
+<header><div class="stamp"><b>史</b>并立的时代<small>907 — 1279</small></div>
+<nav><button id="atlas" aria-pressed="true">形势地图</button><button id="chrono" aria-pressed="false">年表与大事记</button><a id="album" href="atlas/?y=1044">高清地图册</a></nav>
+<button class="outline" id="guide">新手导读</button></header>
+<div id="tracks" role="group" aria-label="选择一条历史线索"></div>
+<main>
+<div id="loadNotice" role="status">正在展开地图…　<a href="atlas/?y=1044">查看高清地图册</a></div>
+<div id="geo"><svg id="world" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="分期形势地图"></svg>
+<div id="mapWindow"></div><div id="tools"><button id="key" title="切换分期，查看地图说明">分期疆域</button><button id="modern" aria-pressed="false">古今对照</button><button id="fit" aria-pressed="false" title="查看各方位置">全图</button><button id="sheets">历史原图</button></div>
+<div id="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="还原地图">◎</button></div>
+<div id="mapline"></div></div>
+<article class="paper" id="card" aria-live="polite">
+ <div class="year"><b id="when"></b>年　<button class="realmTag" id="realm"></button></div>
+ <div class="fork" id="fork" role="group" aria-label="同年换个角度看"></div>
+ <h1 id="headline"></h1><p id="summary"></p><div class="hint" id="hint"></div>
+ <img src="images/atlas/scroll.webp" alt="青绿山水意象插画"><button id="read" class="read">故事与史料　→</button>
+</article>
+<section hidden id="table">
+ <article class="paper"><div class="year" id="date"></div><h2 id="take"></h2><div id="rows"></div>
+ <small>竖线穿过当年存续的政权。白线标出南北宋分段、蒙古改国号和大理高氏代段时期。时间尺截于 1279 年。点名称可沿一方的经历读下去。</small></article>
+ <article class="paper list"><h2 id="listTitle"></h2><div id="events"></div><button class="outline" id="back">回到形势地图 →</button></article>
+</section>
+<div class="rack"><div class="buttons"><button id="prev" aria-label="上一站">‹</button><button id="play" aria-label="自动播放">▶</button><button id="next" aria-label="下一站">›</button></div><div class="years" id="years" aria-label="按故事顺序排列，间距不代表年数"></div></div>
+</main>
+<footer class="foot"><span>八方故事 · 节点按先后排列，实际年距见年表 · AI 山水插画</span>
+<span><a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Seshat · Cliopatria</a> 分期疆域节选、重绘与标注 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>　现代地理 · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>　地形 · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen · USGS · NOAA</a></span><div class="site"><span><a href="/history/">返回拾页 · 兴趣与历史</a>　<a href="/history/wudai/">五代十国 · 山河变迁图</a></span><span>本网站仅为个人兴趣爱好展示，非商业用途。　<a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">ICP 备案号：鄂ICP备2026046851号-1</a></span></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><button id="close" aria-label="关闭">×</button><section id="details"></section><button class="read" id="action"></button></dialog>
 <script>
-    (()=>{const dlg=document.querySelector('#reader-dialog');document.querySelector('#read-guide').addEventListener('click',()=>dlg.showModal());document.querySelector('#close-reader').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}})})();
-  </script>
-<script>
-(()=>{let view='map';const tabs=[...document.querySelectorAll('[data-view]')];const dlg=document.querySelector('#archive-reader');
-function switchTo(v){if(view===v)return;view=v;document.querySelector('#map-view').hidden=v!=='map';document.querySelector('#chart-view').hidden=v!=='chart';tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.view===v)));window.scrollTo({top:0,behavior:'instant'});if(v==='chart')requestAnimationFrame(()=>renderChronicle(state.currentYear));}
-tabs.forEach(b=>b.addEventListener('click',()=>switchTo(b.dataset.view)));
-function archive(id){if(id){state.selectedArchive=id;state.selectedArchiveEvent=null;renderArchive()}dlg.showModal()}
-document.querySelector('#open-archive').addEventListener('click',()=>archive());document.querySelector('#close-archive').addEventListener('click',()=>dlg.close());
-const links=document.querySelector('#map-archive-links');polities.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.name;b.addEventListener('click',()=>archive(p.id));links.append(b)});
-})();
-</script>
-</body>
-
-</html>
+setTimeout(function(){
+ const notice=document.getElementById('loadNotice');
+ if(!notice.hidden)notice.innerHTML='地图加载较慢，<a href="">刷新重试</a> 或 <a href="atlas/?y=1044">查看高清地图册</a>';
+},12000);
+</script></html>

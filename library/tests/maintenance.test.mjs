@@ -14,6 +14,8 @@ test('real CLI: private denied, review snapshot preserved, publish committed, wi
     fs.copyFileSync(path.join(ROOT,'.gitignore'),path.join(repo,'.gitignore'));
     fs.writeFileSync(path.join(repo,'index.html'),'<h1>Existing history</h1>');fs.mkdirSync(path.join(repo,'images'));
     fs.writeFileSync(path.join(repo,'images/share-cover.jpg'),'fixture');
+    fs.mkdirSync(path.join(repo,'atlas'));
+    fs.writeFileSync(path.join(repo,'atlas/index.html'),'<h1>History atlas</h1>');
     const run=(exe,args)=>execFileSync(exe,args,{cwd:repo,encoding:'utf8',stdio:'pipe'});
     const git=(...args)=>run('git',args);
     git('init','-b','main');git('config','user.name','Test');git('config','user.email','test@example.invalid');git('add','.');git('commit','-m','initial');

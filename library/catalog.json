@@ -3,23 +3,31 @@
   "projects": [
     {
       "id": "song",
-      "title": "宋朝及东亚历史时间线",
-      "description": "沿时间与地理两条线索，观察 907—1279 年间宋、辽、西夏、金与蒙古的兴替与互动。",
+      "title": "并立的时代 · 辽宋夏金与同时代的东亚",
+      "description": "1044 年，西夏为何一边与北宋议和，一边迎战辽军？从八个政权的故事出发，用 12 幅分期地图读懂 907—1279 年的东亚。",
       "section": "history",
       "path": "history/song/",
       "visibility": "PUBLIC",
       "status": "PUBLISHED",
-      "version": "2026.09.06",
-      "updated": "2026-09-06",
+      "version": "2026.12.27-1",
+      "updated": "2026-12-27",
       "tags": [
         "历史",
         "宋朝",
-        "东亚",
-        "交互时间线"
+        "辽",
+        "西夏",
+        "金",
+        "蒙古与元",
+        "大理",
+        "高丽",
+        "西辽",
+        "交互地图",
+        "政权年表"
       ],
       "entry": "index.html",
       "files": [
         "index.html",
+        "atlas/",
         "images/"
       ],
       "source": "repository-root"
