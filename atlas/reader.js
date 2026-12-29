@@ -109,7 +109,7 @@ function renderList(){
 }
 function paint(){
  const s=story,i=activeId(s),y=s.year;
- $('album').href='atlas/?y='+periodMaps.uses[y][0]+'&modern='+Number($('modern').getAttribute('aria-pressed')==='true')+'&story='+y;
+ $('album').href='atlas/?y='+periodMaps.uses[y][0]+'&story='+y;
  for(const [id,v] of Object.entries({when:y,realm:s.id==='yan-yun'?'契丹 · 辽':s.id==='abaoji-khan'?'契丹 · 辽的前史':s.id==='dashi-leaves'?'西辽 · 起点':name(s.who)+'视角',headline:s.title,summary:s.intro,hint:s.hint}))$(id).textContent=v;
  $('realm').style.color=colors(s.who);
  const same=byYear(y);$('fork').replaceChildren();$('fork').hidden=same.length<2;
@@ -180,7 +180,7 @@ function readStory(){
  $('details').querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{$('modal').close();go(chapters[b.dataset.story],true);readStory()});
 };
 $('read').onclick=readStory;
-$('guide').onclick=()=>modal('<h2 id="dialogTitle">同一年，谁在做什么？</h2><p><b>1044 年 · 西夏的两条边</b><br>西夏向北宋称臣，却仍有自己的皇帝。同时，辽兴宗亲自出兵西夏。试着切换三方，听完同一年的三个故事。</p><p><b>1124 年 · 辽衰落，各方怎么选</b><br>西夏改与金订约，耶律大石则带着部众另谋出路。十七年后，他在中亚打赢了一场大战。</p><p><b>走自己的路</b><br>选任一政权，点小传底部的按钮跟随它的故事。选“时代全景”回到原年份。点政权名或色块先读小传。实线是历史疆域概略分界，点“古今对照”可叠加省名、省界与今地名。底图只在格局明显改变时更新。点图上的年份查看分期说明，点“全图”看各方的位置。</p>','到 1044 年看三方 →',()=>{choose('all',overview.find(s=>s.year===1044));view(true)});
+$('guide').onclick=()=>modal('<h2 id="dialogTitle">同一年，谁在做什么？</h2><p><b>1044 年 · 西夏的两条边</b><br>西夏向北宋称臣，却仍有自己的皇帝。同时，辽兴宗亲自出兵西夏。试着切换三方，听完同一年的三个故事。</p><p><b>1124 年 · 辽衰落，各方怎么选</b><br>西夏改与金订约，耶律大石则带着部众另谋出路。十七年后，他在中亚打赢了一场大战。</p><p><b>走自己的路</b><br>选任一政权，点小传底部的按钮跟随它的故事。选“时代全景”回到原年份。点政权名或色块先读小传。实线是历史疆域概略分界，地图已叠加今省名、省界与今地名，可放大查看。底图只在格局明显改变时更新。点图上的年份查看分期说明，点“全图”看各方的位置。</p>','到 1044 年看三方 →',()=>{choose('all',overview.find(s=>s.year===1044));view(true)});
 window.addEventListener('resize',()=>paint());
 new ResizeObserver(()=>map()).observe($('mapWindow'));
 choose('all');
