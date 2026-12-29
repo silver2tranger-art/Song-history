@@ -118,7 +118,7 @@ function writeLabels(svg,p,modern,options={}){
  const range=options.range||[-600,-500,2200,1350];
  const factor=print?Math.min(1.15,1/k):1;
  const toWorld=(natural,min,max)=>print?natural*factor:Math.min(max,Math.max(min,natural*k))/k;
- const occupied=[];let html='',prov='',dots='',notes='';
+ const occupied=[...(options.blocked||[])];let html='',prov='',dots='',notes='';
  const isNear=(x,y,r=200)=>x>range[0]-r/k&&x<range[2]+r/k&&y>range[1]-r/k&&y<range[3]+r/k;
  function fits(x,y,w,h,gap=2){
    return !occupied.some(([a,b,c,d])=>Math.abs(a-x)<(w+c)/2+gap/k&&Math.abs(b-y)<(h+d)/2+gap/k);
@@ -156,7 +156,7 @@ function writeLabels(svg,p,modern,options={}){
  const active=cityIds.filter(n=>{
    if(print)return true;
    if(story?.id==='goryeo-island'&&k<1.36&&n==='k')return false;
-   return k>=(phone?.59:.45)||(k>=.253&&(extras.includes(n)||critical.includes(n)));
+   return k>=(phone?.59:.45)||((extras.includes(n)||critical.includes(n))&&(k>=.253||n==='cliff'));
  });
  const radius=toWorld(7.2,phone?3.6:4.7,8.5);
  const dotR=story?.id==='goryeo-island'&&k>=1.36?Math.min(2.65,radius):radius;
@@ -226,7 +226,7 @@ function writeLabels(svg,p,modern,options={}){
      }
      if(result)break;
    }
-   if(!result&&!print&&(!must||k<.32))continue;
+   if(!result&&!print&&(!must||(k<.32&&id!=='cliff')))continue;
    if(!result)result=[x+dir*(name.length*fs*.5+space),y,name.length*fs,fs,false];
    const [u,v,w,h,detail]=result;
    blocks(u,v,w,h);

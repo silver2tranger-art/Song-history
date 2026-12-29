@@ -1,196 +1,372 @@
 <!doctype html><html lang="zh-CN">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>并立的时代 · 辽宋夏金与同时代的东亚</title>
-<meta name="description" content="1044 年，西夏为何一边与北宋议和，一边迎战辽军？从八个政权的故事出发，用 12 幅分期地图读懂 907—1279 年的东亚。">
+<meta name="description" content="1044 年，西夏与北宋议和，同年又与辽交战。沿着 12 幅古今对照地图，读辽、西夏、金、宋、蒙古与元、大理、高丽和西辽的故事。">
 <link rel="canonical" href="https://tztzxg.xyz/history/song/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="并立的时代 · 辽宋夏金与同时代的东亚">
-<meta property="og:description" content="1044 年，西夏为何一边与北宋议和，一边迎战辽军？从八个政权的故事出发，用 12 幅分期地图读懂 907—1279 年的东亚。">
+<meta property="og:description" content="1044 年，西夏与北宋议和，同年又与辽交战。沿着 12 幅古今对照地图，读辽、西夏、金、宋、蒙古与元、大理、高丽和西辽的故事。">
 <meta property="og:url" content="https://tztzxg.xyz/history/song/">
 <meta property="og:image" content="https://tztzxg.xyz/history/song/images/share-cover.jpg">
 <link rel="image_src" href="https://tztzxg.xyz/history/song/images/share-cover.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='5' fill='%23993623'/%3E%3Ctext x='20' y='30' font-family='serif' font-size='28' text-anchor='middle' fill='white'%3E%E5%8F%B2%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="script" href="atlas/data.js">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5efe2;color:#342b20;--red:#993623;--rule:#c6b696;font:16px/1.6 "Songti SC","SimSun",serif}button,a{font:inherit;color:inherit;cursor:pointer}button{background:none;border:none;padding:0}button:hover,a:hover{color:var(--red)}button:focus-visible{outline:3px solid #ac6829}a{text-underline-offset:4px}
-header,nav,.foot,.buttons,.rack,.paper,.years,.stamp{display:flex;align-items:center}
-header{height:84px;padding:0 3vw;justify-content:space-between;border-bottom:1px solid var(--rule);background:#fffbf2}
-.stamp{font-size:25px;font-weight:bold;gap:14px;letter-spacing:2px}.stamp b{background:var(--red);color:#fff7de;border-radius:5px;padding:0 6px;outline:1px solid #fff5d5;outline-offset:-4px}.stamp small{font:16px Georgia;letter-spacing:1px;color:#73644e;border-left:1px solid var(--rule);padding-left:16px}
-nav{gap:38px;height:100%;margin-right:8vw}nav button{height:100%;border-bottom:3px solid transparent;font-size:17px}nav button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:bold}
-.outline,.read{border:1px solid var(--rule);border-radius:5px;padding:7px 16px}.read{background:var(--red);color:white;border:none;font-weight:bold;padding:11px;width:100%}.read:hover{background:#792a1a;color:#fff}
-main{min-height:max(650px,calc(100svh - 84px));position:relative;display:grid;grid-template-columns:clamp(290px,24vw,380px) 1fr;grid-template-rows:1fr auto;gap:16px;padding:16px 3vw 22px;background:#e9e0ca}
-.paper,.rack,dialog{background:#fffaf0;border:1px solid #ccbb9e;border-radius:12px;box-shadow:0 6px 20px #41240618}
-.paper{align-self:center;align-items:stretch;flex-direction:column;overflow:hidden;position:relative;padding:24px;z-index:1}.year{color:var(--red);font-weight:bold;display:flex;align-items:baseline;gap:7px}.year b{font:42px Georgia}.year:after{content:"";flex:1;border-top:1px solid var(--rule);align-self:center;margin-left:12px}
-h1,h2{font-size:clamp(22px,1.86vw,32px);line-height:1.42;margin:12px 0}p{margin:0 0 12px;line-height:1.86}.hint{color:#765330;font-size:14px;border-top:1px solid #dacbad;padding-top:12px}.paper img{width:calc(100% + 48px);margin:0 -24px 16px;mask-image:linear-gradient(transparent,black 32%,black 80%,transparent)}
-#geo{position:absolute;inset:0;overflow:hidden;background:#b5cfcf}#geo svg{position:absolute;width:100%;height:100%}
-
-
-
-
-#key{position:absolute;right:3%;top:18px;color:#494232;background:#fffaf0cc;border:1px solid #c6b69680;padding:4px 11px;border-radius:4px;font-size:13px}
-.rack{grid-column:1/-1;position:relative;gap:24px;padding:16px 26px}.buttons{gap:16px;border-right:1px solid var(--rule);padding-right:22px}.buttons button{height:44px;width:28px;font:26px Georgia}.buttons #play{background:var(--red);color:white;border-radius:50%;width:46px;font-size:18px}button:disabled{opacity:.25;cursor:default}
-.years{flex:1;justify-content:space-between}.years button{display:grid;align-items:center;justify-items:center;gap:5px;flex:1;position:relative;font-size:14px;white-space:nowrap}.years b{font:bold 21px Georgia}.years i{display:block;width:11px;height:11px;background:#fffbf0;border:2px solid #87765b;border-radius:50%;z-index:1}.years button:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#b29e80}.years button:first-child:before{left:50%}.years button:last-child:before{right:50%}.years button[aria-current=true]{color:var(--red);font-weight:bold}.years button[aria-current=true] i{outline:1px solid var(--red);outline-offset:3px}.years .past i{background:var(--red);border-color:var(--red)}
-.foot{justify-content:space-between;padding:14px 3vw;color:#725f48;font-size:13px;gap:10px;flex-wrap:wrap}
-[hidden]{display:none!important}dialog{max-width:min(520px,94vw);padding:26px;color:inherit}dialog::backdrop{background:#2319076b}#close{float:right;font-size:26px;line-height:1}dialog a{color:var(--red);font-size:14px}#details{margin:16px 0}
-#table{grid-column:1/-1;display:grid;grid-template-columns:2.2fr 1fr;gap:20px;align-self:center}#table .paper{margin:0;height:100%}.row{display:grid;grid-template-columns:100px 1fr;align-items:center;height:42px;font-size:16px}.row small{font:12px Georgia;display:block;color:#695b46}.track{height:100%;position:relative;border-bottom:1px solid #ded4c2;background:repeating-linear-gradient(90deg,#b494671a 0 1px,transparent 1px 25%)}.bar{position:absolute;top:34%;height:36%;border-radius:3px;background:var(--c);opacity:.25}.live{opacity:1}.track:after{content:"";position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:var(--red)}.cut{position:absolute;top:0;bottom:0;border-left:2px solid #fff9ed}.tick{position:absolute;transform:translateX(-50%);font:14px Georgia;top:30%}.row:first-child .track:after{display:none}.list button{text-align:left;padding:7px;border-bottom:1px solid #deceaf}.list .on{color:var(--red);background:#f5e9d3;font-weight:bold}.list b{font-family:Georgia;margin-right:12px}.list small{display:block;font-size:14px;color:#403522;font-weight:400;margin-top:4px}.list .outline{margin-top:auto;text-align:center}
-@media(max-width:960px){.rack{gap:10px;padding:14px}.buttons{gap:6px;padding-right:10px}.years button{font-size:12px}.years b{font-size:17px}.stamp small{display:none}nav{margin:0}.paper{padding:18px}.paper img{margin:0 -18px 12px;width:calc(100% + 36px)}}
-@media(max-width:760px){header{height:92px;flex-wrap:wrap;padding:4px 14px 0}.stamp{font-size:19px;gap:8px}.stamp small{display:block;font-size:12px;padding-left:8px}header .outline{font-size:13px;padding:4px 8px}nav{order:3;width:100%;justify-content:center;height:40px}nav button{font-size:15px}main{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - 92px);padding:0 10px 10px;gap:8px}#geo{position:relative;flex:1;min-height:clamp(285px,42svh,510px);margin:0 -10px -20px}#key{font-size:11px;right:8px;top:8px}.paper{width:100%;padding:12px 16px}.paper img{display:none}.year{font-size:13px}.year b{font-size:25px}.year:after{display:none}h1,h2{font-size:19px;margin:5px 0}.paper p{font-size:14px;line-height:1.6;margin-bottom:6px}.hint{font-size:13px;padding-top:5px}.paper .read{position:absolute;right:12px;top:10px;width:auto;padding:5px 12px;font-size:13px}.rack{width:100%;padding:8px;gap:4px}.buttons{gap:1px;padding-right:5px}.buttons #play{width:34px;height:34px;font-size:13px}.years{overflow-x:auto;scrollbar-width:none}.years button{min-width:73px;padding:3px 0}.years b{font-size:16px}.years i{height:8px;width:8px}#table{display:block;width:100%;padding-top:10px}#table .paper{margin-bottom:10px}.row{height:36px;font-size:13px;grid-template-columns:77px 1fr}.tick{font-size:11px}.list button{font-size:14px}.list .outline{margin-top:14px}#table:not([hidden])+.rack{display:none}}
-
-main:has(#table:not([hidden])){grid-template-rows:1fr}#table:not([hidden])+.rack{display:none}
-#rows+small{margin-top:12px;line-height:1.5;color:#61523d}
-
-
-
-
-#card h1{text-wrap:balance}
-@media(max-width:760px){.years button{min-width:33.333%}#geo{min-height:clamp(300px,39svh,500px)}.rack{padding:7px}.foot{font-size:12px}.years{position:relative}.years button{flex:none}}
-
-/* 八方故事 */
-header{height:74px}nav{margin:0;gap:24px}
-.stamp{font-size:23px}.stamp small{font-size:15px}
-#tracks,.fork{display:flex;align-items:center;gap:6px}
-#tracks{justify-content:center;flex-wrap:wrap;padding:8px;background:#f8f2e5;border-bottom:1px solid var(--rule)}
-#tracks button,.fork button{font-size:15px;line-height:1.6;padding:4px clamp(9px,1.3vw,24px);border-radius:5px}
-#tracks button:before{content:"";display:inline-block;background:var(--tone);width:7px;height:7px;border-radius:100%;margin:0 7px 2px 0}
-#tracks button[aria-pressed=true],.fork button[aria-pressed=true]{color:#fff;background:var(--tone);font-weight:bold}
-#tracks button[aria-pressed=true]:before{background:#fff}
-#tracks button:first-child{border:1px solid var(--rule)}
-#tracks button:first-child:before{display:none}
-main{min-height:max(660px,calc(100svh - 125px));grid-template-columns:clamp(315px,26vw,400px) 1fr;padding:20px 3vw}
-#card{padding:20px 22px}.year b{font-size:39px}
-#card img{width:calc(100% + 44px);margin:6px -22px 12px;max-height:112px}
-#card h1{font-size:clamp(22px,1.8vw,28px);margin:12px 0 8px;text-wrap:balance}
-#card p{line-height:1.8;margin-bottom:12px}
-#card .hint{color:#614c33;line-height:1.62;padding-top:10px}
-.fork{flex-wrap:wrap;margin-top:9px;color:#73614b;font-size:13px}
-.fork button{font-size:14px;padding:3px 10px;color:var(--tone);border:1px solid var(--tone)}
-
-
-
-
-
-#geo #key{font-size:12px;right:2vw;top:12px;pointer-events:none}
-#mapWindow{position:absolute;left:calc(6vw + clamp(315px,26vw,400px));right:2vw;bottom:146px;top:54px;pointer-events:none}
-.years{min-width:0;position:relative;overflow:auto;scrollbar-width:thin;scrollbar-color:#cfc1a6 transparent;scroll-snap-type:x proximity}
-.years button{min-width:11.111%;padding:6px 0;scroll-snap-align:center}.years button:before{top:50%}
-.years button[aria-current=true]{background:#f3e9d7;border-radius:6px}
-.rack{padding:10px 20px;gap:18px}.buttons{gap:10px;padding-right:14px}
-#table{grid-template-columns:minmax(0,1.7fr) minmax(310px,1fr);height:auto;align-items:stretch}
-#table .paper{display:flex;height:auto;align-self:stretch}
-#events{display:grid;max-height:437px;overflow-y:auto;scrollbar-width:thin;margin-bottom:10px}
-.list button small{line-height:1.55}.row button{text-align:left;font-weight:bold;color:var(--tone)}
-.row button:hover{text-decoration:underline}.track:after{z-index:2}
-#details p{font-size:16px}dialog h2{margin-bottom:14px}dialog{max-width:min(560px,94vw)}
-.note{font-size:13px;line-height:1.65;color:#765e41}.refs{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 12px}
-.footerLinks{display:flex;gap:20px}.realmTag{font:600 15px/1.5 SimSun,serif;letter-spacing:1px}
-@media(max-width:1100px){.years button{min-width:14.2857%}.stamp small{display:none}nav{gap:16px}#tracks button{padding:4px 10px}#mapWindow{left:calc(5vw + 315px)}}
-@media(max-width:840px){.years button{min-width:20%}#tracks{gap:2px}#tracks button{padding:4px 7px}}
-@media(max-width:760px){
-header{height:84px}.stamp{font-size:18px;gap:7px}.stamp small{display:block;font-size:12px}nav{height:36px;gap:32px}
-main{padding:0 10px 10px;gap:8px;min-height:calc(100svh - 164px)}
-#tracks{display:grid;grid-template-columns:1.05fr repeat(4,1fr);padding:4px 6px;gap:3px 0}
-#tracks button{font-size:13px;padding:4px 0;white-space:nowrap}#tracks button:first-child{grid-row:span 2;height:100%;white-space:normal;line-height:1.35;padding:0 12px;text-wrap:balance}
-#tracks button:before{width:5px;height:5px;margin-right:4px}
-#geo{min-height:clamp(270px,38svh,480px);margin-bottom:-10px}
-#geo #key{font-size:10px;right:8px;top:6px}#mapWindow{inset:37px 10px 19px}
-#card{padding:11px 14px}#card h1{font-size:19px;margin:6px 0}#card p{font-size:14px;line-height:1.65;margin-bottom:6px}#card .hint{font-size:13px;padding-top:6px}
-.year b{font-size:26px}.year{gap:4px}.realmTag{font-size:13px}.fork{margin-top:6px;gap:5px}.fork button{font-size:13px;padding:2px 9px}
-.rack{gap:5px;padding:6px}.buttons{gap:1px;padding-right:4px}.years button{min-width:33.333%;padding:3px 0}
-#table .paper{padding:16px}#events{max-height:340px}#table h2{font-size:18px}.row button{font-size:14px}
-.foot{font-size:12px}.foot .footerLinks{gap:12px}
-}
-@media(max-width:380px){.stamp small{display:none}#tracks button:first-child{padding:0 8px}#tracks button{font-size:12px}.realmTag{font-size:12px}.buttons button{width:21px}.years button{font-size:11px}}
-</style><style>
-#tools,#zoom,#mapline{position:absolute;z-index:1;display:flex;gap:5px;align-items:center}
-#tools{top:10px;right:2vw}
-#geo #key,#tools button,#zoom button,#mapline{position:static;pointer-events:auto;font:14px/1.5 "Microsoft Yahei",sans-serif;border:1px solid #ac9c7e88;color:#503e2c;background:#fffcf2ec;border-radius:5px;padding:6px 10px;box-shadow:0 1px 4px #56371710}
-#geo #key{font-weight:bold;color:#823624}
-#tools button[aria-pressed=true]{background:#35626a;color:#fff}
-#zoom{flex-direction:column;right:2vw;bottom:150px}
-#zoom button{font-size:20px;width:38px;height:38px;padding:0}
-#mapline{position:absolute;bottom:143px;left:calc(6vw + clamp(315px,26vw,400px));right:auto;max-width:calc(100% - clamp(315px,26vw,400px) - 14vw);font-size:13px;padding:5px 10px}
-#mapWindow{right:6vw;bottom:186px}
-#geo svg{touch-action:none;cursor:grab}
-#geo svg:active{cursor:grabbing}
-.off{display:none}
-#realm{border-bottom:1px dashed currentColor}
-#realm:after{content:' ↗';font:12px serif}
-#events{display:block;max-height:460px}
-#events section{display:grid;grid-template-columns:60px 1fr;border-bottom:1px solid #ded3bd;padding:6px 0;align-items:start}
-#events section.current{background:#f7edda}
-#events section>button{font:bold 19px/1.6 Georgia;color:#694932;text-align:center;padding:4px 0;position:sticky;top:0;border:none}
-#events section.current>button{color:var(--red)}
-#events section>div{border-left:1px solid #d4c3a4;display:grid}
-#events section>div button{border:none;padding:6px 10px;line-height:1.6}
-#events section>div button+button{border-top:1px dashed #dbcdb3}
-#events section>div b{font:600 14px SimSun,serif;color:var(--tone);margin-right:7px}
-#events section>div .on{background:#efe1c6}
-#events small{font-size:14px;line-height:1.7}
-#events .more{color:#913623;font-size:14px;text-align:left}
-#modal{width:min(610px,94vw);max-width:94vw;padding:25px 30px;max-height:88svh;scrollbar-width:thin}
-#close{position:sticky;top:0;background:#fffaf0;border-radius:50%;width:32px;z-index:3}
-#details h2{font-size:25px;color:#36291a;line-height:1.4}
-#details h3{margin:20px 0 6px;font-size:18px;color:var(--tone,#733620)}
-#details p{line-height:1.9}
-#details .book{padding:12px 16px;background:#f3ead8;border-left:3px solid var(--tone,#a44429);margin:14px 0}
-#details .book p:last-child{margin:0}
-#details details{margin:14px 0}
-#details summary{cursor:pointer;color:#85341e;padding:8px 0;font-weight:bold}
-#details .trail{display:flex;flex-wrap:wrap;gap:6px}
-#details .trail button,.pages button{border:1px solid #c8b79a;padding:5px 9px;border-radius:5px;font-size:14px}
-#details .trail button:hover,.pages .active{color:white;background:var(--tone,#893818)}
-#details .choices{display:grid;gap:6px}
-#details .choices button{text-align:left;border:1px solid #cbb895;background:#fffaf0;border-radius:5px;padding:8px 12px}
-#details .choices button[aria-pressed=true]{border-color:var(--tone);color:var(--tone);font-weight:bold}
-#details .reply{font-size:15px;color:#694828;margin:10px 0}
-#modal.atlasModal{width:min(1100px,97vw);max-width:97vw;max-height:96svh}
-.pages{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-#original{height:min(56svh,660px);overflow:auto;background:#dfd6c6;overscroll-behavior:contain}
+/* 纸本阅读与地图共用的字号、边距和控件 */
+:root{--ink:#322a20;--red:#a43724;--muted:#72624e;--rule:#d1c1a3;--paper:#fffaf0;--serif:Georgia,"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;--g:clamp(18px,2.5vw,58px);--head:72px;--tabs:46px;--side:clamp(320px,25vw,390px);--gap:clamp(14px,2.6vh,28px);--rail:106px;--slots:9}
+*{box-sizing:border-box}
+[hidden],.icons{display:none!important}
+body{margin:0;background:#f5eedc;color:var(--ink);font:16px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,blockquote{margin:0}h1,h2,h3,.stamp,.year,.name{font-family:var(--serif)}
+a,button,input{cursor:pointer;color:inherit;font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:.42em}
+a{text-decoration:none}button{padding:0;border:0;background:none}
+button:hover:not(:disabled),a:hover{color:var(--red)}button:disabled{opacity:.33;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ab5725;outline-offset:2px}
+button svg,a svg{width:1.22em;height:1.22em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex:none}
+header,nav,.stamp,#tracks,.year,.fork,.rack,.buttons,.years,.foot,.chartTitle,.scaleNotes{display:flex;align-items:center}
+header{height:var(--head);padding:0 var(--g);justify-content:space-between;background:linear-gradient(107deg,#fffdf6,#f8efdc);border-bottom:1px solid var(--rule);gap:14px}
+.stamp{font-size:clamp(22px,1.9vw,30px);font-weight:700;letter-spacing:.05em;gap:12px;white-space:nowrap}
+.stamp b{font:600 25px/40px var(--serif);text-align:center;background:#a43824;color:#fff3d2;border-radius:6px;outline:1px solid #fff0c8;outline-offset:-4px;width:40px}
+.stamp small{font:16px/1.1 Georgia;color:var(--muted);letter-spacing:.06em;border-left:1px solid #bba984;padding-left:14px;margin-left:2px}
+nav{height:100%;gap:clamp(20px,3vw,48px);white-space:nowrap}
+nav button,nav a{font-size:17px;height:100%;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{color:var(--red);font-weight:650;border-color:var(--red)}
+.outline,.read{font-weight:550;letter-spacing:.025em;border:1px solid #bba581;border-radius:6px;background:#fffaf08c;padding:6px 15px;white-space:nowrap}
+.read{background:var(--red);color:var(--paper);border:0;padding:11px 18px}
+.read:hover:not(:disabled){color:white;background:#832819}
+#tracks{justify-content:center;gap:clamp(3px,1.15vw,20px);height:var(--tabs);padding:0 var(--g);border-bottom:1px solid #cdbea3;background:#f6efdf}
+#tracks button{min-height:34px;font-size:15px;white-space:nowrap;padding:3px 11px;border-radius:4px}
+#tracks button:not(:first-child):before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tone)}
+#tracks button[aria-pressed=true],.fork button[aria-pressed=true]{background:var(--tone);color:white}
+#tracks button[aria-pressed=true]:before{background:white}
+#tracks button[aria-pressed=false]:hover{background:#eadfc9}
+main{display:grid;grid-template-columns:var(--side) minmax(0,1fr);grid-template-rows:minmax(445px,1fr) var(--rail);grid-template-areas:"story space" "rail rail";position:relative;isolation:isolate;gap:var(--gap);padding:var(--gap) var(--g) max(var(--gap),env(safe-area-inset-bottom));min-height:calc(100vh - var(--head) - var(--tabs));min-height:calc(100dvh - var(--head) - var(--tabs));background:#eddfc4}
+#geo,#world,#geo:after{position:absolute;inset:0;width:100%;height:100%}
+#geo{overflow:hidden;z-index:-1}
+#geo:after{content:"";box-shadow:inset 0 0 95px #52381320;pointer-events:none}
+#world{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#world:active{cursor:grabbing}
+#labels,#mapline,#mapPane{pointer-events:none}
+#geo #labels .power text{cursor:pointer;pointer-events:all}
+#geo #labels .power:focus-visible text{fill:var(--red)}
+#mapPane{grid-area:space;position:relative}
+#mapPane button{pointer-events:auto}
+#tools,#zoom,#mapline{position:absolute;display:flex;align-items:center;color:#493923;background:#fffbf0ef;box-shadow:0 3px 12px #54362116;border:1px solid #bda887b0;border-radius:7px}
+#tools{right:0;top:0}
+#tools button{padding:5px 13px;font-size:14px;min-height:38px;white-space:nowrap}
+#key{color:#86341e;font-weight:650}
+#tools button+button{border-left:1px solid #d4c6af}
+#fit[aria-pressed=true]{background:#dfebdf;color:#255950}
+#zoom{bottom:0;right:0;flex-direction:column;font-size:20px;overflow:hidden}
+#zoom button{width:44px;height:44px}
+#zoom svg{width:21px}
+#zoom button+button{border-top:1px solid var(--rule)}
+#mapline{bottom:0;left:0;font-size:13px;line-height:1.5;padding:5px 10px;max-width:calc(100% - 54px)}
+#mapWindow{position:absolute;inset:40px 54px 34px 0}
+.paper,dialog{border:1px solid #cbbb9d;background:linear-gradient(118deg,#fffdf6,#fcf3df);box-shadow:0 7px 21px #55391720,0 1px 3px #5539170c;border-radius:12px;color:var(--ink)}
+#card{grid-area:story;align-self:start;overflow:hidden;position:relative;--pad:clamp(21px,1.8vw,31px);padding:var(--pad)}
+.year{font-size:17px;color:var(--red);white-space:nowrap;line-height:1.2;gap:7px;align-items:baseline;font-weight:600}
+.year>b{font:normal clamp(42px,3.65vw,58px)/1 Georgia;letter-spacing:-.04em}
+.realmTag{align-self:center;margin-left:auto;color:var(--tone);font:600 15px/1.6 system-ui,"Microsoft YaHei",sans-serif;border-bottom:1px dotted currentColor;min-height:30px}
+.realmTag:after{content:"↗";font:14px serif}
+#card h1{font-size:clamp(23px,1.85vw,30px);line-height:1.45;letter-spacing:.02em;margin:16px 0 10px;text-wrap:balance}
+#card p{font-size:16px;line-height:1.9;color:#514434;letter-spacing:.015em;text-align:justify}
+#card img{display:block;width:calc(100% + 2 * var(--pad));margin:6px calc(-1 * var(--pad));height:clamp(108px,14.5vh,178px);object-fit:cover;object-position:60% center;mix-blend-mode:multiply;mask-image:linear-gradient(transparent,#000 25%,#000 76%,transparent)}
+.fork{gap:7px;flex-wrap:wrap;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.fork button{font-size:14px;border:1px solid var(--tone);border-radius:4px;padding:3px 9px;min-height:32px;color:var(--tone)}
+#card .read{width:100%}
+.rack{grid-area:rail;min-width:0;padding:0 15px;gap:15px;overflow:hidden;background:#fffaf1f5}
+.buttons{gap:5px;padding-right:12px;border-right:1px solid var(--rule)}
+.buttons button{height:42px;width:37px}
+.buttons button svg{width:21px;height:21px}
+.buttons #play{width:44px;height:44px;border-radius:50%;background:var(--red);color:white;font:20px/1 sans-serif}
+.years{overflow-x:auto;overscroll-behavior-x:contain;min-width:0;flex:1;position:relative;scrollbar-width:none;scroll-snap-type:x proximity}
+.years::-webkit-scrollbar{display:none}
+.years button{min-width:0;display:grid;grid-template-rows:1fr 20px 1fr;justify-items:center;gap:0;flex:0 0 calc(100% / var(--slots));height:calc(var(--rail) - 14px);position:relative;scroll-snap-align:center;white-space:nowrap}
+.years b{font:600 20px Georgia;align-self:end}
+.years span{font-size:14px;align-self:start;padding-top:4px}
+.years button:before{content:"";position:absolute;left:0;right:0;height:1px;top:50%;background:#b09a72}
+.years button:first-child:before{left:50%}.years button:last-child:before{right:50%}
+.years button.past:before{background:#ac523c}
+.years i{position:relative;width:9px;height:9px;border-radius:50%;border:1.4px solid #8b785c;background:#fff8ec}
+.years .past i{background:#ae503d;border-color:#ae503d}
+.years button[aria-current=true]{color:var(--red);font-weight:700}
+.years [aria-current=true] b{font-size:25px}
+.years [aria-current=true] i{width:11px;height:11px;background:var(--red);box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--red)}
+.foot,.site{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 18px}
+.foot{font-size:13px;color:var(--muted);padding:14px var(--g)}
+.foot a,.refs a{text-decoration:underline;text-decoration-color:#ad9770;text-underline-offset:4px}
+.foot .site{width:100%;border-top:1px solid var(--rule);padding-top:9px}
+/* 政权存续按年份等比，故事另按年分组 */
+main.chartOpen{display:block;background:linear-gradient(110deg,#efe5d1,#f5efde)}
+#table{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(335px,1fr);gap:18px 24px;max-width:1700px;margin:auto;--col:112px}
+.chartTitle{grid-column:1/-1;justify-content:space-between;gap:8px}
+.chartTitle h1{font-size:29px;letter-spacing:.06em}
+#table article{min-width:0;padding:clamp(17px,1.65vw,28px);background:#fffaf0}
+#table .year b{font-size:36px}
+#coexist{line-height:1.6;margin:8px 0;color:#554531}
+#rows{padding-right:8px;--pos:0}
+#scale,.row{display:grid;align-items:center;grid-template-columns:var(--col) minmax(0,1fr)}
+#scale{font-size:14px;color:var(--muted);height:38px}
+#ruler{margin:0 -8px;width:calc(100% + 8px);height:35px;accent-color:var(--red);touch-action:pan-y}
+.row{height:clamp(46px,6.05vh,68px);border-top:1px solid #e9dfca}
+.row button{display:block;text-align:left;color:var(--tone);font-size:16px;font-weight:700;line-height:1.34}
+.row small{display:block;font:14px/1.45 Georgia;color:var(--muted)}
+.ticks{height:32px;color:#715c44;border:0;font-size:14px}
+.track{position:relative;height:100%;display:flex;align-items:center}
+.tick{position:absolute;font:15px Georgia;transform:translateX(-50%)}
+.tick:first-child{transform:none}.tick:last-child{transform:translateX(-100%)}
+.row:not(.ticks) .track:after{pointer-events:none;opacity:.67;content:"";position:absolute;top:0;bottom:0;left:var(--pos);border-left:2px solid #a13627;box-shadow:0 0 0 1px #fff6e68c}
+.bar{position:absolute;display:flex;justify-content:center;align-items:center;min-width:3px;height:55%;font-size:13px;line-height:1;color:#574c3c;background:color-mix(in srgb,var(--tone) 16%,#fcf4e4);border:1px solid color-mix(in srgb,var(--tone) 33%,#fcf4e4);border-radius:4px}
+.bar+.bar{box-shadow:-2px 0 var(--paper)}
+.live .bar{background:linear-gradient(90deg,var(--tone),color-mix(in srgb,var(--tone) 90%,#2e281c));border-color:var(--tone);color:white}
+.beyond .bar:last-child:after{content:"";position:absolute;right:-7px;border:6px solid transparent;border-right:0;border-left-color:#c4b9a7}
+.live .beyond .bar:last-child:after{border-left-color:var(--tone)}
+.scaleNotes{flex-wrap:wrap;gap:5px 15px;margin:15px 0 8px;color:#695840;font-size:13px}
+.scaleNotes i{display:inline-block;background:#ad7357;width:14px;height:9px;border-radius:2px;margin-right:5px}
+.scaleNotes span+span i{background:#ded3c1}
+.explain,.note,#take,#details p.note,#details p.mapNote{color:var(--muted);font-size:14px;line-height:1.7}
+.list{display:flex;flex-direction:column}
+.list h2{font-size:22px}
+#take{margin:4px 0 12px}
+#events{overflow-y:auto;scrollbar-width:thin;flex:1 1 0;height:0;min-height:320px;scrollbar-color:#bfa983 transparent}
+#events section{display:grid;grid-template-columns:60px minmax(0,1fr);border-top:1px solid #decfb3;align-items:start;padding:4px 0}
+#events section.current{background:#f5ead4}
+#events section>button{font:bold 19px Georgia;padding:10px 0;position:sticky;top:0}
+#events section.current>button,.more{color:var(--red)}
+#events section>div{border-left:1px solid var(--rule)}
+#events [data-scene]{width:100%;display:block;text-align:left;padding:9px 12px;line-height:1.5}
+#events [data-scene]+.more+[data-scene]{border-top:1px dashed #d8c7ac}
+#events [data-scene] b{color:var(--tone);font-size:14px;margin-right:10px}
+#events .on{font-weight:600}
+#events small{display:block;font:normal 15px/1.75 system-ui,"Microsoft YaHei",sans-serif;color:#554531;margin:7px 0 0}
+.more{font-size:14px;padding:2px 12px 10px}
+/* 连续阅读 */
+body:has(dialog[open]){overflow:hidden}
+#modal{width:min(660px,94vw);max-width:none;max-height:90vh;max-height:90dvh;padding:clamp(18px,3.2vw,37px);background:var(--paper);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#modal::backdrop{background:#2e271b70}
+#close{position:sticky;top:0;z-index:4;float:right;margin:-6px -6px 0 6px;width:38px;height:38px;background:#fffaf1ef;box-shadow:0 1px 3px #5637171f;border:1px solid #decfb3;border-radius:50%;font:26px Georgia}
+#details h2{font-size:clamp(24px,2.3vw,31px);line-height:1.38;margin:10px 0 15px;text-wrap:balance}
+#details h3{font-size:20px;line-height:1.45;margin:24px 0 9px;color:var(--tone,#8f3d27)}
+#details p,#details summary,.people{font-size:16px;line-height:1.9;color:#4d4234}
+#details p+p,#details details{margin-top:12px}
+#details summary{cursor:pointer;color:var(--red)}
+.kicker,.mapRead{font-size:15px;color:var(--tone,var(--red));font-weight:600;min-height:26px}
+.capital{font-size:15px;margin:0 0 16px;padding-bottom:15px;border-bottom:1px solid var(--rule);color:#61533e}
+.capital b{margin-right:12px;color:var(--tone)}
+.people>div,.steps>div{display:grid;grid-template-columns:6.4em 1fr;gap:14px;border-top:1px solid #dfd3bd;padding:10px 0}
+.steps>div{grid-template-columns:52px 1fr}
+.steps time,.trail time{font:600 18px/1.7 Georgia;color:var(--tone,var(--red))}
+blockquote,.book{margin:15px 0;padding:12px 18px;border-left:3px solid var(--tone,#ac6b47);background:#f4ead5;font:18px/1.85 var(--serif)}
+blockquote cite{display:block;font-size:15px;text-align:right;font-style:normal}
+.trail,.refs,.pages{display:flex;flex-wrap:wrap;gap:8px}
+.trail button,.pages button,.periodIndex button{border:1px solid var(--rule);background:#fffdf6;border-radius:5px;font-size:15px;padding:7px 10px}
+.trail time{font-size:16px}
+.refs{gap:7px 14px;margin:12px 0 6px}
+.refs a{font-size:14px;color:#695336}
+#action{width:100%;margin-top:24px}
+.periodIndex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0 13px}
+.periodIndex button{display:block;padding:6px 0}
+.periodIndex b{display:block;font:20px Georgia}
+.periodIndex button[aria-pressed=true],.pages .active{background:#88402a;color:white;border-color:#88402a}
+#modal.atlasModal{width:min(1100px,97vw);max-height:96dvh}
+#original{height:min(56svh,660px);overflow:auto;background:#dfd6c6;overscroll-behavior:contain;margin:10px 0}
 #original img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 #original img.big{height:auto;width:max(180%,1450px);cursor:zoom-out}
-@media(max-width:760px){
- #tools{top:5px;right:6px;left:6px;justify-content:center;gap:3px}
- #tools button,#geo #key{font-size:12px;padding:5px 6px}
- #zoom{bottom:46px;right:7px;gap:3px}
- #zoom button{width:31px;height:31px;font-size:18px}
- #mapWindow{inset:43px 36px 50px 7px}
- #mapline{bottom:15px;left:8px;max-width:calc(100% - 16px);font-size:11px;padding:3px 5px}
- #geo{min-height:clamp(315px,42svh,500px)}
- #modal{padding:16px}
- #details h2{font-size:21px}
- #details p{font-size:15px}
- #original{height:min(52svh,63vw)}
- #events section{grid-template-columns:50px 1fr}
- #events section>button{font-size:16px}
- #realm{font-size:12px}
- .year{gap:2px}
-}
-@media(max-width:380px){#card .year b{font-size:22px}#card .read{font-size:12px;padding:5px 7px}#realm{letter-spacing:0}#tools button,#geo #key{font-size:11px;padding:4px}}
-/* 分期地图 */
-#world{inset:0;user-select:none;-webkit-user-select:none}
-#geo #labels .power text{cursor:pointer;pointer-events:all}
-#geo #labels .power{outline:none}
-#labels,#mapline{pointer-events:none}
-#geo #key:hover,#tools button:hover:not([aria-pressed=true]),#zoom button:hover:not(:disabled){color:#963f24;background:#fff6e2}
-#geo #key:focus-visible,#world .power:focus-visible text{outline-offset:3px}
-#zoom button:disabled{opacity:.55;cursor:default}
-#geo #key,#tools button{white-space:nowrap}
-.mapRead{font-size:14px;color:#8d3627;margin-top:5px}
-.periodIndex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.periodIndex button{padding:7px 4px;border:1px solid #cbb896;border-radius:4px;font-size:14px;background:#fffcf4}
-.periodIndex b{display:block;font:20px Georgia;color:#84321e}
-.periodIndex button[aria-pressed=true]{background:#88402a;color:white;border-color:#88402a}
-.periodIndex button[aria-pressed=true] b{color:inherit}
-.periodIndex button:hover{box-shadow:inset 0 0 0 1px #88402a}
-#details .mapNote{color:#705b43;font-size:13px;line-height:1.8}
-@media(max-width:380px){.periodIndex{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-#album{display:flex;align-items:center;border-bottom:3px solid transparent;text-decoration:none;height:100%;font-size:17px}
-#album:hover{border-color:var(--red)}
+#details #mapInfo{font-size:14px;margin-top:10px}
 #loadNotice{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);z-index:4;padding:16px;background:#fffaf0;border:1px solid #beaa89;border-radius:6px;text-align:center;min-width:min(275px,94vw)}
-.foot .site{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;width:100%;padding-top:12px;border-top:1px solid var(--rule)}
-@media(max-width:760px){header nav{gap:clamp(10px,5vw,24px)}#album{font-size:15px}}
-@media(max-width:359px){header nav{gap:12px}header nav button,#album{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:appear .2s ease-out}@keyframes appear{from{opacity:0;transform:translateY(6px)}}}
+
+/* 横向窗口和较矮的平板 */
+@media(max-width:1150px){
+ :root{--slots:7;--head:65px;--g:18px;--tabs:44px;--side:300px;--rail:92px;--gap:15px}
+ .stamp small{display:none}header nav{gap:20px}nav button,nav a{font-size:16px}
+ #tracks{gap:6px}#tracks button{padding:3px 8px}
+ #card{--pad:19px}#card h1{font-size:22px;margin:12px 0 8px}
+ #card p{line-height:1.78}#mapline{font-size:12px}
+ #table{--col:90px;gap:15px;grid-template-columns:minmax(0,1.35fr) minmax(313px,1fr)}
+ .row small{font-size:13px}
+}
+@media(max-width:970px){
+ :root{--slots:7;--side:280px;--g:14px;--gap:12px}
+ .stamp{font-size:20px;gap:7px}.stamp b{width:35px;line-height:35px;font-size:22px}
+ nav button,nav a{font-size:15px}header nav{gap:15px}
+ #tracks button{font-size:14px;padding:3px 6px}
+ #guide{padding:6px 10px;font-size:15px}
+ .rack{padding:0 9px;gap:8px}.buttons{gap:2px;padding-right:6px}
+ .years span{font-size:13px}
+ #table{grid-template-columns:minmax(0,1fr)}
+ #events{flex:none;height:clamp(320px,50vh,520px)}.row{height:48px}
+ #table article{padding:20px}
+}
+@media(min-width:761px) and (max-height:800px){
+ :root{--head:60px;--tabs:42px;--rail:84px;--gap:14px}
+ #card{--pad:18px}#card .year b{font-size:38px}
+ #card h1{margin:10px 0 7px;font-size:22px}
+ #card p{line-height:1.74}
+ #card img{height:clamp(72px,13vh,101px)}
+ #card .read{padding:9px}
+ .fork{margin-top:9px}
+ .row{height:46px}
+}
+@media(min-width:761px) and (max-height:685px){
+ main{grid-template-rows:minmax(350px,1fr) var(--rail)}
+ :root{--rail:78px;--head:52px;--tabs:39px;--gap:10px}
+ #card{--pad:14px}#card img{height:64px}#card p{font-size:15px}
+}
+/* iPad 竖屏与窄窗：整幅地图、横向故事卡、时间条 */
+@media(max-width:760px),(min-width:761px) and (max-width:1199px) and (max-aspect-ratio:9/10){
+ :root{--rail:94px;--gap:14px;--g:16px}
+ main{grid-template-areas:"space" "story" "rail";grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(360px,1fr) auto var(--rail)}
+ #card{align-self:stretch;--pad:21px;padding:var(--pad) 39% var(--pad) var(--pad)}
+ #card img{display:block;position:absolute;right:0;top:0;height:100%;width:38%;margin:0;mask-image:linear-gradient(90deg,transparent,black 29%);object-position:64% center}
+ #card .read{position:absolute;top:var(--pad);right:39%;width:auto;padding:6px 11px;letter-spacing:0;font-size:15px}
+ #card .year b{font-size:32px}.realmTag{margin-left:7px}
+ #card p{font-size:16px;line-height:1.75}
+ #card h1{margin:10px 0 6px;font-size:23px}
+ .fork{margin-top:9px}
+ #tools{left:0;right:auto}
+ #mapWindow{inset:42px 44px 32px 4px}
+ #mapline{left:0}
+ #table{grid-template-columns:minmax(0,1fr)}
+ #events{flex:none;height:clamp(320px,48vh,540px)}
+ .row{height:48px}
+}
+@media(max-width:760px){
+ :root{--g:12px;--gap:9px;--tabs:70px;--head:88px;--rail:80px;--slots:5}
+ header{display:grid;grid-template-columns:1fr auto;grid-template-rows:48px 40px;gap:0;padding:0 var(--g)}
+ .stamp small{display:block;font-size:13px;margin-left:2px;padding-left:8px}
+ .stamp b{width:32px;line-height:32px;font-size:21px}
+ #guide{font-size:14px;padding:4px 9px;min-height:35px}
+ header nav{grid-column:1/-1;grid-row:2;justify-content:space-around;gap:6px}
+ nav button,nav a{font-size:15px;gap:5px}
+ #tracks{display:grid;grid-template-columns:1.1fr repeat(4,minmax(0,1fr));padding:2px 5px;gap:0}
+ #tracks button{padding:0;min-height:32px;font-size:14px;gap:4px}
+ #tracks button:first-child{grid-row:span 2;height:92%;white-space:normal;text-wrap:balance;line-height:1.4;padding:0 12px}
+ #tracks button:not(:first-child):before{width:6px;height:6px}
+ main{grid-template-rows:minmax(258px,1fr) auto var(--rail)}
+ #mapWindow{inset:38px 32px 29px 0}
+ #tools button{font-size:13px;padding:4px 10px;min-height:34px}
+ #zoom button{width:36px;height:36px}#zoom svg{width:19px}
+ #mapline{font-size:12px;padding:3px 7px;max-width:calc(100% - 40px)}
+ #card{--pad:14px;padding:12px 14px}
+ #card img{display:none}#card .read{top:11px;right:var(--pad);font-size:14px;padding:6px 9px}
+ #card .year{font-size:14px;gap:4px;min-height:31px}
+ #card .year b{font-size:26px}#card .realmTag{font-size:14px;gap:1px;margin-left:7px}
+ #card h1{font-size:20px;margin:6px 0 4px}
+ #card p{line-height:1.64;font-size:15px;letter-spacing:0}
+ .fork{margin:8px 0 0;gap:7px;font-size:13px}
+ .fork button{padding:3px 10px}
+ .rack{padding:0 6px;gap:4px}
+ .buttons{padding-right:5px;gap:0}.buttons button{width:30px}.buttons button svg{width:19px}
+ .buttons #play{width:36px;height:36px;font-size:16px}
+ .years button{height:calc(var(--rail) - 7px)}
+ .years b{font-size:16px}.years span{font-size:12px}.years [aria-current=true] b{font-size:20px}
+ .foot{font-size:12px}
+ #table{--col:78px;gap:10px}
+ .chartTitle h1{font-size:21px}.chartTitle .outline{font-size:14px;padding:6px 9px;gap:3px}
+ #table article{padding:13px}
+ #table .year b{font-size:28px}
+ #coexist{font-size:15px}
+ .explain,#take,.scaleNotes{font-size:13px}
+ .row{height:44px}.ticks{height:26px;font-size:12px}
+ .row button{font-size:14px}.row small{font-size:12px}
+ .tick{font-size:12px}.bar{font-size:11px}
+ .scaleNotes{gap:4px 11px}
+ .list h2{font-size:19px}#events section{grid-template-columns:48px 1fr}
+ #events section>button{font-size:17px}
+ #events [data-scene]{font-size:15px;padding:8px}
+ #modal{padding:20px;width:min(94vw,580px);max-height:92dvh}
+ #details h2{font-size:22px}#details h3{font-size:18px;margin-top:18px}
+ #details p,.people{font-size:16px;line-height:1.75}
+ .people>div{grid-template-columns:5.5em 1fr;gap:7px}
+ .steps>div{grid-template-columns:46px 1fr;gap:7px}
+ #original{height:min(52svh,63vw)}
+}
+@media(min-width:545px) and (max-width:760px){
+ #card{padding-right:29%}#card .read{right:29%}
+ #card img{display:block;width:28%}
+ #tracks{grid-template-columns:repeat(9,auto);gap:0}
+ #tracks button:first-child{padding:0 3px}#tracks button{font-size:13px}
+ :root{--tabs:43px}
+}
+@media(max-width:544px){:root{--slots:3}}
+@media(max-width:380px){
+ :root{--g:9px;--tabs:66px;--head:84px;--rail:74px}
+ header{grid-template-rows:45px 39px}
+ .stamp small{display:none}nav button,nav a{font-size:14px}
+ .stamp{font-size:19px}
+ #tracks button{font-size:13px;min-height:30px}
+ #tracks button:first-child{padding:0 8px}
+ #card{--pad:11px;padding:9px 11px}
+ #card .read{font-size:13px;top:9px;padding:5px 7px}
+ #card h1{font-size:19px}
+ #card .realmTag{margin-left:3px;font-size:13px}
+ .fork{margin-top:6px}
+ #table{--col:66px}.row small,.tick{font-size:11px}
+ #table article{padding:11px}
+ .periodIndex{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .buttons button{width:26px}.buttons #play{width:33px;height:33px}
+ .years span{font-size:11px}
+}
+@media(max-width:355px){
+ header nav svg,#read svg,.bar{font-size:0}
+ #card .year b{font-size:23px}.stamp{font-size:18px}
+ .chartTitle h1{font-size:18px}.chartTitle .outline{font-size:13px;padding:5px}
+ .buttons button{width:24px}.years span{font-size:11px}
+ #tracks button{font-size:12px}
+ #events [data-scene] b{margin-right:5px}
+}
+@media(max-width:760px) and (max-height:720px) and (orientation:portrait){
+ main{grid-template-rows:minmax(224px,1fr) auto var(--rail)}
+ :root{--gap:6px;--rail:70px}
+ #card p{line-height:1.54}#card h1{margin:4px 0 2px}
+}
+@media(orientation:portrait) and (max-height:640px) and (max-width:420px){
+ :root{--head:75px;--tabs:37px;--rail:63px;--gap:4px}
+ header{grid-template-rows:39px 36px}
+ #tracks{display:flex;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+ #tracks button,#tracks button:first-child{padding:0 9px;min-height:32px;font-size:13px;white-space:nowrap;flex:none}
+ main{grid-template-rows:minmax(201px,1fr) auto var(--rail)}
+ #card{padding-block:7px}
+ #card h1{font-size:18px}
+ #card p{font-size:14px}
+ #card .read{top:7px}
+ #mapWindow{inset:34px 32px 25px 0}
+ #zoom button{width:32px;height:32px}
+ .fork{margin-top:5px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ :root{--head:42px;--tabs:34px;--rail:63px;--gap:5px;--g:10px;--side:clamp(240px,34vw,310px);--slots:5}
+ header{display:flex;gap:8px}header nav{height:100%;gap:14px}nav button,nav a{font-size:14px}
+ .stamp small,#guide svg,header nav svg,#card img{display:none}
+ .stamp{font-size:17px}.stamp b{width:27px;font-size:17px;line-height:27px}
+ #guide{font-size:13px;padding:3px 7px}
+ #tracks{display:flex;gap:2px;padding:0 5px}#tracks button,#tracks button:first-child{min-height:31px;padding:0 5px;font-size:13px;white-space:nowrap}
+ main{grid-template-columns:var(--side) minmax(0,1fr);grid-template-rows:minmax(201px,1fr) var(--rail);grid-template-areas:"story space" "rail rail"}
+ #card{align-self:center;--pad:10px;padding:8px var(--pad)}
+ #card h1{font-size:18px;margin:6px 0 4px}
+ #card p{font-size:14px;line-height:1.55}
+ #card .year{font-size:13px;gap:3px}#card .year b{font-size:23px}
+ #card .realmTag{margin-left:5px;font-size:13px}
+ #card .read{position:absolute;top:8px;right:9px;font-size:13px;padding:5px 7px;width:auto}
+ #card .read svg,.realmTag:after{display:none}
+ .fork{margin-top:6px}
+ #tools button{font-size:12px;padding:4px 9px;min-height:31px}
+ #mapWindow{inset:34px 32px 25px 0}
+ #mapline{font-size:11px;padding:3px 6px}
+ #zoom button{height:32px;width:32px}
+ .years b{font-size:16px}.years [aria-current=true] b{font-size:19px}
+ .years span{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:700px){
+ :root{--slots:5}
+ #tracks button{font-size:12px;padding:0 3px}
+ #tracks button:before{display:none}
+ #card .year{font-size:0}#card .year b{font-size:24px}
+}
+
 </style>
 <script defer src="atlas/history.js"></script>
 <script defer src="atlas/data.js"></script>
@@ -199,28 +375,49 @@ main{padding:0 10px 10px;gap:8px;min-height:calc(100svh - 164px)}
 <script defer src="atlas/view.js"></script>
 <script defer src="atlas/stories.js"></script>
 <script defer src="atlas/reader.js"></script>
-<header><div class="stamp"><b>史</b>并立的时代<small>907 — 1279</small></div>
-<nav><button id="atlas" aria-pressed="true">形势地图</button><button id="chrono" aria-pressed="false">年表与大事记</button><a id="album" href="atlas/?y=1044">高清地图册</a></nav>
-<button class="outline" id="guide">新手导读</button></header>
-<div id="tracks" role="group" aria-label="选择一条历史线索"></div>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M6 4h7v3H6zm5 6h10v3H11zm-4 6h9v2.5H7z"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q5-1 10 1 5-2 10-1V4q-6-1-10 2v14"/></symbol>
+ <symbol id="i-album" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14"/><path fill="currentColor" d="m18 5-10 7 10 7Z"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14"/><path fill="currentColor" d="m6 5 10 7-10 7Z"/></symbol>
+</defs></svg>
+<header>
+ <div class="stamp"><b>史</b>并立的时代<small>907 — 1279</small></div>
+ <nav aria-label="阅读方式"><button id="atlas" aria-pressed="true"><svg aria-hidden="true"><use href="#i-map"/></svg>形势地图</button><button id="chrono" aria-pressed="false"><svg aria-hidden="true"><use href="#i-chart"/></svg>年表与大事记</button><a id="album" href="atlas/?y=1044"><svg aria-hidden="true"><use href="#i-album"/></svg>高清地图册</a></nav>
+ <button class="outline" id="guide"><svg aria-hidden="true"><use href="#i-book"/></svg>新手导读</button>
+</header>
+<div id="tracks" role="group" aria-label="政权小传与阅读线索"></div>
 <main>
 <div id="loadNotice" role="status">正在展开地图…　<a href="atlas/?y=1044">查看高清地图册</a></div>
-<div id="geo"><svg id="world" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="分期形势地图"></svg>
-<div id="mapWindow"></div><div id="tools"><button id="key" title="切换分期，查看地图说明">分期疆域</button><button id="modern" aria-pressed="false">古今对照</button><button id="fit" aria-pressed="false" title="查看各方位置">全图</button><button id="sheets">历史原图</button></div>
-<div id="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="还原地图">◎</button></div>
-<div id="mapline"></div></div>
-<article class="paper" id="card" aria-live="polite">
- <div class="year"><b id="when"></b>年　<button class="realmTag" id="realm"></button></div>
- <div class="fork" id="fork" role="group" aria-label="同年换个角度看"></div>
- <h1 id="headline"></h1><p id="summary"></p><div class="hint" id="hint"></div>
- <img src="images/atlas/scroll.webp" alt="青绿山水意象插画"><button id="read" class="read">故事与史料　→</button>
-</article>
-<section hidden id="table">
- <article class="paper"><div class="year" id="date"></div><h2 id="take"></h2><div id="rows"></div>
- <small>竖线穿过当年存续的政权。白线标出南北宋分段、蒙古改国号和大理高氏代段时期。时间尺截于 1279 年。点名称可沿一方的经历读下去。</small></article>
- <article class="paper list"><h2 id="listTitle"></h2><div id="events"></div><button class="outline" id="back">回到形势地图 →</button></article>
+<div id="geo"><svg id="world" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="分期形势地图"></svg></div>
+<section id="mapPane" aria-label="地图工具与图例">
+ <div id="tools"><button id="key" title="切换分期，查看地图说明">分期疆域</button><button id="fit" aria-pressed="false" title="查看各方位置">全图</button><button id="sheets">历史原图</button></div>
+ <div id="mapWindow"></div>
+ <div id="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="还原地图"><svg aria-hidden="true"><use href="#i-home"/></svg></button></div>
+ <div id="mapline"></div>
 </section>
-<div class="rack"><div class="buttons"><button id="prev" aria-label="上一站">‹</button><button id="play" aria-label="自动播放">▶</button><button id="next" aria-label="下一站">›</button></div><div class="years" id="years" aria-label="按故事顺序排列，间距不代表年数"></div></div>
+<article class="paper" id="card" aria-live="polite">
+ <div class="year">公元 <b id="when"></b> 年<button class="realmTag" id="realm"></button></div>
+ <h1 id="headline"></h1><p id="summary"></p>
+ <div class="fork" id="fork" role="group" aria-label="同年其他视角"></div>
+ <img src="images/atlas/scroll.webp" alt="青绿山水意象插画" draggable="false">
+ <button id="read" class="read"><svg aria-hidden="true"><use href="#i-book"/></svg>故事与史料</button>
+</article>
+<section hidden id="table" aria-label="年表与大事记">
+ <div class="chartTitle"><h1>年表与大事记</h1><button class="outline" id="back"><svg aria-hidden="true"><use href="#i-map"/></svg><span>查看地图</span></button></div>
+ <article class="paper chronicle">
+  <div id="date" class="year"></div><p id="coexist" aria-live="polite"></p>
+  <div id="scale"><label for="ruler">拖动选年</label><input id="ruler" type="range" min="907" max="1279" value="1044" aria-label="查看当年并存的政权"></div>
+  <div id="rows"></div>
+  <div class="scaleNotes"><span><i></i>当年存续</span><span><i></i>其他时期</span><span>→ 延续至 1279 年后</span></div>
+  <p class="explain">点政权名读小传。宋在 1127 年南渡，忽必烈在 1271 年定国号大元。大理条上的缺口是高氏建立大中的两年。</p>
+ </article>
+ <article class="paper list"><h2 id="listTitle"></h2><p id="take"></p><div id="events"></div></article>
+</section>
+<div class="rack paper" id="rail"><div class="buttons"><button id="prev" aria-label="上一站"><svg aria-hidden="true"><use href="#i-prev"/></svg></button><button id="play" aria-label="自动播放">▶</button><button id="next" aria-label="下一站"><svg aria-hidden="true"><use href="#i-next"/></svg></button></div><div class="years" id="years" aria-label="按故事顺序排列，间距不代表年数"></div></div>
 </main>
 <footer class="foot"><span>八方故事 · 节点按先后排列，实际年距见年表 · AI 山水插画</span>
 <span><a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Seshat · Cliopatria</a> 分期疆域节选、重绘与标注 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>　现代地理 · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>　地形 · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen · USGS · NOAA</a></span><div class="site"><span><a href="/history/">返回拾页 · 兴趣与历史</a>　<a href="/history/wudai/">五代十国 · 山河变迁图</a></span><span>本网站仅为个人兴趣爱好展示，非商业用途。　<a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">ICP 备案号：鄂ICP备2026046851号-1</a></span></div></footer>

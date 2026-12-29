@@ -4,13 +4,13 @@
     {
       "id": "song",
       "title": "并立的时代 · 辽宋夏金与同时代的东亚",
-      "description": "1044 年，西夏为何一边与北宋议和，一边迎战辽军？从八个政权的故事出发，用 12 幅分期地图读懂 907—1279 年的东亚。",
+      "description": "1044 年，西夏与北宋议和，同年又与辽交战。沿着 12 幅古今对照地图，读辽、西夏、金、宋、蒙古与元、大理、高丽和西辽的故事。",
       "section": "history",
       "path": "history/song/",
       "visibility": "PUBLIC",
       "status": "PUBLISHED",
-      "version": "2026.12.27-1",
-      "updated": "2026-12-27",
+      "version": "2026.12.29-1",
+      "updated": "2026-12-29",
       "tags": [
         "历史",
         "宋朝",

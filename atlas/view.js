@@ -48,13 +48,14 @@ window.attachAtlas=function({$,current,switchTrack,pause,modal,jump}){
  };
  const phoneBounds={
   'goryeo-found':[958,198,1438,538],'chanyuan':[680,155,1286,666],'jingkang':[664,328,1215,695],'jin-end':[597,154,1279,770],
-  'qingli':[394,110,1179,710],'liao-xia-war':[394,110,1179,710],
+  'qingli':[401,154,1237,698],'liao-xia-war':[401,154,1237,698],
   'dali-conquest':[318,562,954,948],'qatwan':[-428,-17,384,423],'xiliao-end':[-147,-36,858,480],
   'jin-found':[642,14,1438,689],'jin-moves':[661,207,1260,721],'sanfengshan':[743,424,1162,682],
   'xia-found':[341,122,1049,667],'xia-end':[366,130,1035,634],
-  'goryeo-island':[1179,336,1356,471],'gwiju':[841,176,1421,565]
+  'yamen':[705,354,1390,952],'goryeo-island':[1194,353,1340,452],'gwiju':[841,176,1421,565]
  };
- let modern=new URLSearchParams(location.search).get('modern')==='1',whole=false,last=null,camera=null;
+ const modern=true;
+ let whole=false,last=null,camera=null;
  function aim(story,p,phone){
   if(whole)return p.year===1142||p.year===1206?[-452,-84,1575,1035]:[0,15,1570,1053];
   return (phone&&phoneBounds[story.id])||framing[story.id]||[363,119,1415,900];
@@ -62,7 +63,7 @@ window.attachAtlas=function({$,current,switchTrack,pause,modal,jump}){
  function position(){
   const outer=holder.getBoundingClientRect(),b=$('mapWindow').getBoundingClientRect();
   const dx=b.x-outer.x,dy=b.y-outer.y;
-  const phone=matchMedia('(max-width:760px)').matches;
+  const phone=b.width<600||b.height<355;
   return {phone,dx,dy,x:dx+b.width/2,y:dy+b.height/2,w:b.width,h:b.height,W:outer.width,H:outer.height};
  }
  const clamp=(a,x,b)=>Math.min(b,Math.max(a,x));
@@ -78,9 +79,15 @@ window.attachAtlas=function({$,current,switchTrack,pause,modal,jump}){
   if(!letters)return;
   const range=[camera.cx-w/(2*k),camera.cy-h/(2*k),camera.cx+w/(2*k),camera.cy+h/(2*k)];
   const saved=svg.contains(document.activeElement)&&document.activeElement.dataset.region;
-  writeLabels(svg,p,modern,{story:s,k,phone,range});
+  // Keep labels clear of the map controls, including after rotation or pinch zoom.
+  const bounds=holder.getBoundingClientRect();
+  const blocked=['tools','mapline','zoom','card','rail'].map(id=>{
+   const r=$(id).getBoundingClientRect();
+   return [left+(r.left+r.width/2-bounds.left)/k,top+(r.top+r.height/2-bounds.top)/k,(r.width+6)/k,(r.height+6)/k];
+  });
+  writeLabels(svg,p,modern,{story:s,k,phone,range,blocked});
   if(saved)svg.querySelector(`[data-region="${saved}"][tabindex]`)?.focus({preventScroll:true});
-  $('plateFrame').innerHTML=phone?'':`<g opacity=".84" transform="translate(${left+(W-55)/k} ${top+112/k}) scale(${.65/k})">${window.inkAtlas.compass}</g>`;
+  $('plateFrame').innerHTML=phone?'':`<g opacity=".84" transform="translate(${left+(camera.dx+w+14)/k} ${top+(camera.dy+45)/k}) scale(${.65/k})">${window.inkAtlas.compass}</g>`;
   $('plus').disabled=k>=camera.max;
   $('minus').disabled=k<=camera.min;
  }
@@ -89,7 +96,7 @@ window.attachAtlas=function({$,current,switchTrack,pause,modal,jump}){
   const s=current(),p=plates[uses[s.year][0]],b=position();
   if(b.w<=0||b.h<=0)return;
   if(s!==last){last=s;camera=null;whole=false}
-  if(!camera||b.w!==camera.w||b.h!==camera.h||b.W!==camera.W||b.H!==camera.H){
+  if(!camera||b.w!==camera.w||b.h!==camera.h||b.W!==camera.W||b.H!==camera.H||b.dx!==camera.dx||b.dy!==camera.dy){
    const [l,t,r,u]=aim(s,p,b.phone);
    const k=Math.min(b.w/(r-l),b.h/(u-t),b.phone?2.8:3.7);
    camera={...b,s,p,k,cx:(l+r)/2,cy:(t+u)/2,min:Math.min(k,Math.min(b.w/(p.ids.includes('wk')||p.ids.includes('wk2')?2027:1570),b.h/1038)),max:b.phone?4:5};
@@ -98,28 +105,25 @@ window.attachAtlas=function({$,current,switchTrack,pause,modal,jump}){
   svg.setAttribute('aria-label',`${s.year} 年故事 · ${p.year} 年形势参考 · ${p.title}`);
   $('key').textContent=`${p.year} 年图 ▾`;
   $('key').setAttribute('aria-label',`${p.year} 年图 · ${p.title}，切换分期与查看说明`);
-  $('modern').setAttribute('aria-pressed',modern);
-  $('album').href='atlas/?y='+p.year+'&modern='+Number(modern)+'&story='+s.year;
   $('fit').setAttribute('aria-pressed',whole);
   $('fit').textContent=whole?'聚焦':'全图';
   $('fit').title=whole?'回到故事所在地区':'查看各方位置';
-  const note=s.year===p.year?(s.year===1227?'西夏覆亡后 · 红字标出旧都与黑水城':s.year===1279?'崖山海战后 · 高丽王室仍存续':p.title+' · 疆域示意 · 点政权读小传'):`${s.year} 年故事 · ${p.year} 年图 · ${shifts[s.year]}`;
-  const legend=s.year===p.year?(b.phone?'虚线为今省界 · 放大看省名':'虚线为今省界 · 蓝灰小字为今地名 · 放大看细节'):
+  const note=`${s.year} 年故事 · ${p.year} 年图 · ${shifts[s.year]||p.title}`;
+  const legend=s.year===p.year?(b.phone?'虚线为今省界 · 放大看省名':'虚线为今省界　蓝灰小字为今地名'):
    (b.phone?`${p.year} 年图 · ${shifts[s.year]} · 虚线为今省界`:`${note}　|　虚线为今省界 · 蓝灰字为今名`);
-  $('mapline').textContent=modern?legend:note;
+  $('mapline').textContent=legend;
   $('mapline').title=uses[s.year][1]||p.read;
   paintCamera();
  }
  function reset(all=false){pause();whole=all;camera=null;render()}
  $('fit').onclick=()=>reset(!whole);
  $('home').onclick=()=>reset();
- $('modern').onclick=()=>{pause();modern=!modern;render()};
  $('key').onclick=()=>{
   const {s,p}=camera;
   const note=uses[s.year][1];
   const options=Object.values(plates).map(q=>`<button data-period="${q.year}" aria-pressed="${p===q}"><b>${q.year}</b>${q.title}</button>`).join('');
   modal(`<div class="mapRead">${s.year} 年故事 · ${p.year} 年形势参考</div><h2 id="dialogTitle">${p.title}</h2>`+
-    (note?`<div class="book">${note}</div>`:'')+`<p>${changes[p.year]}</p><details><summary>底图取舍与范围</summary><p>${p.read}</p></details><h3>跟着版图看变化</h3><div class="periodIndex">${options}</div>`+
+    (note?`<div class="book">${note}</div>`:'')+`<p>${changes[p.year]}</p><p>${p.read}</p><h3>跟着版图看变化</h3><div class="periodIndex">${options}</div>`+
     '<p class="mapNote">选择分期会跳到对应故事，展开全图。年份指底图参考年，城址随故事标注。实线概括势力范围，不表示精确疆界。未设色处也有其他政权与部落。虚线为部分今省界，蓝灰字标今名，放大可看更多。山川与海岸主要参考现代地形。</p>',
     '回到当前故事',()=>{});
   for(const btn of $('details').querySelectorAll('[data-period]'))btn.onclick=()=>{
