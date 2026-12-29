@@ -2,13 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="atlas-release" content="3">
+<meta name="atlas-release" content="4">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>五代十国 · 年表与大事记</title>
 <meta name="description" content="从907年唐朝灭亡，到979年北汉降宋。用地图与年表看懂五代更替、十国并立。">
-<link rel="stylesheet" href="/history/wudai/style.css?r=5">
+<link rel="stylesheet" href="/history/wudai/style.css?r=6">
 <link rel="icon" href="/history/wudai/seal.svg?r=5">
-<script src="/history/wudai/history.js?r=5" defer></script><script src="/history/wudai/atlas.js?r=5" defer></script><script src="/history/wudai/profiles.js?r=5" defer></script><script src="/history/wudai/app.js?r=5" defer></script>
+<script src="/history/wudai/history.js?r=5" defer></script><script src="/history/wudai/atlas.js?r=6" defer></script><script src="/history/wudai/profiles.js?r=5" defer></script><script src="/history/wudai/app.js?r=6" defer></script>
 </head>
 <body>
 <div class="site-return"><a href="/history/">拾页 · 历史</a><a href="/history/song/">宋朝及东亚历史时间线</a></div>
@@ -19,7 +19,7 @@
 </header>
 <main id="map">
  <div id="stage">
-  <svg id="atlas" xmlns="http://www.w3.org/2000/svg" aria-label="主要政权分布示意地图">
+  <svg id="atlas" xmlns="http://www.w3.org/2000/svg" aria-label="五代十国形势地图（古今对照）">
    <defs>
     <pattern id="wave" width="44" height="16" patternUnits="userSpaceOnUse"><path fill="none" stroke="#739894" opacity=".24" stroke-width=".8" d="M0 6q11 -6 22 0t22 0M-22 14q11 -6 22 0t22 0t22 0"/></pattern>
     <mask id="land"><rect x="-2000" y="-1500" width="6000" height="4000" fill="white"/><path id="seamask" fill="black" fill-rule="evenodd"/></mask>
@@ -36,7 +36,7 @@
     <g id="back"></g>
     <g id="territories"></g>
     <image href="/history/wudai/relief.webp" x="-580" y="-150" width="2064.5" height="1161.3" mask="url(#land)" style="mix-blend-mode:hard-light;opacity:.78" preserveAspectRatio="none" pointer-events="none"/>
-    <g id="water" pointer-events="none"></g><g id="borders" pointer-events="none"></g><g id="labels"></g>
+    <g id="water" pointer-events="none"></g><g id="modernBoundaries" mask="url(#land)" pointer-events="none" aria-hidden="true"></g><g id="borders" pointer-events="none"></g><g id="modernNames" pointer-events="none" aria-hidden="true"></g><g id="labels"></g>
    </g>
   </svg>
  </div>
@@ -53,7 +53,7 @@
  </div>
  <div id="options" hidden class="paper"><b>地图显示</b><label><input id="showCity" type="checkbox" checked>都城与治所</label><label><input id="showRiver" type="checkbox" checked>主要河流</label><label><input id="showAround" type="checkbox" checked>周边势力</label></div>
  <div id="tools"><button id="layers" title="地图图层" aria-label="地图图层" aria-expanded="false"><i data-icon="layers"></i></button><div><button id="plus" title="放大" aria-label="放大"><i data-icon="plus"></i></button><button id="minus" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button><button id="home" title="还原地图" aria-label="还原地图"><i data-icon="home"></i></button></div></div>
- <div id="legend"><span class="capital"></span>都城与治所<span class="rule"></span>疆域示意</div>
+ <div id="legend"><span class="legend-historical"><span class="capital"></span>都城与治所<span class="rule"></span>疆域示意</span><span class="legend-modern"><span class="modern-dash"></span>今省界 · 蓝灰字为今地名</span></div>
  <div id="timeline" class="paper">
   <div id="control"><button id="prev" title="上一节点" aria-label="上一节点"><i data-icon="prev"></i></button><button id="play" title="自动播放" aria-label="自动播放"></button><button id="next" title="下一节点" aria-label="下一节点"><i data-icon="next"></i></button></div>
   <div id="scroll"><div id="rail"><div id="progress"></div></div></div>
