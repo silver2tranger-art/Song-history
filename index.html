@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>并立的时代 · 辽宋夏金与同时代的东亚</title>
 <meta name="description" content="1044 年，西夏与北宋议和，同年又与辽交战。沿着 12 幅古今对照地图，读辽、西夏、金、宋、蒙古与元、大理、高丽和西辽的故事。">
 <link rel="canonical" href="https://tztzxg.xyz/history/song/">
@@ -83,9 +83,9 @@ main{display:grid;grid-template-columns:var(--side) minmax(0,1fr);grid-template-
 .buttons #play{width:44px;height:44px;border-radius:50%;background:var(--red);color:white;font:20px/1 sans-serif}
 .years{overflow-x:auto;overscroll-behavior-x:contain;min-width:0;flex:1;position:relative;scrollbar-width:none;scroll-snap-type:x proximity}
 .years::-webkit-scrollbar{display:none}
-.years button{min-width:0;display:grid;grid-template-rows:1fr 20px 1fr;justify-items:center;gap:0;flex:0 0 calc(100% / var(--slots));height:calc(var(--rail) - 14px);position:relative;scroll-snap-align:center;white-space:nowrap}
-.years b{font:600 20px Georgia;align-self:end}
-.years span{font-size:14px;align-self:start;padding-top:4px}
+.years button{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) 20px minmax(0,1fr);justify-items:center;gap:0;flex:0 0 calc(100% / var(--slots));height:calc(var(--rail) - 6px);position:relative;scroll-snap-align:center;white-space:nowrap}
+.years b{font:600 20px/1.08 Georgia;align-self:end}
+.years span{font-size:14px;line-height:1.3;align-self:start;padding-top:3px}
 .years button:before{content:"";position:absolute;left:0;right:0;height:1px;top:50%;background:#b09a72}
 .years button:first-child:before{left:50%}.years button:last-child:before{right:50%}
 .years button.past:before{background:#ac523c}
@@ -261,7 +261,6 @@ blockquote cite{display:block;font-size:15px;text-align:right;font-style:normal}
  .rack{padding:0 6px;gap:4px}
  .buttons{padding-right:5px;gap:0}.buttons button{width:30px}.buttons button svg{width:19px}
  .buttons #play{width:36px;height:36px;font-size:16px}
- .years button{height:calc(var(--rail) - 7px)}
  .years b{font-size:16px}.years span{font-size:12px}.years [aria-current=true] b{font-size:20px}
  .foot{font-size:12px}
  #table{--col:78px;gap:10px}
@@ -287,8 +286,8 @@ blockquote cite{display:block;font-size:15px;text-align:right;font-style:normal}
 @media(min-width:545px) and (max-width:760px){
  #card{padding-right:29%}#card .read{right:29%}
  #card img{display:block;width:28%}
- #tracks{grid-template-columns:repeat(9,auto);gap:0}
- #tracks button:first-child{padding:0 3px}#tracks button{font-size:13px}
+ #tracks{grid-template-columns:repeat(9,auto);gap:0;justify-content:space-evenly}
+ #tracks button:first-child{padding:0 6px;grid-row:auto}#tracks button{font-size:13px;padding:0 5px}
  :root{--tabs:43px}
 }
 @media(max-width:544px){:root{--slots:3}}
@@ -343,7 +342,7 @@ blockquote cite{display:block;font-size:15px;text-align:right;font-style:normal}
  .stamp small,#guide svg,header nav svg,#card img{display:none}
  .stamp{font-size:17px}.stamp b{width:27px;font-size:17px;line-height:27px}
  #guide{font-size:13px;padding:3px 7px}
- #tracks{display:flex;gap:2px;padding:0 5px}#tracks button,#tracks button:first-child{min-height:31px;padding:0 5px;font-size:13px;white-space:nowrap}
+ #tracks{display:flex;gap:2px;padding:0 5px;justify-content:space-evenly}#tracks button,#tracks button:first-child{min-height:31px;padding:0 7px;font-size:13px;white-space:nowrap}
  main{grid-template-columns:var(--side) minmax(0,1fr);grid-template-rows:minmax(201px,1fr) var(--rail);grid-template-areas:"story space" "rail rail"}
  #card{align-self:center;--pad:10px;padding:8px var(--pad)}
  #card h1{font-size:18px;margin:6px 0 4px}
@@ -365,6 +364,21 @@ blockquote cite{display:block;font-size:15px;text-align:right;font-style:normal}
  #tracks button{font-size:12px;padding:0 3px}
  #tracks button:before{display:none}
  #card .year{font-size:0}#card .year b{font-size:24px}
+}
+@media(max-height:685px){
+ .years button{height:calc(var(--rail) - 4px);grid-template-rows:minmax(0,1fr) 16px minmax(0,1fr)}
+ .years span{padding-top:1px}
+}
+@media(orientation:landscape) and (max-height:354px){
+ :root{--head:36px;--tabs:32px;--gap:3px;--rail:60px}
+ #guide{min-height:32px}
+ #tracks{padding-block:0}
+ main{grid-template-rows:minmax(183px,1fr) var(--rail)}
+ #card{padding-block:6px}#card .read{top:6px}
+ #card h1{margin:4px 0 2px}#card p{line-height:1.48}
+ .fork{margin-top:4px}
+ #mapWindow{inset:30px 32px 14px 0}
+ .years b{line-height:1.03}
 }
 
 </style>
