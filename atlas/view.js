@@ -54,7 +54,7 @@ window.attachAtlas=function({$,current,switchTrack,pause,modal,jump}){
   'xia-found':[341,122,1049,667],'xia-end':[366,130,1035,634],
   'goryeo-island':[1179,336,1356,471],'gwiju':[841,176,1421,565]
  };
- let modern=new URLSearchParams(location.search).get('modern')==='1',whole=false,last=null,camera=null;
+ let whole=false,last=null,camera=null;
  function aim(story,p,phone){
   if(whole)return p.year===1142||p.year===1206?[-452,-84,1575,1035]:[0,15,1570,1053];
   return (phone&&phoneBounds[story.id])||framing[story.id]||[363,119,1415,900];
@@ -78,7 +78,7 @@ window.attachAtlas=function({$,current,switchTrack,pause,modal,jump}){
   if(!letters)return;
   const range=[camera.cx-w/(2*k),camera.cy-h/(2*k),camera.cx+w/(2*k),camera.cy+h/(2*k)];
   const saved=svg.contains(document.activeElement)&&document.activeElement.dataset.region;
-  writeLabels(svg,p,modern,{story:s,k,phone,range});
+  writeLabels(svg,p,true,{story:s,k,phone,range});
   if(saved)svg.querySelector(`[data-region="${saved}"][tabindex]`)?.focus({preventScroll:true});
   $('plateFrame').innerHTML=phone?'':`<g opacity=".84" transform="translate(${left+(W-55)/k} ${top+112/k}) scale(${.65/k})">${window.inkAtlas.compass}</g>`;
   $('plus').disabled=k>=camera.max;
@@ -94,26 +94,24 @@ window.attachAtlas=function({$,current,switchTrack,pause,modal,jump}){
    const k=Math.min(b.w/(r-l),b.h/(u-t),b.phone?2.8:3.7);
    camera={...b,s,p,k,cx:(l+r)/2,cy:(t+u)/2,min:Math.min(k,Math.min(b.w/(p.ids.includes('wk')||p.ids.includes('wk2')?2027:1570),b.h/1038)),max:b.phone?4:5};
   }
-  draw(svg,p,modern);
+  draw(svg,p,true);
   svg.setAttribute('aria-label',`${s.year} 年故事 · ${p.year} 年形势参考 · ${p.title}`);
   $('key').textContent=`${p.year} 年图 ▾`;
   $('key').setAttribute('aria-label',`${p.year} 年图 · ${p.title}，切换分期与查看说明`);
-  $('modern').setAttribute('aria-pressed',modern);
-  $('album').href='atlas/?y='+p.year+'&modern='+Number(modern)+'&story='+s.year;
+  $('album').href='atlas/?y='+p.year+'&story='+s.year;
   $('fit').setAttribute('aria-pressed',whole);
   $('fit').textContent=whole?'聚焦':'全图';
   $('fit').title=whole?'回到故事所在地区':'查看各方位置';
   const note=s.year===p.year?(s.year===1227?'西夏覆亡后 · 红字标出旧都与黑水城':s.year===1279?'崖山海战后 · 高丽王室仍存续':p.title+' · 疆域示意 · 点政权读小传'):`${s.year} 年故事 · ${p.year} 年图 · ${shifts[s.year]}`;
   const legend=s.year===p.year?(b.phone?'虚线为今省界 · 放大看省名':'虚线为今省界 · 蓝灰小字为今地名 · 放大看细节'):
    (b.phone?`${p.year} 年图 · ${shifts[s.year]} · 虚线为今省界`:`${note}　|　虚线为今省界 · 蓝灰字为今名`);
-  $('mapline').textContent=modern?legend:note;
+  $('mapline').textContent=legend;
   $('mapline').title=uses[s.year][1]||p.read;
   paintCamera();
  }
  function reset(all=false){pause();whole=all;camera=null;render()}
  $('fit').onclick=()=>reset(!whole);
  $('home').onclick=()=>reset();
- $('modern').onclick=()=>{pause();modern=!modern;render()};
  $('key').onclick=()=>{
   const {s,p}=camera;
   const note=uses[s.year][1];

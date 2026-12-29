@@ -21,15 +21,12 @@ button{background:none;border:0;padding:0}
 button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button:hover:not([disabled]),a:hover{color:var(--red)}
 button:disabled{opacity:.3;cursor:default}
-header,.name,.mode,.arrows,.links,.line,footer,.step{display:flex;align-items:center}
+header,.name,.arrows,.links,.line,footer,.step{display:flex;align-items:center}
 header{justify-content:space-between;padding:11px clamp(16px,3vw,62px);border-bottom:1px solid var(--line);gap:16px;background:var(--paper)}
 .name{font-size:22px;font-weight:bold;letter-spacing:.09em;white-space:nowrap;gap:12px}
 .name span{font-weight:normal;font-size:16px;color:var(--muted);border-left:1px solid var(--line);padding-left:13px}
 .name b{background:var(--red);color:var(--paper);font-size:20px;line-height:35px;width:36px;text-align:center;border-radius:3px;outline:1px solid #f6e1b0;outline-offset:-4px}
-.mode{background:#ece5d7;border-radius:5px;padding:3px}
-.mode button,.arrows button,.links a{padding:6px 15px;border-radius:4px;font-weight:600;font-size:15px}
-.mode button[aria-pressed=true]{background:var(--red);color:white}
-.mode button:last-child[aria-pressed=true]{background:var(--blue);color:white}
+.arrows button,.links a{padding:6px 15px;border-radius:4px;font-weight:600;font-size:15px}
 .arrows{gap:8px}.arrows button,.links a{border:1px solid var(--line);background:var(--paper);line-height:1.5}
 main{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,24vw,365px);align-items:start;gap:clamp(16px,2vw,34px);padding:clamp(16px,2vw,30px) 3vw 0;max-width:2020px;margin:auto}
 figure{margin:0;min-width:0}
@@ -67,27 +64,26 @@ footer a{border-bottom:1px dotted #8e795b}
  main{grid-template-columns:1fr;max-width:820px;gap:14px;padding:14px 16px 0}
  header{padding:9px 16px;gap:7px}.name{font-size:19px}.name span{font-size:14px}
  nav{grid-template-columns:repeat(4,minmax(0,1fr))}
- .arrows button,.mode button{font-size:14px;padding:6px 11px}
+ .arrows button{font-size:14px;padding:6px 11px}
  .intro{margin-bottom:10px}.step b{font-size:23px}
  footer{gap:5px}
 }
 @media(max-width:700px){
  header{display:grid;grid-template-columns:auto auto;padding:9px 12px;gap:7px 0}
  .name{grid-column:1/-1;gap:9px}.name b{font-size:17px;width:30px;line-height:30px}
- .arrows{justify-content:flex-end;gap:5px}.arrows button,.mode button{font-size:13px;padding:6px 9px}.mode{justify-self:start}
+ .arrows{justify-content:flex-end;gap:5px}.arrows button{font-size:13px;padding:6px 9px}.arrows{grid-column:1/-1}
  main{padding:10px 10px 0}figcaption{margin:6px 0 0;line-height:1.6;gap:5px}#tips{font-size:11px}
  .links{gap:3px}.links a,.links button{padding:4px 5px;font-size:12px}
  nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{font-size:14px;min-height:39px;padding:5px 7px;gap:8px}
  .intro{font-size:16px}aside{padding:0 6px}footer{margin:16px}#stories a{font-size:14px}
 }
-@media(max-width:354px){.arrows button,.mode button{padding:5px 6px}nav button{font-size:13px;padding:5px 3px;gap:4px}nav b{font-size:15px}}
+@media(max-width:354px){.arrows button{padding:5px 6px}nav button{font-size:13px;padding:5px 3px;gap:4px}nav b{font-size:15px}}
 #return{display:inline-block;color:var(--red);font-size:15px;border-bottom:1px solid currentColor;letter-spacing:0;font-weight:400}
 @media(max-width:970px){.name{font-size:17px;gap:8px}.name span{display:none}}
 @media(max-width:600px){#return{margin-left:auto;font-size:14px}.name{width:100%}}
 </style>
 <header>
  <div class="name"><b>史</b>并立的时代<span>分期地图册</span><a href="../" id="return">← 回到故事</a></div>
- <div class="mode" role="group" aria-label="图层"><button id="historic" aria-pressed="true">历史形势</button><button id="modern" aria-pressed="false">古今对照</button></div>
  <div class="arrows"><button id="prev" title="方向键 ←">‹ 上一幅</button><button id="next" title="方向键 →">下一幅 ›</button></div>
 </header>
 <main>
@@ -113,7 +109,7 @@ footer a{border-bottom:1px dotted #8e795b}
 const sheets=[{"year":918,"title":"契丹兴起","change":"前蜀和高丽的开国者都叫王建。918 年，成都的王建去世，朝鲜半岛的王建刚刚称王。看看半岛南部，他还有新罗和后百济两个对手。","stories":[[907,"阿保机即位"],[916,"阿保机称帝"],[918,"高丽立国"]]},{"year":938,"title":"燕云易手","change":"再看东北，渤海已被契丹攻灭。往南找到幽州，这座今天位于北京的城，成了契丹的南京。高丽已统一半岛大部。","stories":[[937,"洱海建国"],[938,"燕云入契丹"]]},{"year":961,"title":"北宋初立","change":"在开封周围找找北宋的邻居。北有辽与北汉，西有后蜀，往东南还有南唐和吴越。新王朝的疆域比后来小得多。","stories":[[960,"北宋建立"]]},{"year":1005,"title":"澶渊议和","change":"上幅图中的后蜀、南唐、吴越和北汉都已归宋。顺着辽的南京往南看，辽军到达的澶州离开封有多近？","stories":[[1005,"澶渊之盟"],[1019,"龟州之战"]]},{"year":1044,"title":"并立的时代","change":"从西夏的兴庆府出发，往东南是北宋，往东北是辽。李元昊刚在一边谈成和议，另一边却打起了仗。","stories":[[1038,"大夏立国"],[1044,"一和一战"],[1096,"段氏复位"],[1115,"女真建金"]]},{"year":1125,"title":"辽亡金兴","change":"上一幅图中，辽与北宋在北方相接。从东北兴起的金灭了辽，接下来，开封也将卷入战火。","stories":[[1124,"西夏转向"],[1125,"辽廷终结"],[1127,"宋廷南渡"]]},{"year":1142,"title":"南北对峙","change":"先看开封所在的中原，它已经归金。南宋朝廷在东南的临安。再往西越过西夏，契丹人又在中亚建立了西辽。","stories":[[1141,"西辽西进"],[1170,"武臣掌权"],[1189,"金章宗即位"]]},{"year":1206,"title":"蒙古崛起","change":"先找蒙古，再看它南面的三方。从西向东，依次能找到西辽、西夏和金。金的都城也已从东北迁到中都。","stories":[[1206,"草原大会"],[1214,"金廷南迁"],[1218,"西辽落幕"]]},{"year":1227,"title":"西夏覆亡","change":"把视线放回西夏所在的河西走廊。西夏和更西边的西辽都已覆亡，金的主要据守区缩到以汴京为中心的一带。","stories":[[1227,"西夏覆亡"],[1232,"高丽迁岛"]]},{"year":1236,"title":"蒙宋相接","change":"在上一幅图的河南一带，金还隔在蒙古与南宋之间。金亡以后，双方在这里直接相邻。再往东看，高丽朝廷已经离开开京，迁往江华岛。","stories":[[1234,"蔡州城破"],[1253,"蒙古入大理"]]},{"year":1260,"title":"大理易主","change":"沿着南宋的西面往南看，大理原来的地盘已经易主。蒙古军进入云南后，南宋西南方向也要应对来自蒙古的进攻。","stories":[[1260,"兄弟争汗"],[1271,"定国号大元"]]},{"year":1279,"title":"崖山之后","change":"从海边的崖山往北看，南宋的地盘也归了元。再看朝鲜半岛，高丽王室仍在延续，和元朝有密切的联姻关系。","stories":[[1279,"崖山海战"]]}];
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-let idx=Math.max(0,sheets.findIndex(s=>s.year===Number(params.get('y')))),modern=params.get('modern')==='1';
+let idx=Math.max(0,sheets.findIndex(s=>s.year===Number(params.get('y'))));
 const box=$('viewport'),image=$('plate');
 function magnify(big,x=.5,y=.5){
  box.classList.toggle('big',big);
@@ -123,31 +119,29 @@ function magnify(big,x=.5,y=.5){
  $('zoom').textContent=label;
  box.scrollTo(x*image.clientWidth-box.clientWidth/2,y*image.clientHeight-box.clientHeight/2);
 }
-function render(keepView=false){
- const s=sheets[idx],dir=modern?'古今对照':'历史形势';
- if(!keepView)magnify(false);
- $('historic').setAttribute('aria-pressed',!modern);
- $('modern').setAttribute('aria-pressed',modern);
+function render(){
+ const s=sheets[idx],dir='古今对照';
+ magnify(false);
  $('date').textContent=s.year;
  $('title').textContent=s.title;
  $('count').textContent=String(idx+1).padStart(2,'0')+' / '+sheets.length;
  $('intro').textContent=s.change;
  $('prev').disabled=idx===0;
  $('next').disabled=idx===sheets.length-1;
- $('tips').textContent=modern?'蓝灰小字为今地名，虚线为今省界。':'点图可放大，再点还原。';
+ $('tips').textContent='蓝灰小字为今地名，虚线为今省界。';
  $('error').hidden=true;
- const path='../images/atlas/'+s.year+(modern?'-now':'')+'.webp';
+ const path='../images/atlas/'+s.year+'-now.webp';
  const from=Number(params.get('story'));
  const story=s.stories.find(([y])=>y===from)?.[0]||s.stories.find(([y])=>y===s.year)?.[0]||s.stories[0][0];
- $('return').href='../?y='+story+'&modern='+Number(modern);
- history.replaceState(null,'','?y='+s.year+'&modern='+Number(modern)+'&story='+story);
+ $('return').href='../?y='+story;
+ history.replaceState(null,'','?y='+s.year+'&story='+story);
  image.alt=s.year+' 年 · '+s.title+' · '+dir;
  image.src=path;
  $('direct').href=path;
  $('stories').replaceChildren(...s.stories.map(([year,title])=>{
   const a=document.createElement('a');
   a.textContent=year+' '+title+' →';
-  a.href='../?y='+year+'&modern='+Number(modern);
+  a.href='../?y='+year;
   return a;
  }));
  Array.from($('list').children).forEach((el,i)=>el.setAttribute('aria-current',i===idx));
@@ -166,8 +160,6 @@ sheets.forEach((s,i)=>{
 image.onerror=()=>{$('error').hidden=false};
 $('prev').onclick=()=>select(idx-1);
 $('next').onclick=()=>select(idx+1);
-$('modern').onclick=()=>{modern=true;render(true)};
-$('historic').onclick=()=>{modern=false;render(true)};
 $('zoom').onclick=()=>magnify(!box.classList.contains('big'));
 let drag=null,moved=false;
 box.onpointerdown=e=>{
