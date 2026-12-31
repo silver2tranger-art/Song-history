@@ -32,6 +32,47 @@ $('back').innerHTML='<path d="'+sea+'" fill="url(#seaColor)" fill-rule="evenodd"
 const blue='#6096a0'
 function riverSVG(points,w){return '<polyline points="'+points+'" stroke-linejoin="round" fill="none" stroke="'+blue+'" stroke-width="'+w+'"/>'}
 $('water').innerHTML='<g class="rivers" opacity=".88">'+rivers.map(([r,w])=>riverSVG(parse(r).join(' '),w)).join('')+riverSVG(raw.river.join(' '),3.6)+'<path fill="'+blue+'" d="M424 467l18 -5 11 6 9 -6 -5 16 -13 2 -3 11 -11 -10 -12 -6zM575 457l10 12 -5 18 -4 -7 -12 3 4 -15 7 3zM676 416l6 -9 13 3 4 10 -15 6 -5 -7zM610 367l10 -5 7 5 -6 9 -8 -1z"/></g><g opacity=".77"><use href="#boat" transform="translate(909,565) scale(.95)"/><use href="#boat" transform="translate(992,511) scale(.48)"/></g>'
+// 常驻现代参照图层。边界投影与历史治所使用同一坐标；只遮罩旧地图中的海域。
+// 保持历史文字、城址和交互优先；根据当前视野隐藏拥挤的现代文字。
+$('modernBoundaries').innerHTML='<path d="'+modernGrid+'" fill="none" stroke="#fff7dd" stroke-width="1.8" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" stroke-linecap="round" opacity=".68"/><path d="'+modernGrid+'" fill="none" stroke="#355c6a" stroke-width=".95" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" stroke-linecap="round" opacity=".75"/>'
+let modernFrame=0
+const modernNameOrder=['河南','河北','山东','山西','陕西','湖北','湖南','四川','江苏','安徽','浙江','江西','福建','广东','广西','贵州','云南','宁夏','内蒙古','甘肃','重庆','辽宁','海南','台湾','青海','吉林','黑龙江','西藏','新疆']
+const modernCandidates=modernProvinces.slice().sort((a,b)=>modernNameOrder.indexOf(a[0])-modernNameOrder.indexOf(b[0]))
+function scheduleModernNames(){
+ if(!modernFrame)modernFrame=requestAnimationFrame(()=>{modernFrame=0;drawModernNames()})
+}
+function drawModernNames(){
+ if(view!=='map'||!scale||!Number.isFinite(cx))return
+ const layer=$('modernNames'),rect=$('atlas').getBoundingClientRect(),k=scale*zoom,kx=k*ratio
+ if(!rect.width||!rect.height||!kx)return
+ const phone=innerWidth<=760,px=phone?11:12
+ const font=Math.max(11,Math.min(39,px/k))
+ const worldPoint=(x,y)=>[rect.left+cx+tx+(x-448)*kx,rect.top+cy+ty+(y-430)*k]
+ const valid=r=>r.width>0&&r.height>0
+ const occupied=[...$('labels').querySelectorAll('text, circle'),...['story','timeline','tools','compass','legend'].map($)].map(n=>n.getBoundingClientRect()).filter(valid)
+ const clash=(a,b,gap=3)=>a.left<b.right+gap&&a.right>b.left-gap&&a.top<b.bottom+gap&&a.bottom>b.top-gap
+ const fits=b=>b.left>=rect.left+3&&b.right<=rect.right-3&&b.top>=rect.top+3&&b.bottom<=rect.bottom-3&&!occupied.some(a=>clash(a,b))
+ const limit=phone?(zoom<1.3?12:20):36
+ let shown=0,out=''
+ function add(n,x,y,city=false){
+  const [sx,sy]=worldPoint(x,y)
+  const h=font*k,w=(n.length+.55)*font*kx
+  // 城名锚定于城址，省名仅在其附近小幅避让，不移动历史内容。
+  const shifts=city?[[0,-15],[14,0],[-14,0],[0,15]]:[[0,0],[-12,0],[12,0],[0,-12],[0,12],[-17,9],[17,-9]]
+  for(const [dx,dy] of shifts){
+   const a=sx+dx,b=sy+dy,box={left:a-w/2,right:a+w/2,top:b-h/2,bottom:b+h/2}
+   if(!fits(box))continue
+   occupied.push(box);shown++
+   if(city)out+='<circle class="modern-point" cx="'+x+'" cy="'+y+'" r="'+Math.max(1.7,2.3/k)+'"/>'
+   out+='<text class="modern-name'+(city?' modern-city':'')+'" x="'+(x+dx/kx)+'" y="'+(y+dy/k)+'" font-size="'+font+'" dominant-baseline="central">'+n+'</text>'
+   return
+  }
+ }
+ // 北京、南京和荆州等熟悉的现代城市帮助辨认古地名；缩放后增加其他城市。
+ for(const [n,x,y] of modernCities){if(shown>=limit)break;if(zoom>=1.3||['北京','南京','荆州'].includes(n))add(n,x,y,true)}
+ for(const [n,x,y] of modernCandidates){if(shown>=limit)break;add(n,x,y)}
+ layer.innerHTML=out
+}
 function renderMap(y){
  let shapes=layout(y),links={},regions={}
  for(let [k,p] of shapes){
@@ -99,7 +140,7 @@ function transform(){
  const w=$('map').clientWidth,h=$('map').clientHeight
  tx=Math.max(-w*.42*zoom,Math.min(w*.42*zoom,tx));ty=Math.max(-h*.38*zoom,Math.min(h*.38*zoom,ty))
  $('world').setAttribute('transform','translate('+(cx+tx)+' '+(cy+ty)+') scale('+(scale*zoom*ratio)+' '+(scale*zoom)+') translate(-448 -430)')
- $('minus').disabled=zoom<=.8;$('plus').disabled=zoom>=3.99
+ $('minus').disabled=zoom<=.8;$('plus').disabled=zoom>=3.99;scheduleModernNames()
 }
 function resize(){
  if(view!=='map')return
@@ -138,7 +179,7 @@ stage.onpointerleave=()=>highlight('')
 stage.onkeydown=e=>{if(['Enter',' '].includes(e.key)&&e.target.dataset.country){e.preventDefault();stateInfo(e.target.dataset.country)}}
 $('layers').onclick=()=>{$('options').hidden=!$('options').hidden;$('layers').classList.toggle('on',!$('options').hidden);$('layers').setAttribute('aria-expanded',!$('options').hidden)}
 document.addEventListener('pointerdown',e=>{if(!$('options').hidden&&!e.target.closest('#options,#layers'))$('layers').click()})
-for(let k of ['City','River','Around'])$('show'+k).onchange=e=>{$('atlas').classList.toggle('no-'+k.toLowerCase(),!e.target.checked);if(k==='City')$('legend').hidden=!e.target.checked}
+for(let k of ['City','River','Around'])$('show'+k).onchange=e=>{$('atlas').classList.toggle('no-'+k.toLowerCase(),!e.target.checked);if(k==='City')$('legend').querySelector('.legend-historical').hidden=!e.target.checked;scheduleModernNames()}
 const major={907:'唐朝灭亡',917:'南汉建立',923:'后唐灭梁',934:'后蜀建立',936:'后晋建立',947:'后汉建立',951:'后周建立',958:'江北易主',960:'北宋建立',965:'后蜀灭亡',975:'南唐灭亡',979:'北汉灭亡'}
 let pos=0
 const positions=events.map(([y],i)=>{if(major[y])return pos++
@@ -169,7 +210,7 @@ function go(i,auto=false){
  $('content').innerHTML='<div class="year">公元 <b>'+y+'</b> 年</div><h1>'+title+'</h1><p>'+summary+'</p><div class="art" aria-hidden="true"></div><button class="read" id="read">'+icon('book')+' 事件解读</button>'
  $('read').onclick=()=>story()
  $('prev').disabled=index===0;$('next').disabled=index===events.length-1
- $('legend').innerHTML='<span class="capital"></span>都城与治所'+(y>=923?'<span class="capital old"></span>旧都与旧治所':'')+'<span class="rule"></span>疆域示意';
+ $('legend').querySelector('.legend-historical').innerHTML='<span class="capital"></span>都城与治所'+(y>=923?'<span class="capital old"></span>旧都与旧治所':'')+'<span class="rule"></span>疆域示意';
  $('progress').style.width=positions[index]+'%';spaceTicks(index)
  stops.forEach((el,n)=>{el.classList.toggle('chosen',index===n);el.classList.toggle('past',n<index);el.setAttribute('aria-current',index===n?'step':'false')})
  const box=$('scroll');box.scrollTo({left:$('rail').offsetLeft-box.offsetLeft+stops[index].offsetLeft-box.clientWidth/2,behavior:auto?'smooth':'instant'})
@@ -244,12 +285,12 @@ function primer(){
  </div>
  <button class="read guideCta" id="readChart">${icon('chart')} 到年表看 960 年还有哪六国</button>
  <details><summary>怎样操作地图和年表？</summary>
- <p><b>地图</b>　点政权看人物和大事，点底部年份或圆点换地图。实心圆代表主要都城或治所，空心圆为部分旧都与旧治所。</p>
+ <p><b>地图</b>　点政权看人物和大事，点底部年份或圆点换地图。实心圆代表主要都城或治所，空心圆为部分旧都与旧治所。虚线和蓝灰字为现代省界及今地名，始终显示；放大可查看更多。</p>
  <p><b>年表</b>　拖动年份查看当时有哪些政权。深色条表示当年仍在的政权。点大事记里的事件，年表会跳到同年。</p></details>
  <details><summary>地图精度、纪年口径与参考资料</summary>
 <h3>两种时间尺度</h3><p>地图选取 ${events.length} 个转折点，间距按事件分段，小点也可以点击。年表按年份等比例绘制，点选年份或大事记中的事件即可对照。政权在交接年按变局发生后计入，图条长度按起止年之差绘制。</p>
 <h3>哪些位置可以据图比较？</h3><p>都城与治所参照中国历史地理信息系统（CHGIS）地名资料定位，使用统一的经纬度换算。可以比较都城的相对位置、主要势力的消长与江淮等大致分界。</p>
-<p>边界按历史地理资料概括绘制，未逐州复原。颜色代表主要控制区，未区分所有臣属、羁縻和短期争夺。地形纹理、海岸、河道及周边势力仅供辨认方位。地图无法用来量算面积或判定具体县城归属。</p>
+<p>边界按历史地理资料概括绘制，未逐州复原。颜色代表主要控制区，未区分所有臣属、羁縻和短期争夺。地形纹理、海岸、河道及周边势力仅供辨认方位。地图无法用来量算面积或判定具体县城归属。现代省界、省名参照本站辽宋地图使用的 <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a> 数据，转换到本图坐标并适当简化；与示意历史边界、海岸不一定完全吻合。</p>
 <h3>为什么有些年表差一年？</h3><p>本页采用常见的王朝起讫年。后唐与后晋以石敬瑭 936 年即位为分界，后唐末帝身亡换算到公历已是 937 年初。后晋、后汉的终年按 947、951 年标注，按旧历末年列出的年表也有 946、950 的记法。</p>
 <h3>什么时候算建国？</h3><p>十国统一采用常见史称。吴从杨行密受封吴王的 902 年算起，闽和南平分别从 909、924 年封王起算。前蜀以王建 907 年称帝起算，南汉从 917 年称帝起算，南唐从 937 年代吴起算。割据、受封、称帝、改国号可能发生在不同年份。</p>
 <p>燕云以 936 年许地、938 年奉送图籍、959 年后周收复部分地区分段。契丹与辽的称呼按通行的 947 年改号说切换。</p>
@@ -360,6 +401,7 @@ document.querySelectorAll('nav [data-view]').forEach(n=>n.onclick=()=>switchTo(n
 $('logo').onclick=e=>{e.preventDefault();openYear(907)}
 window.addEventListener('resize',()=>{resize();spaceTicks(index)})
 new ResizeObserver(resize).observe($('story'))
+document.fonts?.ready.then(scheduleModernNames)
 
 function updateLocation(){
  if(!started)return
