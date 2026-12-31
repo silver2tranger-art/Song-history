@@ -31,7 +31,21 @@ test('build keeps legacy song route but excludes repository/reference files',()=
   }
   for(const key of ['history/wudai/index.html','history/wudai/yearbook/index.html','history/wudai/app.js','history/wudai/relief.webp']) assert(plan.keys.includes(key));
   const historyPage=fs.readFileSync(path.join(ROOT,'dist/history/index.html'),'utf8');
-  assert(historyPage.includes('href="/history/song/"') && historyPage.includes('href="/history/wudai/"'));
+  assert(historyPage.includes('href="./song/"') && historyPage.includes('href="./wudai/"'));
+  assert(historyPage.includes('href="./shiliuguo/"'));
+  assert(!/vault\.tztzxg\.xyz|href="\/(?:work|family)\/|个人网页资料库/.test(historyPage));
+  for(const k of ['history/assets/library.css','history/assets/search.js','history/robots.txt','history/sitemap.xml']) assert(plan.keys.includes(k));
+  assert(!/vault\.tztzxg\.xyz|\/work\/|\/family\//.test(fs.readFileSync(path.join(ROOT,'dist/history/sitemap.xml'),'utf8')));
+  for(const rel of ['song/index.html','song/atlas/index.html','wudai/index.html','wudai/yearbook/index.html','shiliuguo/index.html']){
+    const html=fs.readFileSync(path.join(ROOT,'dist/history',rel),'utf8');
+    assert(!/https?:\/\/tztzxg\.xyz\/history\//.test(html),rel);
+    for(const match of html.matchAll(/(?:href|src)="(\.\.?\/[^"?#]*)(?:[?#][^"]*)?"/g)){
+      const target=path.resolve(ROOT,'dist/history',path.dirname(rel),match[1]);
+      assert(target.startsWith(path.join(ROOT,'dist/history')),'history link escapes public history: '+rel+' '+match[1]);
+      const resolved=match[1].endsWith('/')?path.join(target,'index.html'):target;
+      assert(fs.existsSync(resolved),'broken history link: '+rel+' '+match[1]);
+    }
+  }
   for(const key of ['index.html','history/index.html','work/index.html','family/index.html']) assert(plan.keys.includes(key));
   assert(!plan.keys.some(k=>/AGENTS|PROJECT_STATUS|\.docx|\.git|publish\.json/.test(k)));
   for(const k of plan.keys.filter(x=>x.endsWith('.html'))){

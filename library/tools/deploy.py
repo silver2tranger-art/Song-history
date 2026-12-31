@@ -10,12 +10,15 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[2]
 BUCKET = 'web-static-1474623368'
 REGION = 'ap-nanjing'
-DOMAINS = ('tztzxg.xyz',)
+HISTORY = 'history.tztzxg.xyz'
+VAULT = 'vault.tztzxg.xyz'
+DOMAINS = ('tztzxg.xyz', 'www.tztzxg.xyz', HISTORY, VAULT)
 STATE_KEY = 'site-release.json'
 CACHE_CONTROL = 'no-cache, max-age=0, must-revalidate'
 ROOT_KEYS = {'index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site-release.json',
              'history/index.html', 'work/index.html', 'family/index.html',
-             'assets/library.css', 'assets/search.js'}
+             'assets/library.css', 'assets/search.js', 'history/assets/library.css', 'history/assets/search.js',
+             'history/robots.txt', 'history/sitemap.xml'}
 
 
 def managed(key, projects):
@@ -115,8 +118,8 @@ def main():
             if tasks and all(t.Status == 'done' for t in tasks): pending_tasks.remove(task_id)
         if pending_tasks: time.sleep(10)
     if pending_tasks: raise RuntimeError('CDN 刷新尚未完成，请在控制台确认后重跑工作流')
-    for domain in DOMAINS:
-        for route in ('', 'history/', 'work/', 'family/'):
+    for domain, routes in ((VAULT, ('', 'work/', 'family/')), (HISTORY, ('',)), ('tztzxg.xyz', ('', 'history/')), ('www.tztzxg.xyz', ('', 'history/'))):
+        for route in routes:
             url = f'https://{domain}/{route}'
             for attempt in range(6):
                 try:
@@ -128,14 +131,15 @@ def main():
                     time.sleep(10)
     for p in plan['projects']:
         if p['status'] == 'PUBLISHED':
-            with urllib.request.urlopen(f'https://tztzxg.xyz/{p["path"]}', timeout=25) as response:
+            domain, route = (HISTORY, p["path"][len("history/"):]) if p["path"].startswith("history/") else (VAULT, p["path"])
+            with urllib.request.urlopen(f'https://{domain}/{route}', timeout=25) as response:
                 if response.status != 200: raise RuntimeError('项目页面不可访问')
     complete = dict(plan, state='complete', purge_tasks=task_ids)
     put(STATE_KEY, json.dumps(complete, ensure_ascii=False).encode(), 'application/json')
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
-            out.write(f'部署成功：[总首页](https://tztzxg.xyz/)\n\n提交：`{plan["release"]}`\n\n上传 {len(plan["keys"])} 个文件；清理 {len(remove)} 个旧对象；正式域名缓存刷新完成。\n')
-    print('Verified deployment: https://tztzxg.xyz/')
+            out.write(f'部署成功：[历史站](https://history.tztzxg.xyz/) · [个人站](https://vault.tztzxg.xyz/)\n\n提交：`{plan["release"]}`\n\n上传 {len(plan["keys"])} 个文件；清理 {len(remove)} 个旧对象；正式域名缓存刷新完成。\n')
+    print('Verified deployment: https://history.tztzxg.xyz/ and https://vault.tztzxg.xyz/')
 
 
 if __name__ == '__main__':
