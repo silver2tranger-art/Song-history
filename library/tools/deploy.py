@@ -10,7 +10,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[2]
 BUCKET = 'web-static-1474623368'
 REGION = 'ap-nanjing'
-DOMAINS = ('tztzxg.xyz', 'demo.tztzxg.xyz')
+DOMAINS = ('tztzxg.xyz',)
 STATE_KEY = 'site-release.json'
 CACHE_CONTROL = 'no-cache, max-age=0, must-revalidate'
 ROOT_KEYS = {'index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site-release.json',
@@ -134,7 +134,7 @@ def main():
     put(STATE_KEY, json.dumps(complete, ensure_ascii=False).encode(), 'application/json')
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
-            out.write(f'部署成功：[总首页](https://tztzxg.xyz/)\n\n提交：`{plan["release"]}`\n\n上传 {len(plan["keys"])} 个文件；清理 {len(remove)} 个旧对象；两个域名缓存刷新完成。\n')
+            out.write(f'部署成功：[总首页](https://tztzxg.xyz/)\n\n提交：`{plan["release"]}`\n\n上传 {len(plan["keys"])} 个文件；清理 {len(remove)} 个旧对象；正式域名缓存刷新完成。\n')
     print('Verified deployment: https://tztzxg.xyz/')
 
 
