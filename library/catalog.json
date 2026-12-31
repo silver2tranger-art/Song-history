@@ -64,6 +64,28 @@
         "song.woff",
         "font-license.txt"
       ]
+    },
+    {
+      "id": "shiliuguo",
+      "title": "五胡十六国 · 山河变迁图",
+      "description": "从西晋末年到北魏统一北方，沿35个历史年份、47个叙事视角，在形势地图、年表与大事记中理解政权兴亡。",
+      "section": "history",
+      "path": "history/shiliuguo/",
+      "visibility": "PUBLIC",
+      "status": "PUBLISHED",
+      "version": "2026.12.31-1",
+      "updated": "2026-12-31",
+      "tags": [
+        "历史",
+        "五胡十六国",
+        "交互地图",
+        "古今对照",
+        "政权年表"
+      ],
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ]
     }
   ]
 }
